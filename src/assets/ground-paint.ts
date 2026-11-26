@@ -54,19 +54,39 @@ function swatches(){
     })
   }
   grass.globalAlpha=1
-  for(let i=0;i<1810;i++){
+  // A flat brush leaves several parallel, broken marks. Patches follow a shared
+  // wind direction, with olive pigment on the lit side and cooler green in the cut.
+  const sweeps=random(6813),tau=2*Math.PI
+  for(let i=0;i<320;i++){
+    const x=side*sweeps(),y=side*sweeps(),warm=sweeps()>.48
+    const angle=-.45+.53*Math.sin(x/side*tau)+.38*Math.cos(y/side*tau)+(sweeps()-.5)*.56
+    const marks=Array.from({length:2+Math.floor(sweeps()*4)},(_,j)=>({
+      x:sweeps()*10,y:j*3+sweeps()*3,len:8+27*sweeps(),width:1.7+4*sweeps()
+    }))
+    dab(grass,x,y,52,c=>{
+      c.rotate(angle)
+      for(const m of marks){
+        c.save();c.translate(m.x,m.y)
+        stroke(c,m.len,m.width*.65,m.width,warm?'rgb(139,105,0)':'rgb(87,150,0)',-.22)
+        c.translate(m.len*.15,-m.width*.31)
+        stroke(c,m.len*.73,m.width*.34,m.width*.54,warm?'rgb(186,95,0)':'rgb(142,162,0)',.13)
+        c.restore()
+      }
+    })
+  }
+  for(let i=0;i<1100;i++){
     const x=r()*side,y=r()*side
     const shade=r(),a=-.55+.4*Math.sin(y*.025+x*.018)+(r()-.5)*1.15
-    const size=3.6+Math.pow(r(),1.17)*13.8
+    const size=5.1+Math.pow(r(),1.17)*16.2
     const count=2+Math.floor(r()*4)
     const under=shade<.42?'rgb(58,177,0)':'rgb(80,129,0)'
     const middle=shade<.33?'rgb(130,174,0)':shade<.71?'rgb(152,120,0)':'rgb(157,93,0)'
     const light=shade<.33?'rgb(173,181,0)':shade<.71?'rgb(186,131,0)':'rgb(210,83,0)'
     // One tuple per leaf keeps repeated edge copies exactly alike.
     const leaves=Array.from({length:count},(_,j)=>({
-      angle:a+(j/(count-1)-.5)*1.6,len:size*(.6+r()*.85),w:1.45+r()*2.7,base:(r()-.5)*3.1
+      angle:a+(j/(count-1)-.5)*1.42,len:size*(.6+r()*.85),w:1.8+r()*3.3,base:(r()-.5)*4.6
     }))
-    dab(grass,x,y,24,c=>{
+    dab(grass,x,y,39,c=>{
       for(const b of leaves){
         const dx=Math.sin(b.angle)*b.len,dy=-Math.cos(b.angle)*b.len
         c.save();c.translate(b.base,0)
@@ -78,7 +98,7 @@ function swatches(){
       }
     })
   }
-  for(let i=0;i<6700;i++){
+  for(let i=0;i<1900;i++){
     const x=side*r(),y=side*r(),w=1.1+r()*5.5,h=.85+r()*2.4,dir=.45*Math.sin(x*.037+y*.021)
     grass.fillStyle=r()<.49?'rgba(47,133,0,.42)':'rgba(222,158,0,.54)'
     grass.beginPath();grass.moveTo(x-w,y+h);grass.lineTo(x-w*.6,y+.1)
@@ -87,13 +107,13 @@ function swatches(){
   }
   // Sand has short hooked ripple marks with a fine, broken lip catching sunlight.
   const beach=paper('#838383')
-  for(let i=0;i<450;i++){
-    const x=side*r(),y=side*r(),w=4+r()*28,arc=(r()-.34)*3
-    dab(beach,x,y,36,c=>{
-      c.lineCap='round';c.strokeStyle='rgba(56,56,56,.47)';c.lineWidth=1.2
+  for(let i=0;i<300;i++){
+    const x=side*r(),y=side*r(),w=8+r()*32,arc=(r()-.32)*6,lip=1.3+r()*.85
+    dab(beach,x,y,43,c=>{
+      c.lineCap='round';c.strokeStyle='rgba(60,60,60,.64)';c.lineWidth=lip
       c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(.5*w,arc,w,arc*.55);c.stroke()
-      c.strokeStyle='rgba(230,230,230,.78)';c.lineWidth=.93
-      c.beginPath();c.moveTo(.08*w,.9);c.quadraticCurveTo(.54*w,arc+1,.78*w,arc*.66+1);c.stroke()
+      c.strokeStyle='rgba(231,231,231,.80)';c.lineWidth=lip*.65
+      c.beginPath();c.moveTo(.08*w,lip);c.quadraticCurveTo(.49*w,arc+lip,.73*w,arc*.66+lip);c.stroke()
     })
   }
   for(let i=0;i<1480;i++) {
@@ -103,6 +123,16 @@ function swatches(){
   }
   // Small clay flakes, scuffs and broken pebbles; retain bare spaces between clusters.
   const path=paper('#838383')
+  for(let i=0;i<125;i++){
+    const x=r()*side,y=r()*side,w=9+26*r(),h=1.3+4*r()
+    const angle=-.27+.43*Math.sin(y/side*tau)+(r()-.5)*.71
+    dab(path,x,y,44,c=>{
+      c.rotate(angle)
+      stroke(c,w,h*.35,h,'rgba(74,74,74,.61)',-.2)
+      c.translate(w*.23,-h*.45)
+      stroke(c,w*.83,h*.48,h*.46,'rgba(201,201,201,.72)')
+    })
+  }
   for(let i=0;i<550;i++){
     const x=side*r(),y=side*r(),angle=r()*4,w=2+r()*10,h=1.1+r()*3.8
     const dark=65+Math.floor(r()*42),light=146+Math.floor(r()*37)
@@ -151,18 +181,19 @@ export function groundMaterial(){
       varying vec2 vSurfaceMix;
     `).replace('#include <color_fragment>',`
       #include <color_fragment>
-      vec2 q = vPaintUV * 0.61;
+      vec2 q = vPaintUV * 0.48;
       // A much larger second printing breaks up the repeat and keeps patches
       // of cool moss visible when the blades shrink below a pixel.
       vec4 coarse = texture2D(groundPaint, vec2(q.y,-q.x)*0.123 + vec2(.37,.16));
-      vec4 pigment = texture2D(groundPaint,q + 0.023*(coarse.rg-0.5));
+      vec4 pigment = texture2D(groundPaint,q + 0.011*(coarse.rg-0.5));
       float blades = pigment.r-.5;
       float green = pigment.g-.48;
       float mossTone = coarse.r-.5;
-      vec3 leaf = vec3(.98 + 1.68*blades - .49*green,
-                       1.06 + 1.55*blades + .18*green,
-                       1.08 + 1.33*blades + .75*green);
-      leaf *= 1. + .82*mossTone;
+      vec3 leaf = vec3(.98 + 1.88*blades - .56*green,
+                       1.05 + 1.77*blades + .15*green,
+                       1.07 + 1.46*blades + .82*green);
+      leaf *= 1. + .49*mossTone;
+      leaf += vec3(.09,.073,.015)*smoothstep(.15,.29,blades);
       float ridge = pigment.b-.50;
       vec3 sandWash = vec3(1.06+1.04*ridge,1.045+1.18*ridge,1.015+1.34*ridge);
       vec3 clay = vec3(1.035 + 1.2*(pigment.a-.5),1.02+1.32*(pigment.a-.5),1.+1.48*(pigment.a-.5));

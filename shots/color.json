@@ -32,16 +32,16 @@
       },
       "run3": {
         "full": {
-          "saturation": 38.89,
-          "value": 59.75,
-          "luma": 53.6,
-          "contrast": 57.32
+          "saturation": 38.85,
+          "value": 59.77,
+          "luma": 53.62,
+          "contrast": 57.29
         },
         "middle": {
-          "saturation": 42.99,
-          "value": 51.85,
-          "luma": 45.39,
-          "contrast": 51.14
+          "saturation": 42.95,
+          "value": 51.72,
+          "luma": 45.28,
+          "contrast": 51.18
         }
       }
     },
@@ -76,15 +76,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 47.35,
-          "value": 54.01,
+          "saturation": 47.36,
+          "value": 54.07,
           "luma": 42.47,
           "contrast": 40
         },
         "middle": {
           "saturation": 56.79,
-          "value": 47.12,
-          "luma": 34.39,
+          "value": 47.08,
+          "luma": 34.33,
           "contrast": 32.55
         }
       }
@@ -120,15 +120,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 37.01,
-          "value": 36.24,
-          "luma": 29.36,
+          "saturation": 36.97,
+          "value": 36.22,
+          "luma": 29.34,
           "contrast": 28.37
         },
         "middle": {
-          "saturation": 39.1,
-          "value": 35.09,
-          "luma": 27.99,
+          "saturation": 39.04,
+          "value": 35.04,
+          "luma": 27.95,
           "contrast": 35.16
         }
       }
@@ -168,15 +168,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 35.31,
-          "value": 60.47,
-          "luma": 54.4,
+          "saturation": 35.23,
+          "value": 60.64,
+          "luma": 54.56,
           "contrast": 55.29
         },
         "middle": {
-          "saturation": 39.78,
-          "value": 48.12,
-          "luma": 41.71,
+          "saturation": 39.71,
+          "value": 48,
+          "luma": 41.62,
           "contrast": 39.61
         }
       }
@@ -215,15 +215,15 @@
       "run3": {
         "full": {
           "saturation": 45.54,
-          "value": 50.2,
-          "luma": 42.35,
+          "value": 50.1,
+          "luma": 42.26,
           "contrast": 50.59
         },
         "middle": {
-          "saturation": 46.1,
-          "value": 49.47,
-          "luma": 39.85,
-          "contrast": 43.53
+          "saturation": 46.09,
+          "value": 49.4,
+          "luma": 39.79,
+          "contrast": 43.92
         }
       }
     },
@@ -260,15 +260,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 43.26,
-          "value": 59.61,
-          "luma": 52.35,
+          "saturation": 43.25,
+          "value": 59.47,
+          "luma": 52.23,
           "contrast": 49.8
         },
         "middle": {
           "saturation": 41.02,
-          "value": 58.57,
-          "luma": 52.5,
+          "value": 58.36,
+          "luma": 52.31,
           "contrast": 54.9
         }
       }
@@ -306,15 +306,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 37.37,
-          "value": 60.82,
-          "luma": 54.69,
+          "saturation": 37.33,
+          "value": 60.84,
+          "luma": 54.71,
           "contrast": 48.63
         },
         "middle": {
-          "saturation": 38.74,
-          "value": 52.53,
-          "luma": 46.27,
+          "saturation": 38.69,
+          "value": 52.4,
+          "luma": 46.15,
           "contrast": 46.27
         }
       }
@@ -352,16 +352,16 @@
       },
       "run3": {
         "full": {
-          "saturation": 37.38,
-          "value": 56.85,
-          "luma": 50.54,
+          "saturation": 37.34,
+          "value": 56.96,
+          "luma": 50.64,
           "contrast": 55.29
         },
         "middle": {
-          "saturation": 41.83,
-          "value": 46.37,
-          "luma": 39.65,
-          "contrast": 38.82
+          "saturation": 41.81,
+          "value": 46.25,
+          "luma": 39.56,
+          "contrast": 38.43
         }
       }
     },
@@ -398,15 +398,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 47.35,
-          "value": 54.01,
+          "saturation": 47.36,
+          "value": 54.07,
           "luma": 42.47,
           "contrast": 40
         },
         "middle": {
           "saturation": 56.79,
-          "value": 47.12,
-          "luma": 34.39,
+          "value": 47.08,
+          "luma": 34.33,
           "contrast": 32.55
         }
       }
@@ -444,15 +444,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 38.45,
-          "value": 34.43,
-          "luma": 27.81,
+          "saturation": 38.41,
+          "value": 34.38,
+          "luma": 27.76,
           "contrast": 29.41
         },
         "middle": {
-          "saturation": 40.68,
-          "value": 36.35,
-          "luma": 28.75,
+          "saturation": 40.6,
+          "value": 36.3,
+          "luma": 28.7,
           "contrast": 37.65
         }
       }
@@ -490,15 +490,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 35.87,
-          "value": 37.73,
-          "luma": 30.61,
+          "saturation": 35.84,
+          "value": 37.72,
+          "luma": 30.59,
           "contrast": 27.45
         },
         "middle": {
-          "saturation": 37.08,
-          "value": 33.77,
-          "luma": 27.04,
+          "saturation": 37.04,
+          "value": 33.75,
+          "luma": 27.02,
           "contrast": 33.33
         }
       }
@@ -536,15 +536,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 36.71,
+          "saturation": 36.66,
           "value": 36.57,
-          "luma": 29.68,
+          "luma": 29.66,
           "contrast": 28.24
         },
         "middle": {
-          "saturation": 39.55,
-          "value": 35.14,
-          "luma": 28.19,
+          "saturation": 39.47,
+          "value": 35.08,
+          "luma": 28.13,
           "contrast": 34.51
         }
       }
@@ -582,16 +582,16 @@
       },
       "run3": {
         "full": {
-          "saturation": 39.92,
-          "value": 59.03,
-          "luma": 52.93,
-          "contrast": 53.33
+          "saturation": 39.84,
+          "value": 59.13,
+          "luma": 53.03,
+          "contrast": 52.94
         },
         "middle": {
-          "saturation": 47.37,
-          "value": 50.12,
-          "luma": 43.44,
-          "contrast": 43.92
+          "saturation": 47.33,
+          "value": 49.93,
+          "luma": 43.29,
+          "contrast": 44.31
         }
       }
     },
@@ -628,15 +628,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 38.26,
-          "value": 60.34,
-          "luma": 54.52,
+          "saturation": 38.25,
+          "value": 60.39,
+          "luma": 54.58,
           "contrast": 64.71
         },
         "middle": {
-          "saturation": 46.01,
-          "value": 47.39,
-          "luma": 41.19,
+          "saturation": 45.98,
+          "value": 47.31,
+          "luma": 41.13,
           "contrast": 49.8
         }
       }
@@ -675,14 +675,14 @@
       "run3": {
         "full": {
           "saturation": 37.78,
-          "value": 62.94,
-          "luma": 57.75,
+          "value": 62.86,
+          "luma": 57.68,
           "contrast": 68.24
         },
         "middle": {
-          "saturation": 41.19,
-          "value": 56.6,
-          "luma": 50.8,
+          "saturation": 41.16,
+          "value": 56.54,
+          "luma": 50.75,
           "contrast": 71.37
         }
       }
@@ -720,15 +720,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 35.11,
-          "value": 67.52,
-          "luma": 62.26,
+          "saturation": 35.12,
+          "value": 67.45,
+          "luma": 62.2,
           "contrast": 65.88
         },
         "middle": {
-          "saturation": 37.88,
-          "value": 59.41,
-          "luma": 54.13,
+          "saturation": 37.87,
+          "value": 59.37,
+          "luma": 54.09,
           "contrast": 70.59
         }
       }
@@ -766,15 +766,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 40.46,
-          "value": 58.19,
+          "saturation": 40.45,
+          "value": 58.18,
           "luma": 52.13,
           "contrast": 65.49
         },
         "middle": {
-          "saturation": 47.65,
-          "value": 48.28,
-          "luma": 42.03,
+          "saturation": 47.63,
+          "value": 48.06,
+          "luma": 41.85,
           "contrast": 46.67
         }
       }
@@ -812,15 +812,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 36.74,
-          "value": 60.94,
-          "luma": 55.32,
+          "saturation": 36.67,
+          "value": 61.1,
+          "luma": 55.47,
           "contrast": 60.39
         },
         "middle": {
-          "saturation": 42.57,
-          "value": 52.3,
-          "luma": 46.37,
+          "saturation": 42.53,
+          "value": 52.16,
+          "luma": 46.26,
           "contrast": 53.73
         }
       }
@@ -858,15 +858,15 @@
       },
       "run3": {
         "full": {
-          "saturation": 39.51,
-          "value": 60.07,
-          "luma": 53.93,
+          "saturation": 39.44,
+          "value": 60.15,
+          "luma": 53.99,
           "contrast": 50.2
         },
         "middle": {
-          "saturation": 45.69,
-          "value": 53.03,
-          "luma": 46.74,
+          "saturation": 45.65,
+          "value": 52.81,
+          "luma": 46.56,
           "contrast": 54.51
         }
       }

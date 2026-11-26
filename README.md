@@ -41,6 +41,10 @@ pnpm shots --soak
 
 `--soak` 先预热两个村庄的三种光照，再连续切换 30 次，每次至少绘制 12 帧。脚本逐次对照已预热的几何体和贴图数量。[浸泡记录](shots/soak.json)
 
+### 第三轮画面对照
+
+`pnpm shots:round3` 将每个机位的原片、run1、run2、run3 以原始尺寸上下拼接。`node scripts/colors.mjs` 根据相同机位的实拍计算饱和度、亮度和中景明暗跨度。[染坊近景](shots/round3_saffron_t03.jpg) · [燕鸥湾全景](shots/round3_tern_t10.jpg) · [色彩数据](shots/color.json)
+
 ### 第二轮画面对照
 
 `pnpm shots:round2` 使用 ffmpeg，将每个机位的原片、第一轮和第二轮按此顺序从上到下拼接。三层均保留各自的原始分辨率。第一轮的 33 张 JPG 已完整备份。[第一轮图集](shots/run1/)

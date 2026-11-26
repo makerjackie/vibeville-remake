@@ -5,8 +5,8 @@ type Surface = 'woodwork' | 'meadow' | 'canopy' | 'stone' | 'mountain' | 'figure
 type LitMaterial = T.MeshLambertMaterial | T.MeshStandardMaterial
 const swatches:Record<Surface,[number,number,number]> = {
   // metres per tile, pigment load and dry-brush relief
-  woodwork:[2.65,.53,.14], meadow:[2.7,.90,.25], canopy:[2.1,1.08,.32],
-  stone:[3.0,.87,.22], mountain:[45,.86,.19], figure:[1.18,.32,.09]
+  woodwork:[2.65,.53,.14], meadow:[3.3,.90,.26], canopy:[2.1,1.08,.32],
+  stone:[3.0,.87,.22], mountain:[57,.99,.21], figure:[1.18,.32,.09]
 }
 
 let sheet:T.CanvasTexture|undefined

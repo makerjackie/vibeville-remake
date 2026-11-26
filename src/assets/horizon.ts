@@ -35,22 +35,44 @@ function alpineBrush() {
   const ctx=c.getContext('2d')!,r=rng(5107)
   ctx.fillStyle='#d3d9d6';ctx.fillRect(0,0,c.width,c.height)
   // Discontinuous ochre outcrops intersect the greener slopes in long ribbons.
-  for(let j=0;j<27;j++) {
+  for(let j=0;j<22;j++) {
     const height=13+r()*37, center=r()*512, skew=(r()-.5)*.08,phase=r()*6
     const wave=(x:number)=>center+skew*(x-512)+13.4*Math.sin(x/195+phase)+5.7*Math.cos(x/82+phase)
-    for(let i=0;i<20;i++) {
+    for(let i=0;i<13;i++) {
       const x=r()*1190-110,w=14+Math.pow(r(),1.2)*192, h=(.1+.9*r())*height
       ctx.beginPath();ctx.moveTo(x,wave(x));ctx.lineTo(x+w*.26,wave(x+w*.26)-h*.27)
       ctx.lineTo(x+w*.69,wave(x+w*.69)-h*.24);ctx.lineTo(x+w,wave(x+w))
       ctx.lineTo(x+w*.56,wave(x+w*.56)+h*.58);ctx.lineTo(x+w*.17,wave(x+w*.17)+h*.66);ctx.closePath()
-      ctx.fillStyle=j%5===0?'rgba(101,123,143,.47)':j%5<3?'rgba(171,167,143,.56)':'rgba(255,240,199,.88)'
+      ctx.fillStyle=j%5===0?'rgba(101,123,143,.36)':j%5<3?'rgba(171,167,143,.48)':'rgba(255,240,199,.64)'
       ctx.fill()
     }
   }
-  for(let i=0;i<3500;i++) {
-    const x=r()*1024,y=r()*512,w=2+r()*12
-    ctx.fillStyle=r()<.52?'rgba(101,122,112,.055)':'rgba(255,251,223,.13)'
-    ctx.fillRect(x,y,w,.6+r()*1.3)
+  // Broken edges of exposed beds: broad ochre blades over a cool underpainting,
+  // with a thin unpainted channel between bristles. Group them along the fold.
+  for(let i=0;i<165;i++){
+    const x=r()*c.width,y=r()*c.height,tilt=(r()-.5)*.32+.13*Math.sin(y*.026)
+    const sunny=r()>.43,length=22+95*r(),width=3+8*r()
+    const marks=Array.from({length:2+Math.floor(r()*4)},(_,k)=>({
+      start:(r()-.5)*length*.73, row:k*(width*.8+1.4), w:length*(.38+r()*.75),
+      h:width*(.43+r()*.77),bend:(r()-.45)*width*1.2
+    }))
+    for(const ox of [0,x<c.width/2?c.width:-c.width])for(const oy of [0,y<c.height/2?c.height:-c.height]){
+      if((ox && x>165 && x<c.width-165) || (oy && y>75 && y<c.height-75))continue
+      ctx.save();ctx.translate(x+ox,y+oy);ctx.rotate(tilt)
+      for(const m of marks){
+        const {w,h,bend}=m
+        ctx.save();ctx.translate(m.start,m.row)
+        ctx.fillStyle=sunny?'rgba(255,233,177,.78)':'rgba(108,142,146,.67)'
+        ctx.beginPath();ctx.moveTo(0,h*.4);ctx.lineTo(w*.14,-h*.5)
+        ctx.quadraticCurveTo(w*.44,-h+bend,w*.81,-h*.52+bend)
+        ctx.lineTo(w,-h*.35+bend);ctx.lineTo(w*.86,h*.30+bend);ctx.lineTo(w*.62,h*.56+bend)
+        ctx.lineTo(w*.39,h*.54);ctx.lineTo(w*.26,h*.88);ctx.closePath();ctx.fill()
+        ctx.fillStyle=sunny?'rgba(255,246,206,.77)':'rgba(174,185,166,.50)'
+        ctx.beginPath();ctx.moveTo(w*.10,-h*.25);ctx.quadraticCurveTo(w*.41,-h+ bend,w*.70,-h*.60+bend)
+        ctx.lineTo(w*.49,-h*.32+bend);ctx.closePath();ctx.fill();ctx.restore()
+      }
+      ctx.restore()
+    }
   }
   grain=new T.CanvasTexture(c);grain.colorSpace=T.SRGBColorSpace
   grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.anisotropy=2
@@ -59,7 +81,7 @@ function alpineBrush() {
 
 export function horizon(id:'tern'|'saffron'):T.Group {
   const group=new T.Group();group.name='Headlands and distant ranges'
-  const points:number[]=[],uv:number[]=[],colors:number[]=[],indices:number[]=[]
+  const points:number[]=[],uv:number[]=[],colors:number[]=[],indices:number[]=[],pigment:number[]=[]
   const greenFoot=new T.Color('#39715b'),greenTop=new T.Color('#6d985b'),sunGrass=new T.Color('#c4bc8f')
   const violetFoot=new T.Color('#7f759d'),violetTop=new T.Color('#b09bc0'),paleRock=new T.Color('#c1b7c8')
   const conifer=new T.Color('#526b51'),palePine=new T.Color('#6b7e5b')
@@ -80,7 +102,7 @@ export function horizon(id:'tern'|'saffron'):T.Group {
     const crestAt=(x:number)=>Math.max(-1.4,(sample(profile,x)+.20*Math.sin(x*1.1)+.15*Math.sin(x*2.46))*amplification)
     const ink=(x:number,y:number,z:number,c:T.Color,u:number,v:number)=>{
       points.push(x*cos-z*sin,y,x*sin+z*cos)
-      colors.push(c.r,c.g,c.b);uv.push(u,v)
+      colors.push(c.r,c.g,c.b);uv.push(u,v);pigment.push(green?1:.42)
     }
     function crestDepth(x:number) {
       return -distance-4.2*Math.sin(x*.085+.84)-2.2*Math.sin(x*.198)
@@ -126,14 +148,23 @@ export function horizon(id:'tern'|'saffron'):T.Group {
   geometry.setAttribute('position',new T.Float32BufferAttribute(points,3))
   geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  geometry.setAttribute('bedPigment',new T.Float32BufferAttribute(pigment,1))
   geometry.setIndex(indices);geometry.computeVertexNormals()
-  const mat=new T.MeshLambertMaterial({vertexColors:true,map:alpineBrush(),side:T.DoubleSide,flatShading:true})
+  const mat=new T.MeshLambertMaterial({vertexColors:true,map:alpineBrush(),side:T.DoubleSide})
   // Height haze is lighter beyond the low maritime fog bank at the waterline.
   mat.onBeforeCompile=shader=>{
-    shader.vertexShader=shader.vertexShader.replace('#include <fog_vertex>',`#include <fog_vertex>
+    shader.vertexShader='attribute float bedPigment; varying float bedInk;\n'+shader.vertexShader
+    shader.vertexShader=shader.vertexShader.replace('#include <fog_vertex>',`bedInk=bedPigment;
+      #include <fog_vertex>
       #ifdef USE_FOG
         vFogDepth *= mix(1.15,0.97,smoothstep(0.0,16.0,position.y));
       #endif`)
+    shader.fragmentShader='varying float bedInk;\n'+shader.fragmentShader
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      float exposedBed=smoothstep(.09,.38,diffuseColor.r-diffuseColor.b)*bedInk;
+      diffuseColor.rgb=mix(vec3(.70,.71,.76),diffuseColor.rgb,bedInk);`).replace('#include <color_fragment>',`#include <color_fragment>
+      vec3 ochre=vec3(1.34,1.10,.71)*dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
+      diffuseColor.rgb=mix(diffuseColor.rgb,ochre,.65*exposedBed);`)
   }
   group.add(new T.Mesh(geometry,mat));return group
 }

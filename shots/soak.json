@@ -7,7 +7,7 @@
       "geometries": 182,
       "textures": 64,
       "programs": 35,
-      "renderedFrames": 29
+      "renderedFrames": 30
     },
     {
       "scene": "saffron",
@@ -15,7 +15,7 @@
       "geometries": 192,
       "textures": 65,
       "programs": 59,
-      "renderedFrames": 41
+      "renderedFrames": 42
     },
     {
       "scene": "tern",
@@ -23,7 +23,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 80,
-      "renderedFrames": 53
+      "renderedFrames": 54
     },
     {
       "scene": "saffron",
@@ -31,7 +31,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 65
+      "renderedFrames": 66
     },
     {
       "scene": "tern",
@@ -39,7 +39,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 77
+      "renderedFrames": 78
     },
     {
       "scene": "saffron",
@@ -47,7 +47,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 89
+      "renderedFrames": 90
     }
   ],
   "switches": [
@@ -57,7 +57,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 101
+      "renderedFrames": 102
     },
     {
       "scene": "saffron",
@@ -65,7 +65,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 113
+      "renderedFrames": 114
     },
     {
       "scene": "tern",
@@ -73,7 +73,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 125
+      "renderedFrames": 126
     },
     {
       "scene": "saffron",
@@ -81,7 +81,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 137
+      "renderedFrames": 138
     },
     {
       "scene": "tern",
@@ -89,7 +89,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 149
+      "renderedFrames": 150
     },
     {
       "scene": "saffron",
@@ -97,7 +97,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 161
+      "renderedFrames": 162
     },
     {
       "scene": "tern",
@@ -105,7 +105,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 173
+      "renderedFrames": 174
     },
     {
       "scene": "saffron",
@@ -113,7 +113,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 185
+      "renderedFrames": 186
     },
     {
       "scene": "tern",
@@ -121,7 +121,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 197
+      "renderedFrames": 198
     },
     {
       "scene": "saffron",
@@ -129,7 +129,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 209
+      "renderedFrames": 210
     },
     {
       "scene": "tern",
@@ -137,7 +137,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 221
+      "renderedFrames": 222
     },
     {
       "scene": "saffron",
@@ -145,7 +145,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 233
+      "renderedFrames": 234
     },
     {
       "scene": "tern",
@@ -153,7 +153,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 245
+      "renderedFrames": 246
     },
     {
       "scene": "saffron",
@@ -161,7 +161,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 257
+      "renderedFrames": 258
     },
     {
       "scene": "tern",
@@ -169,7 +169,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 269
+      "renderedFrames": 270
     },
     {
       "scene": "saffron",
@@ -177,7 +177,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 281
+      "renderedFrames": 282
     },
     {
       "scene": "tern",
@@ -185,7 +185,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 293
+      "renderedFrames": 294
     },
     {
       "scene": "saffron",
@@ -193,7 +193,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 305
+      "renderedFrames": 306
     },
     {
       "scene": "tern",
@@ -201,7 +201,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 317
+      "renderedFrames": 318
     },
     {
       "scene": "saffron",
@@ -209,7 +209,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 329
+      "renderedFrames": 330
     },
     {
       "scene": "tern",
@@ -217,7 +217,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 341
+      "renderedFrames": 342
     },
     {
       "scene": "saffron",
@@ -225,7 +225,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 353
+      "renderedFrames": 354
     },
     {
       "scene": "tern",
@@ -233,7 +233,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 365
+      "renderedFrames": 366
     },
     {
       "scene": "saffron",
@@ -241,7 +241,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 377
+      "renderedFrames": 378
     },
     {
       "scene": "tern",
@@ -249,7 +249,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 389
+      "renderedFrames": 390
     },
     {
       "scene": "saffron",
@@ -257,7 +257,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 401
+      "renderedFrames": 402
     },
     {
       "scene": "tern",
@@ -265,7 +265,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 413
+      "renderedFrames": 414
     },
     {
       "scene": "saffron",
@@ -273,7 +273,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 425
+      "renderedFrames": 426
     },
     {
       "scene": "tern",
@@ -281,7 +281,7 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 437
+      "renderedFrames": 438
     },
     {
       "scene": "saffron",
@@ -289,12 +289,12 @@
       "geometries": 195,
       "textures": 65,
       "programs": 83,
-      "renderedFrames": 449
+      "renderedFrames": 450
     }
   ],
   "contextLost": false,
   "contextLossCount": 0,
   "zeroDrawFrames": 0,
-  "renderedFrames": 449,
+  "renderedFrames": 450,
   "gpuWaitFrames": 0
 }

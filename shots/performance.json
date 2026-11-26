@@ -7,7 +7,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 239,
+    "renderedFrames": 228,
     "gpuWaitFrames": 0,
     "memory": {
       "geometries": 111,
@@ -15,9 +15,9 @@
     },
     "programs": 34,
     "sampleFrames": 180,
-    "frameMs": 16.6661111111111,
+    "frameMs": 16.666111111111107,
     "p50Ms": 16.699999999999818,
-    "p95Ms": 16.799999999999727,
+    "p95Ms": 16.700000000000728,
     "p99Ms": 16.800000000000182,
     "callsRange": [
       121,
@@ -27,7 +27,7 @@
       544395,
       759779
     ],
-    "fps": 60.00200006666893,
+    "fps": 60.002000066668906,
     "calls": 121,
     "triangles": 544395,
     "resolution": [
@@ -43,7 +43,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 462,
+    "renderedFrames": 451,
     "gpuWaitFrames": 0,
     "memory": {
       "geometries": 111,
@@ -53,7 +53,7 @@
     "sampleFrames": 180,
     "frameMs": 16.66611111111111,
     "p50Ms": 16.699999999999818,
-    "p95Ms": 16.800000000000182,
+    "p95Ms": 16.799999999999272,
     "p99Ms": 16.800000000000182,
     "callsRange": [
       102,
@@ -79,7 +79,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 685,
+    "renderedFrames": 674,
     "gpuWaitFrames": 0,
     "memory": {
       "geometries": 111,
@@ -89,8 +89,8 @@
     "sampleFrames": 180,
     "frameMs": 16.66611111111111,
     "p50Ms": 16.69999999999891,
-    "p95Ms": 16.799999999999272,
-    "p99Ms": 16.80000000000109,
+    "p95Ms": 16.700000000000728,
+    "p99Ms": 16.799999999999272,
     "callsRange": [
       102,
       211
@@ -115,7 +115,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 908,
+    "renderedFrames": 897,
     "gpuWaitFrames": 0,
     "memory": {
       "geometries": 111,
@@ -126,7 +126,7 @@
     "frameMs": 16.66611111111111,
     "p50Ms": 16.69999999999891,
     "p95Ms": 16.700000000000728,
-    "p99Ms": 16.799999999999272,
+    "p99Ms": 16.80000000000109,
     "callsRange": [
       121,
       231
@@ -151,7 +151,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 1131,
+    "renderedFrames": 1120,
     "gpuWaitFrames": 0,
     "memory": {
       "geometries": 111,
@@ -159,9 +159,9 @@
     },
     "programs": 34,
     "sampleFrames": 180,
-    "frameMs": 16.666111111111118,
-    "p50Ms": 16.69999999999709,
-    "p95Ms": 16.799999999999272,
+    "frameMs": 16.66555555555557,
+    "p50Ms": 16.700000000000728,
+    "p95Ms": 16.700000000000728,
     "p99Ms": 16.799999999999272,
     "callsRange": [
       121,
@@ -171,7 +171,7 @@
       544395,
       759779
     ],
-    "fps": 60.00200006666886,
+    "fps": 60.00400026668439,
     "calls": 121,
     "triangles": 544395,
     "resolution": [
@@ -187,16 +187,16 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 1354,
-    "gpuWaitFrames": 0,
+    "renderedFrames": 1343,
+    "gpuWaitFrames": 1,
     "memory": {
       "geometries": 121,
       "textures": 59
     },
     "programs": 58,
     "sampleFrames": 180,
-    "frameMs": 16.666111111111118,
-    "p50Ms": 16.69999999999709,
+    "frameMs": 16.66555555555557,
+    "p50Ms": 16.700000000000728,
     "p95Ms": 16.700000000000728,
     "p99Ms": 16.80000000000291,
     "callsRange": [
@@ -207,7 +207,7 @@
       546213,
       763415
     ],
-    "fps": 60.00200006666886,
+    "fps": 60.00400026668439,
     "calls": 139,
     "triangles": 546213,
     "resolution": [
@@ -223,8 +223,8 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 1577,
-    "gpuWaitFrames": 0,
+    "renderedFrames": 1566,
+    "gpuWaitFrames": 1,
     "memory": {
       "geometries": 121,
       "textures": 59
@@ -232,7 +232,7 @@
     "programs": 58,
     "sampleFrames": 180,
     "frameMs": 16.666111111111118,
-    "p50Ms": 16.69999999999709,
+    "p50Ms": 16.700000000000728,
     "p95Ms": 16.799999999999272,
     "p99Ms": 16.80000000000291,
     "callsRange": [
@@ -259,8 +259,8 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 1800,
-    "gpuWaitFrames": 0,
+    "renderedFrames": 1789,
+    "gpuWaitFrames": 1,
     "memory": {
       "geometries": 121,
       "textures": 59
@@ -268,8 +268,8 @@
     "programs": 58,
     "sampleFrames": 180,
     "frameMs": 16.666111111111118,
-    "p50Ms": 16.700000000000728,
-    "p95Ms": 16.700000000000728,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.799999999999272,
     "p99Ms": 16.799999999999272,
     "callsRange": [
       138,
@@ -295,15 +295,15 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 2023,
-    "gpuWaitFrames": 0,
+    "renderedFrames": 2012,
+    "gpuWaitFrames": 1,
     "memory": {
       "geometries": 121,
       "textures": 59
     },
     "programs": 58,
     "sampleFrames": 180,
-    "frameMs": 16.66555555555557,
+    "frameMs": 16.666666666666668,
     "p50Ms": 16.69999999999709,
     "p95Ms": 16.799999999999272,
     "p99Ms": 16.80000000000291,
@@ -315,7 +315,7 @@
       546185,
       763383
     ],
-    "fps": 60.00400026668439,
+    "fps": 59.99999999999999,
     "calls": 137,
     "triangles": 546193,
     "resolution": [
@@ -331,7 +331,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 2246,
+    "renderedFrames": 2235,
     "gpuWaitFrames": 1,
     "memory": {
       "geometries": 192,
@@ -339,9 +339,9 @@
     },
     "programs": 60,
     "sampleFrames": 180,
-    "frameMs": 16.66555555555553,
+    "frameMs": 16.666666666666668,
     "p50Ms": 16.69999999999709,
-    "p95Ms": 16.799999999995634,
+    "p95Ms": 16.700000000004366,
     "p99Ms": 16.80000000000291,
     "callsRange": [
       71,
@@ -351,7 +351,7 @@
       630356,
       811672
     ],
-    "fps": 60.00400026668453,
+    "fps": 59.99999999999999,
     "calls": 71,
     "triangles": 630356,
     "resolution": [
@@ -367,7 +367,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 2469,
+    "renderedFrames": 2458,
     "gpuWaitFrames": 1,
     "memory": {
       "geometries": 192,
@@ -375,7 +375,7 @@
     },
     "programs": 60,
     "sampleFrames": 180,
-    "frameMs": 16.66555555555553,
+    "frameMs": 16.666666666666668,
     "p50Ms": 16.69999999999709,
     "p95Ms": 16.700000000004366,
     "p99Ms": 16.80000000000291,
@@ -387,7 +387,7 @@
       630376,
       811448
     ],
-    "fps": 60.00400026668453,
+    "fps": 59.99999999999999,
     "calls": 78,
     "triangles": 630384,
     "resolution": [
@@ -403,7 +403,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 2692,
+    "renderedFrames": 2681,
     "gpuWaitFrames": 1,
     "memory": {
       "geometries": 192,
@@ -411,7 +411,7 @@
     },
     "programs": 60,
     "sampleFrames": 180,
-    "frameMs": 16.66555555555553,
+    "frameMs": 16.666111111111118,
     "p50Ms": 16.69999999999709,
     "p95Ms": 16.700000000004366,
     "p99Ms": 16.80000000000291,
@@ -423,7 +423,7 @@
       627901,
       803758
     ],
-    "fps": 60.00400026668453,
+    "fps": 60.00200006666886,
     "calls": 70,
     "triangles": 627901,
     "resolution": [
@@ -439,7 +439,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 2915,
+    "renderedFrames": 2904,
     "gpuWaitFrames": 1,
     "memory": {
       "geometries": 192,
@@ -447,7 +447,7 @@
     },
     "programs": 60,
     "sampleFrames": 180,
-    "frameMs": 16.66555555555553,
+    "frameMs": 16.66555555555557,
     "p50Ms": 16.69999999999709,
     "p95Ms": 16.700000000004366,
     "p99Ms": 16.80000000000291,
@@ -459,7 +459,7 @@
       627917,
       807990
     ],
-    "fps": 60.00400026668453,
+    "fps": 60.00400026668439,
     "calls": 74,
     "triangles": 627917,
     "resolution": [
@@ -475,7 +475,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 3138,
+    "renderedFrames": 3127,
     "gpuWaitFrames": 1,
     "memory": {
       "geometries": 192,
@@ -483,9 +483,9 @@
     },
     "programs": 60,
     "sampleFrames": 180,
-    "frameMs": 16.66611111111108,
+    "frameMs": 16.666111111111118,
     "p50Ms": 16.69999999999709,
-    "p95Ms": 16.80000000000291,
+    "p95Ms": 16.799999999995634,
     "p99Ms": 16.80000000000291,
     "callsRange": [
       71,
@@ -495,7 +495,7 @@
       630356,
       811672
     ],
-    "fps": 60.002000066669005,
+    "fps": 60.00200006666886,
     "calls": 71,
     "triangles": 630356,
     "resolution": [
@@ -511,7 +511,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 3361,
+    "renderedFrames": 3350,
     "gpuWaitFrames": 1,
     "memory": {
       "geometries": 192,
@@ -519,7 +519,7 @@
     },
     "programs": 60,
     "sampleFrames": 180,
-    "frameMs": 16.66555555555553,
+    "frameMs": 16.66555555555557,
     "p50Ms": 16.69999999999709,
     "p95Ms": 16.700000000004366,
     "p99Ms": 16.80000000000291,
@@ -531,7 +531,7 @@
       630400,
       811716
     ],
-    "fps": 60.00400026668453,
+    "fps": 60.00400026668439,
     "calls": 82,
     "triangles": 630400,
     "resolution": [
@@ -547,7 +547,7 @@
     "contextLost": false,
     "contextLossCount": 0,
     "zeroDrawFrames": 0,
-    "renderedFrames": 3584,
+    "renderedFrames": 3573,
     "gpuWaitFrames": 1,
     "memory": {
       "geometries": 192,
@@ -557,7 +557,7 @@
     "sampleFrames": 180,
     "frameMs": 16.666111111111118,
     "p50Ms": 16.69999999999709,
-    "p95Ms": 16.80000000000291,
+    "p95Ms": 16.799999999995634,
     "p99Ms": 16.80000000000291,
     "callsRange": [
       71,

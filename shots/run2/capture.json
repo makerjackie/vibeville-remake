@@ -1,0 +1,402 @@
+[
+  {
+    "key": "saffron_t00",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 2201.99,
+    "p50Ms": 1083.2000000000007,
+    "p95Ms": 10799.550000000001,
+    "p99Ms": 10799.550000000001,
+    "callsRange": [
+      334,
+      334
+    ],
+    "triangleRange": [
+      1484411,
+      1484411
+    ],
+    "fps": 0.4541346690947734,
+    "calls": 334,
+    "triangles": 1484411,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "saffron_t03",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 2094.3577777777778,
+    "p50Ms": 1083.2000000000007,
+    "p95Ms": 10799.550000000001,
+    "p99Ms": 10799.550000000001,
+    "callsRange": [
+      309,
+      334
+    ],
+    "triangleRange": [
+      1475447,
+      1484411
+    ],
+    "fps": 0.4774733384193086,
+    "calls": 309,
+    "triangles": 1475447,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "saffron_t06",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 2011.5819999999999,
+    "p50Ms": 1133.2999999999993,
+    "p95Ms": 10799.550000000001,
+    "p99Ms": 10799.550000000001,
+    "callsRange": [
+      309,
+      334
+    ],
+    "triangleRange": [
+      1475447,
+      1484411
+    ],
+    "fps": 0.497121171297019,
+    "calls": 314,
+    "triangles": 1482959,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "saffron_t09",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 1942.338181818182,
+    "p50Ms": 1133.2999999999993,
+    "p95Ms": 10799.550000000001,
+    "p99Ms": 10799.550000000001,
+    "callsRange": [
+      309,
+      334
+    ],
+    "triangleRange": [
+      1475447,
+      1484411
+    ],
+    "fps": 0.5148434033582767,
+    "calls": 334,
+    "triangles": 1484411,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "saffron_t12",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 1881.868333333333,
+    "p50Ms": 1216.7000000000007,
+    "p95Ms": 10799.550000000001,
+    "p99Ms": 10799.550000000001,
+    "callsRange": [
+      309,
+      334
+    ],
+    "triangleRange": [
+      1475447,
+      1484411
+    ],
+    "fps": 0.5313868044257436,
+    "calls": 334,
+    "triangles": 1484411,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "saffron_t15",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "saffron",
+    "time": "dusk",
+    "frameMs": 1839.6630769230771,
+    "p50Ms": 1216.7000000000007,
+    "p95Ms": 10799.550000000001,
+    "p99Ms": 10799.550000000001,
+    "callsRange": [
+      309,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1488047
+    ],
+    "fps": 0.5435777955996959,
+    "calls": 370,
+    "triangles": 1488047,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "saffron_t18",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "saffron",
+    "time": "night",
+    "frameMs": 2716.5514285714285,
+    "p50Ms": 1233.2999999999993,
+    "p95Ms": 14116.099999999999,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      309,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1488047
+    ],
+    "fps": 0.3681137745019158,
+    "calls": 357,
+    "triangles": 1487971,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "saffron_t21",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "saffron",
+    "time": "night",
+    "frameMs": 2655.448,
+    "p50Ms": 1233.2999999999993,
+    "p95Ms": 14116.099999999999,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      309,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1488047
+    ],
+    "fps": 0.37658429010848643,
+    "calls": 368,
+    "triangles": 1488015,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "saffron_t24",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "saffron",
+    "time": "night",
+    "frameMs": 2582.1887500000003,
+    "p50Ms": 1249.8999999999978,
+    "p95Ms": 14116.099999999999,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      309,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1488047
+    ],
+    "fps": 0.38726835906166807,
+    "calls": 368,
+    "triangles": 1488015,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "tern_t00",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 2522.4482352941177,
+    "p50Ms": 1249.8999999999978,
+    "p95Ms": 14116.099999999999,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      207,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1712965
+    ],
+    "fps": 0.39644024642725717,
+    "calls": 207,
+    "triangles": 1712965,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "tern_t02",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 2479.528888888889,
+    "p50Ms": 1266.6000000000022,
+    "p95Ms": 14116.099999999999,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      207,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1712965
+    ],
+    "fps": 0.4033024194560257,
+    "calls": 215,
+    "triangles": 1712741,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "tern_t04",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 2416.564210526316,
+    "p50Ms": 1266.6000000000022,
+    "p95Ms": 14116.099999999999,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      192,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1712965
+    ],
+    "fps": 0.41381064721727584,
+    "calls": 192,
+    "triangles": 1703799,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "tern_t06",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 2348.236,
+    "p50Ms": 1266.6000000000022,
+    "p95Ms": 14116.099999999999,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      192,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1712965
+    ],
+    "fps": 0.42585157539531804,
+    "calls": 202,
+    "triangles": 1708035,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "tern_t08",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 2285.6200000000003,
+    "p50Ms": 1249.8999999999978,
+    "p95Ms": 10799.550000000001,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      192,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1712965
+    ],
+    "fps": 0.4375180476194642,
+    "calls": 207,
+    "triangles": 1712965,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "tern_t10",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 2235.5145454545454,
+    "p50Ms": 1249.8999999999978,
+    "p95Ms": 10799.550000000001,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      192,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1713009
+    ],
+    "fps": 0.4473243093109335,
+    "calls": 218,
+    "triangles": 1713009,
+    "resolution": [
+      1728,
+      990
+    ]
+  },
+  {
+    "key": "tern_t12",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 2186.144347826087,
+    "p50Ms": 1233.2999999999993,
+    "p95Ms": 10799.550000000001,
+    "p99Ms": 14116.099999999999,
+    "callsRange": [
+      192,
+      370
+    ],
+    "triangleRange": [
+      1475447,
+      1713009
+    ],
+    "fps": 0.4574263364605384,
+    "calls": 207,
+    "triangles": 1712965,
+    "resolution": [
+      1728,
+      990
+    ]
+  }
+]

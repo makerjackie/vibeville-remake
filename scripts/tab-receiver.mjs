@@ -2,6 +2,7 @@ import { createServer } from 'node:http'
 import { randomUUID } from 'node:crypto'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { checkSample } from './render-checks.js'
 
 // This transport only accepts frames for this job from a same-machine Vite QA page.
 export async function runInLocalTab({keys,performanceRun,out,compare}){
@@ -43,7 +44,7 @@ export async function runInLocalTab({keys,performanceRun,out,compare}){
         if(key!=='tern_night')compare(key)
       }else if(action==='stats'){
         const stats=JSON.parse(body)
-        if(!stats.renderer||/SwiftShader|llvmpipe|unknown/i.test(stats.renderer))throw Error('Hardware WebGL required: '+stats.renderer)
+        checkSample(stats,{performanceRun})
         if(key!==frames[results.length])throw Error('Frame order mismatch')
         results.push({key,...stats,capture:'local Chrome tab'})
         console.log(key,Math.round(stats.fps)+' fps',stats.calls+' calls',stats.renderer)

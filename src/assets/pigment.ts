@@ -55,7 +55,7 @@ export function pigmentSheet(){
     }
   }
   sheet=new T.CanvasTexture(canvas);sheet.name='Gouache · wash, pigment, bristle'
-  sheet.wrapS=sheet.wrapT=T.RepeatWrapping;sheet.anisotropy=4
+  sheet.wrapS=sheet.wrapT=T.RepeatWrapping;sheet.anisotropy=2
   sheet.colorSpace=T.NoColorSpace
   return sheet
 }
@@ -69,13 +69,14 @@ export function paintMaterial(mat:LitMaterial,surface:Surface){
   painted.add(mat)
   const upstream=mat.onBeforeCompile,oldKey=mat.customProgramCacheKey()
   const [size,load,relief]=swatches[surface]
-  const projection:Partial<Record<Surface,string>>={
+  const projection:Record<Surface,string>={
     meadow:'strokePosition.xz',
     mountain:'vec2(dot(strokePosition.xz,vec2(.68,.32)),strokePosition.y*3.8+.16*sin(strokePosition.x*3.4)+.21*sin(strokePosition.z*3.3))',
-    canopy:'vec2(dot(strokePosition.xz,vec2(.82,-.50)),strokePosition.y+.31*strokePosition.z)'
+    canopy:'vec2(dot(strokePosition.xz,vec2(.82,-.50)),strokePosition.y+.31*strokePosition.z)',
+    woodwork:'vec2(strokePosition.x-.68*strokePosition.z,strokePosition.y+.37*strokePosition.z)',
+    figure:'vec2(strokePosition.x+.52*strokePosition.z,strokePosition.y-.43*strokePosition.z)',
+    stone:'vec2(strokePosition.x+.47*strokePosition.z,strokePosition.y+.69*strokePosition.z)'
   }
-  const coordinates=projection[surface]
-  const dab=coordinates?'texture2D(strokeTile,'+coordinates+').rgb':'readStrokes(strokePosition,strokePlane)'
   mat.customProgramCacheKey=()=>oldKey+'-gouache-'+surface
   mat.onBeforeCompile=function(shader,renderer){
     upstream.call(this,shader,renderer)
@@ -88,33 +89,26 @@ export function paintMaterial(mat:LitMaterial,surface:Surface){
       #include <common>
       uniform float strokeScale;
       varying vec3 strokePosition;
-      varying vec3 strokePlane;
+      varying vec2 strokeUV;
     `).replace('#include <project_vertex>',`
       // Rest coordinates are shared with the low-resolution reflection pass.
       vec3 paintPos=position;
-      vec3 paintN=normal;
       #ifdef USE_INSTANCING
         paintPos=(instanceMatrix*vec4(position,1.)).xyz;
-        paintN=mat3(instanceMatrix)*normal;
       #endif
       strokePosition=paintPos*strokeScale;
-      strokePlane=normalize(paintN);
+      strokeUV=${projection[surface]};
       #include <project_vertex>
     `)
     shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`
       #include <common>
       uniform sampler2D strokeTile;
       uniform float strokeLoad,strokeRelief,moonWash;
-      varying vec3 strokePosition,strokePlane;
-      vec3 readStrokes(vec3 p,vec3 n){
-        vec3 w=abs(n)+.001;w*=w;w*=w;w/=dot(w,vec3(1.));
-        return w.x*texture2D(strokeTile,p.zy+vec2(.19,.47)).rgb+
-               w.y*texture2D(strokeTile,p.xz).rgb+
-               w.z*texture2D(strokeTile,p.xy+vec2(.53,.21)).rgb;
-      }
+      varying vec3 strokePosition;
+      varying vec2 strokeUV;
     `).replace('#include <color_fragment>',`
       #include <color_fragment>
-      vec3 brush=${dab}-.5;
+      vec3 brush=texture2D(strokeTile,strokeUV).rgb-.5;
       float coverage=${surface==='meadow'?'mix(.34,1.,smoothstep(.13,.82,vSurfaceMix.x))*(1.-.44*clamp(vSurfaceMix.y,0.,1.))':'1.'};
       vec2 washUV=vec2(strokePosition.x+.43*strokePosition.z,strokePosition.y+.59*strokePosition.z);
       vec3 wash=texture2D(strokeTile,washUV*.28+vec2(.29,.73)).rgb-.5;

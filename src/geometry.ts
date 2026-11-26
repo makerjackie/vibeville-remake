@@ -1,6 +1,9 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
+// Visible to the main camera. The 480px water mirror only needs the larger silhouettes.
+export const fineDetailLayer=1
+
 export function random(seed:number) {
   let state=seed>>>0
   return ()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}

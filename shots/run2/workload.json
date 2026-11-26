@@ -1,0 +1,197 @@
+{
+  "measurement": "Frozen preset workload, including requested shadow and reflection refresh",
+  "frames": [
+    {
+      "key": "saffron_t00",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "saffron",
+      "time": "day",
+      "calls": 334,
+      "triangles": 1484411
+    },
+    {
+      "key": "saffron_t03",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "saffron",
+      "time": "day",
+      "calls": 309,
+      "triangles": 1475447
+    },
+    {
+      "key": "saffron_t06",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "saffron",
+      "time": "day",
+      "calls": 314,
+      "triangles": 1482959
+    },
+    {
+      "key": "saffron_t09",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "saffron",
+      "time": "day",
+      "calls": 334,
+      "triangles": 1484411
+    },
+    {
+      "key": "saffron_t12",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "saffron",
+      "time": "day",
+      "calls": 334,
+      "triangles": 1484411
+    },
+    {
+      "key": "saffron_t15",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "saffron",
+      "time": "dusk",
+      "calls": 370,
+      "triangles": 1488047
+    },
+    {
+      "key": "saffron_t18",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "saffron",
+      "time": "night",
+      "calls": 357,
+      "triangles": 1487971
+    },
+    {
+      "key": "saffron_t21",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "saffron",
+      "time": "night",
+      "calls": 368,
+      "triangles": 1488015
+    },
+    {
+      "key": "saffron_t24",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "saffron",
+      "time": "night",
+      "calls": 368,
+      "triangles": 1488015
+    },
+    {
+      "key": "tern_t00",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "tern",
+      "time": "day",
+      "calls": 207,
+      "triangles": 1712965
+    },
+    {
+      "key": "tern_t02",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "tern",
+      "time": "day",
+      "calls": 215,
+      "triangles": 1712741
+    },
+    {
+      "key": "tern_t04",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "tern",
+      "time": "day",
+      "calls": 193,
+      "triangles": 1703803
+    },
+    {
+      "key": "tern_t06",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "tern",
+      "time": "day",
+      "calls": 202,
+      "triangles": 1708035
+    },
+    {
+      "key": "tern_t08",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "tern",
+      "time": "day",
+      "calls": 207,
+      "triangles": 1712965
+    },
+    {
+      "key": "tern_t10",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "tern",
+      "time": "day",
+      "calls": 218,
+      "triangles": 1713009
+    },
+    {
+      "key": "tern_t12",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "scene": "tern",
+      "time": "day",
+      "calls": 207,
+      "triangles": 1712965
+    }
+  ]
+}

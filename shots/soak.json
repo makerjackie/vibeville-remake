@@ -1,0 +1,300 @@
+{
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+  "warmup": [
+    {
+      "scene": "tern",
+      "time": "day",
+      "geometries": 182,
+      "textures": 64,
+      "programs": 35,
+      "renderedFrames": 29
+    },
+    {
+      "scene": "saffron",
+      "time": "dusk",
+      "geometries": 192,
+      "textures": 65,
+      "programs": 59,
+      "renderedFrames": 41
+    },
+    {
+      "scene": "tern",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 80,
+      "renderedFrames": 53
+    },
+    {
+      "scene": "saffron",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 65
+    },
+    {
+      "scene": "tern",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 77
+    },
+    {
+      "scene": "saffron",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 89
+    }
+  ],
+  "switches": [
+    {
+      "scene": "tern",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 101
+    },
+    {
+      "scene": "saffron",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 113
+    },
+    {
+      "scene": "tern",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 125
+    },
+    {
+      "scene": "saffron",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 137
+    },
+    {
+      "scene": "tern",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 149
+    },
+    {
+      "scene": "saffron",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 161
+    },
+    {
+      "scene": "tern",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 173
+    },
+    {
+      "scene": "saffron",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 185
+    },
+    {
+      "scene": "tern",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 197
+    },
+    {
+      "scene": "saffron",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 209
+    },
+    {
+      "scene": "tern",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 221
+    },
+    {
+      "scene": "saffron",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 233
+    },
+    {
+      "scene": "tern",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 245
+    },
+    {
+      "scene": "saffron",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 257
+    },
+    {
+      "scene": "tern",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 269
+    },
+    {
+      "scene": "saffron",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 281
+    },
+    {
+      "scene": "tern",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 293
+    },
+    {
+      "scene": "saffron",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 305
+    },
+    {
+      "scene": "tern",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 317
+    },
+    {
+      "scene": "saffron",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 329
+    },
+    {
+      "scene": "tern",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 341
+    },
+    {
+      "scene": "saffron",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 353
+    },
+    {
+      "scene": "tern",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 365
+    },
+    {
+      "scene": "saffron",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 377
+    },
+    {
+      "scene": "tern",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 389
+    },
+    {
+      "scene": "saffron",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 401
+    },
+    {
+      "scene": "tern",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 413
+    },
+    {
+      "scene": "saffron",
+      "time": "day",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 425
+    },
+    {
+      "scene": "tern",
+      "time": "dusk",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 437
+    },
+    {
+      "scene": "saffron",
+      "time": "night",
+      "geometries": 195,
+      "textures": 65,
+      "programs": 83,
+      "renderedFrames": 449
+    }
+  ],
+  "contextLost": false,
+  "contextLossCount": 0,
+  "zeroDrawFrames": 0,
+  "renderedFrames": 449,
+  "gpuWaitFrames": 0
+}

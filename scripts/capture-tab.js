@@ -1,9 +1,9 @@
 import {photograph} from './capture-photo.js'
+import {checkHealth,checkSample,waitForDraws} from './render-checks.js'
 
 const bridge='http://127.0.0.1:5299'
 const frame=document.querySelector('iframe'),status=document.querySelector('[role=status]')
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
-const nextFrame=win=>new Promise(resolve=>win.requestAnimationFrame(resolve))
 let previousJob=''
 function fit(){
   const scale=Math.min(innerWidth/frame.width,(innerHeight-42)/frame.height,1)
@@ -35,12 +35,12 @@ async function run(job){
       api.setPreset(key==='tern_night'?'tern_t10':key)
       if(key==='tern_night')api.setTime('night')
       api.freeze(!job.performanceRun,2.4)
-      const count=job.performanceRun?230:5
-      for(let i=0;i<count;i++)await nextFrame(win)
+      await waitForDraws(win,job.performanceRun?222:5)
       const stats=api.stats()
-      if(!stats.renderer||/SwiftShader|llvmpipe|unknown/i.test(stats.renderer))throw Error('Hardware WebGL required: '+stats.renderer)
+      checkSample(stats,{performanceRun:job.performanceRun})
       if(!job.performanceRun){
         const jpg=await photograph(win.document,api)
+        checkHealth(api.health())
         await post('image',key,jpg)
       }
       if(errors.length)throw Error(errors.join('\n'))

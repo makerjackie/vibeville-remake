@@ -215,12 +215,12 @@ export function createActors(ground:(x:number,z:number)=>number,sheepSpots:Spot[
   if(sheepSpots.length)root.add(ewes,muzzles)
 
   const joint=new T.Object3D(),parent=new T.Matrix4(),combined=new T.Matrix4()
-  const sample=new T.Vector2(), across=new T.Vector2()
+  const sample=new T.Vector2(), across=new T.Vector2(),trailStart=new T.Vector2(),delta=new T.Vector3()
   const path:T.Vector2[]=[]
   let following=false
   let moving=0, stride=0, motion=0, targetTurn=.29
   function traceAt(distance:number){
-    let previous=new T.Vector2(player.position.x,player.position.z)
+    let previous=trailStart.set(player.position.x,player.position.z)
     for(const knot of path){
       const segment=previous.distanceTo(knot)
       if(segment>=distance && segment>0){
@@ -271,7 +271,7 @@ export function createActors(ground:(x:number,z:number)=>number,sheepSpots:Spot[
     update(0,0)
   }
   function move(dx:number,dz:number){
-    const delta=new T.Vector3()
+    delta.set(0,0,0)
     if(!Number.isFinite(dx+dz)||!(dx||dz))return delta
     const {x,y,z}=player.position
     // Test each small step so a larger command cannot jump across the stream.

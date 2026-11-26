@@ -4,7 +4,7 @@ import {paintObjects,moonWash} from './assets/pigment'
 import {horizon} from './assets/horizon'
 import {atmosphere,ground,height,stones} from './landscape'
 import {reflectingWater as water} from './assets/reflecting-water'
-import {batchStatic,put} from './geometry'
+import {batchStatic,put,fineDetailLayer} from './geometry'
 import {cobbles,flight,plantVillage,groundContacts} from './dressing'
 import {lamps,smoke} from './effects'
 import {boat} from './assets/harbor'
@@ -47,11 +47,12 @@ export function createWorld(id: Village) {
   }
   const actors=createActors(actorFloor,data.sheepSpots)
   const terrain=ground(id,groundContacts(data.zones,stand)),peaks=horizon(id),rocks=stones(id),paving=cobbles(id)
+  paving.layers.set(fineDetailLayer)
   paintObjects(terrain,'meadow');paintObjects(stand,'canopy');paintObjects(peaks,'mountain')
   paintObjects(rocks,'stone');paintObjects(paving,'stone')
   paintObjects(fixed,'woodwork');paintObjects(skiff,'woodwork');paintObjects(actors.root,'figure')
   root.add(s.mesh,sea.mesh,terrain,peaks,rocks,paving,stand,fixed,puffs.obj,lit.group,birds.root,actors.root)
-  return {root,position:actors.position,flock:actors.flock,setTime(t:Lighting){
+  return {root,reflect:sea.reflect,position:actors.position,flock:actors.flock,setTime(t:Lighting){
     moonWash.value=t==='night'?1:t==='dusk'?.15:0
     for(const w of windows){w.emissive.set(t==='day'?'#000000':'#ffc45a');w.emissiveIntensity=t==='night'?1.9:.78}
     lit.setTime(t);s.setTime(t);sea.setTime(t);puffs.setTime(t)

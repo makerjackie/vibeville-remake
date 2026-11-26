@@ -165,8 +165,11 @@ export function reflectingWater(id:Village) {
   const markers:T.Vector3[]=[]
   let refresh=true, lastReflection=-Infinity
   const previousEye=new T.Vector3(), previousAim=new T.Quaternion(), eye=new T.Vector3()
-  const renderMirror=surface.onBeforeRender.bind(surface)
-  surface.onBeforeRender=(renderer,scene,camera,geometry,mat,group)=>{
+  // Reflector implements the three-argument form of the Object3D hook.
+  const renderMirror=surface.onBeforeRender.bind(surface) as (renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera)=>void
+  surface.onBeforeRender=()=>{}
+  function reflect(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera){
+    camera.updateWorldMatrix(true,false)
     eye.setFromMatrixPosition(camera.matrixWorld)
     for(let i=0;i<markers.length;i++){
       const p=markers[i],ratio=p.y/Math.max(.05,eye.y+p.y)
@@ -175,8 +178,10 @@ export function reflectingWater(id:Village) {
     }
     const now=performance.now(), moved=eye.distanceToSquared(previousEye)>.013 || Math.abs(camera.quaternion.dot(previousAim))<.99997
     // Texture coordinates remain tied to world space while the previous projection is reused.
-    if(!refresh && now-lastReflection<(moved?75:320))return
-    renderMirror(renderer,scene,camera,geometry,mat,group)
+    if(!refresh && (renderer.shadowMap.needsUpdate || now-lastReflection<(moved?75:320)))return
+    // Complete the mirror before the village pass, keeping its color and depth tiles together.
+    surface.updateWorldMatrix(true,false)
+    renderMirror(renderer,scene,camera)
     previousEye.copy(eye);previousAim.copy(camera.quaternion)
     lastReflection=now;refresh=false
   }
@@ -188,7 +193,7 @@ export function reflectingWater(id:Village) {
   }
   setTime('day')
   return {
-    mesh:surface,
+    mesh:surface,reflect,
     update(t:number){u.clock.value=t},
     setTime,
     setLights(points:T.Vector3[]){

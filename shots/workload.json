@@ -3,195 +3,195 @@
   "frames": [
     {
       "key": "saffron_t00",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "saffron",
       "time": "day",
-      "calls": 334,
-      "triangles": 1484411
+      "calls": 325,
+      "triangles": 951449
     },
     {
       "key": "saffron_t03",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "saffron",
       "time": "day",
-      "calls": 309,
-      "triangles": 1475447
+      "calls": 301,
+      "triangles": 945995
     },
     {
       "key": "saffron_t06",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "saffron",
       "time": "day",
-      "calls": 314,
-      "triangles": 1482959
+      "calls": 305,
+      "triangles": 949997
     },
     {
       "key": "saffron_t09",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "saffron",
       "time": "day",
-      "calls": 334,
-      "triangles": 1484411
+      "calls": 325,
+      "triangles": 951449
     },
     {
       "key": "saffron_t12",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "saffron",
       "time": "day",
-      "calls": 334,
-      "triangles": 1484411
+      "calls": 325,
+      "triangles": 951449
     },
     {
       "key": "saffron_t15",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "saffron",
       "time": "dusk",
-      "calls": 370,
-      "triangles": 1488047
+      "calls": 361,
+      "triangles": 955085
     },
     {
       "key": "saffron_t18",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "saffron",
       "time": "night",
-      "calls": 357,
-      "triangles": 1487971
+      "calls": 348,
+      "triangles": 955009
     },
     {
       "key": "saffron_t21",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "saffron",
       "time": "night",
-      "calls": 368,
-      "triangles": 1488015
+      "calls": 359,
+      "triangles": 955053
     },
     {
       "key": "saffron_t24",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "saffron",
       "time": "night",
-      "calls": 368,
-      "triangles": 1488015
+      "calls": 359,
+      "triangles": 955053
     },
     {
       "key": "tern_t00",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "tern",
       "time": "day",
-      "calls": 207,
-      "triangles": 1712965
+      "calls": 199,
+      "triangles": 969266
     },
     {
       "key": "tern_t02",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "tern",
       "time": "day",
-      "calls": 215,
-      "triangles": 1712741
+      "calls": 207,
+      "triangles": 969042
     },
     {
       "key": "tern_t04",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "tern",
       "time": "day",
-      "calls": 193,
-      "triangles": 1703803
+      "calls": 185,
+      "triangles": 961364
     },
     {
       "key": "tern_t06",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "tern",
       "time": "day",
-      "calls": 202,
-      "triangles": 1708035
+      "calls": 194,
+      "triangles": 965596
     },
     {
       "key": "tern_t08",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "tern",
       "time": "day",
-      "calls": 207,
-      "triangles": 1712965
+      "calls": 199,
+      "triangles": 969266
     },
     {
       "key": "tern_t10",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "tern",
       "time": "day",
-      "calls": 218,
-      "triangles": 1713009
+      "calls": 210,
+      "triangles": 969310
     },
     {
       "key": "tern_t12",
-      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
       "resolution": [
         1920,
         1080
       ],
       "scene": "tern",
       "time": "day",
-      "calls": 207,
-      "triangles": 1712965
+      "calls": 199,
+      "triangles": 969266
     }
   ]
 }

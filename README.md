@@ -32,9 +32,14 @@ pnpm shots
 pnpm shots tern_t04 saffron_t21
 pnpm shots --interactions
 pnpm shots --perf
+pnpm shots --soak
 ```
 
-每个预设生成一张 1728×990 实拍和一张左右并排对比图。左边是视频参考，右边是 WebGL 画面。交互检查使用实际键盘和鼠标事件，还会保存燕鸥湾的夜景。性能模式使用 1920×1080、像素比 1，每个机位连续运行动画至少 222 帧，报告最后 180 帧的 rAF 间隔、绘制次数和三角形数。范围包含需要更新反射等额外绘制的帧。
+每个预设生成一张 1728×990 实拍和一张左右并排对比图。左边是视频参考，右边是 WebGL 画面。交互检查使用实际键盘和鼠标事件，还会保存燕鸥湾的夜景。
+
+`--perf` 在同一 Metal 页面上以 1920×1080、像素比 1 连续测量全部预设。每镜头等待 222 个实际绘制的动画帧，统计最后 180 个帧间隔。间隔包括等待 GPU 的时间，绘制次数和三角形数包括阴影、反射及全屏处理。遇到空绘制、上下文丢失、低于 58 FPS 或 P95 超过 17.5 ms 会以非零状态退出。[逐镜数据](shots/performance.json)
+
+`--soak` 先预热两个村庄的三种光照，再连续切换 30 次，每次至少绘制 12 帧。脚本逐次对照已预热的几何体和贴图数量。[浸泡记录](shots/soak.json)
 
 ### 第二轮画面对照
 
@@ -47,7 +52,7 @@ pnpm shots --perf
 
 默认的 `pnpm shots --perf` 使用硬件 Chrome。若启动独立 Chrome 受限，可在本机 Chrome 打开独立采样页，保持该页在前台，再执行 `pnpm shots --local-tab --perf`。本机接收器只监听 127.0.0.1:5299。它从该标签页接收显卡标识和 16 个机位的原生 1920×1080 帧间隔，完成后写入 `shots/performance.json`。同一入口也支持用 `pnpm shots --local-tab` 拍图。[本地采样页](http://127.0.0.1:5288/scripts/capture.html)
 
-视觉复核可显式选择 Chromium Headless Shell，设置 `VIBEVILLE_REVIEW_BROWSER` 为可执行文件路径后运行 `pnpm shots --software-review`。该模式使用 SwiftShader。附加 `--workload` 会在 1080p 记录逐镜绘制次数和三角形数，帧率须用硬件采样。第一轮的 Metal 帧时间和第二轮的固定机位负载分别归档。[第一轮性能基线](shots/run1/performance.json) · [第二轮 1080p 绘制负载](shots/workload.json)
+视觉复核可显式选择 Chromium Headless Shell，设置 `VIBEVILLE_REVIEW_BROWSER` 为可执行文件路径后运行 `pnpm shots --software-review`。该模式使用 SwiftShader。附加 `--workload` 会在 1080p 记录逐镜绘制次数和三角形数，帧率须用硬件采样。第一轮的 Metal 帧时间和第二轮的固定机位负载分别归档。[第一轮性能基线](shots/run1/performance.json) · [第二轮 1080p 绘制负载](shots/run2/workload.json)
 
 ## 调试接口
 
@@ -63,6 +68,8 @@ village.camera()                   // 当前相机与轨道目标坐标
 village.player()                   // 旅行者的世界坐标
 village.flock()                    // 四只鹅的平面坐标
 village.stats()                    // GPU、分辨率、帧间隔与绘制统计
+village.stats().memory             // renderer.info.memory 中的 geometries 和 textures
+village.health()                   // 当前 contextLost、累计丢失次数、空绘制和成功渲染帧数
 village.freeze(true, 2.4)          // 固定动画采样时刻
 village.freeze(false)              // 恢复动画
 ```

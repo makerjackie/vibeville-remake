@@ -3,7 +3,7 @@ import {cutLimestone,bluffLedges} from './assets/rockbeds'
 import {cirrus} from './assets/cirrus'
 import {cloudBanks} from './assets/cloud-banks'
 import {groundMaterial} from './assets/ground-paint'
-import {clamp,hash,noise,random,smooth,triangles} from './geometry'
+import {clamp,fineDetailLayer,hash,noise,random,smooth,triangles} from './geometry'
 import type {Village, Lighting} from './presets'
 
 export const shore=(id:Village,x:number)=>id==='tern'?10.3+.8*Math.sin(x*.38)+.85*Math.sin(x*.18+.1):11.1+.94*Math.sin(x*.38+1)+.95*Math.sin(x*.15)+Math.max(0,x)*.29
@@ -86,8 +86,21 @@ export function ground(id:Village,contact:(x:number,z:number)=>number){
     if(i&&j){const a=i*(nx+1)+j,b=a-nx-1;idx.push(a-1,a,b-1,a,b,b-1)}
   }
   const g=triangles(pos,cols,uv);g.setIndex(idx);g.computeVertexNormals()
+  // The 480px mirror samples alternate terrain vertices, including the last row and column.
+  const fullCount=idx.length
+  for(let i=0;i<nz;i+=2)for(let j=0;j<nx;j+=2){
+    const left=i*(nx+1)+j,right=left+Math.min(2,nx-j)
+    const stride=Math.min(2,nz-i)*(nx+1)
+    idx.push(left+stride,right+stride,left,right+stride,right,left)
+  }
+  const mirrorCount=idx.length-fullCount
+  g.setIndex(idx)
   g.setAttribute('surface',new T.Float32BufferAttribute(surfaces,2))
   const m=new T.Mesh(g,groundMaterial());m.receiveShadow=true
+  m.onBeforeRender=(_renderer,_scene,camera)=>{
+    if(camera.layers.isEnabled(fineDetailLayer))g.setDrawRange(0,fullCount)
+    else g.setDrawRange(fullCount,mirrorCount)
+  }
   return m
 }
 export function elevationTexture(id:Village) {
@@ -158,7 +171,8 @@ export function atmosphere(){
  #include <colorspace_fragment>
  }`
  }))
- dome.renderOrder=-10
+ // Opaque terrain and buildings fill depth first, so the sky shader only shades exposed sky.
+ dome.renderOrder=10
  const sky=new T.Group(),banks=cloudBanks();sky.add(dome,banks)
  return {mesh:sky,setTime(t:Lighting){
    banks.visible=t!=='night'

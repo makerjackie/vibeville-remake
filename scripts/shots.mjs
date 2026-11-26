@@ -5,6 +5,7 @@ import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { runInLocalTab } from './tab-receiver.mjs'
+import { checkSample } from './render-checks.js'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const url='http://127.0.0.1:5288'
@@ -14,9 +15,10 @@ process.env.TMPDIR=work
 const profile=await mkdtemp(join(work,'chrome-'))
 const options=process.argv.slice(2).filter(x=>!x.startsWith('--'))
 const performanceRun=process.argv.includes('--perf')
+const soak=process.argv.includes('--soak')
 const softwareReview=process.argv.includes('--software-review')
 const workload=process.argv.includes('--workload')
-if(workload&&(performanceRun||process.argv.includes('--local-tab')))throw Error('Choose one capture mode for this run')
+if((workload&&(performanceRun||soak)) || ((workload||soak)&&process.argv.includes('--local-tab')))throw Error('Use the Playwright runner for workload and soak tests')
 if(softwareReview && (performanceRun||!process.env.VIBEVILLE_REVIEW_BROWSER))throw Error('Visual-only mode requires VIBEVILLE_REVIEW_BROWSER and cannot measure GPU performance')
 function makeComparison(key){
   const file=key+'.jpg',img=join(out,file)
@@ -38,7 +40,7 @@ try{
     await runInLocalTab({keys,performanceRun,out,compare:makeComparison})
   }else{
   browser=await chromium.launchPersistentContext(profile,{
-    ...(softwareReview?{executablePath:process.env.VIBEVILLE_REVIEW_BROWSER}:{channel:'chrome'}),headless:true,viewport:(performanceRun||workload)?{width:1920,height:1080}:{width:1728,height:990},deviceScaleFactor:1,
+    ...(softwareReview?{executablePath:process.env.VIBEVILLE_REVIEW_BROWSER}:{channel:'chrome'}),headless:true,viewport:(performanceRun||soak||workload)?{width:1920,height:1080}:{width:1728,height:990},deviceScaleFactor:1,
     args:[...(softwareReview?['--single-process','--in-process-gpu','--use-gl=angle','--use-angle=swiftshader','--disable-gpu-compositing','--disable-accelerated-2d-canvas','--disable-gpu-rasterization','--enable-unsafe-swiftshader']:['--use-angle=metal']),'--enable-gpu','--ignore-gpu-blocklist','--disable-background-timer-throttling','--disable-renderer-backgrounding','--no-first-run'],
     ignoreDefaultArgs:['--disable-gpu']
   })
@@ -46,33 +48,49 @@ try{
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
-  await page.goto(softwareReview?url+'/?still-review':url,{waitUntil:'networkidle'})
+  await page.goto(performanceRun||soak?url:url+'/?still-review',{waitUntil:'networkidle'})
   await page.waitForFunction(()=>window.__VIBEVILLE__,null,{timeout:20000})
   const initial=await page.evaluate(()=>window.__VIBEVILLE__.stats())
-  if(!initial.renderer||(!softwareReview&&/SwiftShader|llvmpipe|unknown/i.test(initial.renderer)))throw Error('Hardware WebGL required: '+initial.renderer)
+  checkSample(initial,{hardware:!softwareReview})
   console.log(softwareReview?'Visual review only, '+initial.renderer:initial.renderer)
   const known=await page.evaluate(()=>window.__VIBEVILLE__.presets)
   if(referenceFiles.some(f=>!known.includes(f.slice(0,-4))))throw Error('A reference is missing its camera preset')
   const results=[]
-  for(const file of files){
+  for(const file of soak&&!performanceRun?[]:files){
     const key=file.slice(0,-4)
-    await page.evaluate(k=>{const app=window.__VIBEVILLE__;app.setPreset(k);app.freeze(true,2.4)},key)
-    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done)))))
+    const stats=await page.evaluate(async ({key,performanceRun})=>{
+      const {waitForDraws}=await import('/scripts/render-checks.js')
+      const app=window.__VIBEVILLE__
+      app.setPreset(key)
+      app.freeze(true,2.4)
+      await waitForDraws(window,1)
+      if(performanceRun){
+        app.freeze(false)
+        await waitForDraws(window,222)
+      }
+      return app.stats()
+    },{key,performanceRun}).catch(error=>{throw Error(key+' · '+error.message)})
+    try{checkSample(stats,{hardware:!softwareReview,performanceRun})}catch(error){throw Error(key+' · '+error.message+' · '+JSON.stringify(stats))}
     const img=join(out,key+'.jpg')
     if(!performanceRun&&!workload){
       await page.screenshot({path:img,type:'jpeg',quality:94,timeout:60000})
       makeComparison(key)
     }
-    if(performanceRun){
-      await page.evaluate(()=>window.__VIBEVILLE__.freeze(false))
-      await page.evaluate(()=>new Promise(done=>{let frames=0;function next(){if(++frames>=222)done();else requestAnimationFrame(next)}requestAnimationFrame(next)}))
-    }
-    const stats=await page.evaluate(()=>window.__VIBEVILLE__.stats())
     const {renderer,resolution,scene,time,calls,triangles}=stats
     if(workload && (resolution[0]!==1920||resolution[1]!==1080))throw Error('Expected native 1920 × 1080')
     results.push(softwareReview||workload?{key,renderer,resolution,scene,time,calls,triangles}:{key,...stats})
-    console.log(key,...(performanceRun?[Math.round(stats.fps)+' fps']:[]),calls+' calls',triangles+' tris')
+    console.log(key,...(performanceRun?[stats.fps.toFixed(2)+' fps','p95 '+stats.p95Ms.toFixed(1)+' ms','peak '+stats.triangleRange[1]+' tris']:[]),calls+' calls',triangles+' tris')
     if(errors.length)throw Error(errors.join('\n'))
+  }
+  if(soak){
+    const report=await page.evaluate(async()=>{
+      const {soakWorlds}=await import('/scripts/render-checks.js')
+      return soakWorlds(window)
+    })
+    if(errors.length)throw Error(errors.join('\n'))
+    await writeFile(join(out,'soak.json'),JSON.stringify(report,null,2)+'\n')
+    const last=report.switches.at(-1)
+    console.log(report.switches.length+' switches passed: '+last.geometries+' geometries, '+last.textures+' textures')
   }
   if(process.argv.includes('--interactions')){
     const app=()=>page.evaluate(()=>({p:window.__VIBEVILLE__.player(),geese:window.__VIBEVILLE__.flock(),cam:window.__VIBEVILLE__.camera(),stats:window.__VIBEVILLE__.stats()}))
@@ -105,11 +123,13 @@ try{
     await page.selectOption('#village','saffron')
     if((await app()).stats.scene!=='saffron'||(await app()).stats.time!=='night')throw Error('Scene switch lost lighting')
     await page.selectOption('#day','day')
+    await page.evaluate(async()=>{const {waitForDraws}=await import('/scripts/render-checks.js');await waitForDraws(window,1)})
     if(errors.length)throw Error(errors.join('\n'))
     console.log('Passed keyboard, flock, camera follow, orbit, zoom, HUD, night, and scene-switch checks')
   }
   const report=workload?{measurement:'Frozen preset workload, including requested shadow and reflection refresh',frames:results}:results
-  await writeFile(join(out,performanceRun?'performance.json':workload?'workload.json':'capture.json'),JSON.stringify(report,null,2)+'\n')
+  checkSample(await page.evaluate(()=>window.__VIBEVILLE__.stats()),{hardware:!softwareReview})
+  if(results.length)await writeFile(join(out,performanceRun?'performance.json':workload?'workload.json':'capture.json'),JSON.stringify(report,null,2)+'\n')
   }
 }finally{
   if(browser)await browser.close()

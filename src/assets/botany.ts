@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import {foliagePigment} from './sprays'
+import {fineDetailLayer} from '../geometry'
 
 export type TreeKind = 'cypress' | 'autumn' | 'pine' | 'olive' | 'shrub'
 export type GrassKind = 'grass' | 'lavender' | 'poppy' | 'wildflower' | 'agave'
@@ -53,6 +54,7 @@ class Painter {
   uv: number[] = []
   wind: number[] = []
   indices: number[] = []
+  leaves: number[] = []
   constructor(readonly rand: Rng) {}
   vertex(p: V, color: THREE.Color, u: number, v: number, w: number) {
     this.positions.push(p.x, p.y, p.z)
@@ -68,7 +70,8 @@ class Painter {
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.colors, 3))
     g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2))
     g.setAttribute('sway', new THREE.Float32BufferAttribute(this.wind, 1))
-    g.setIndex(this.indices)
+    g.setIndex(this.indices.concat(this.leaves))
+    if(this.leaves.length)g.userData.crownIndices=this.indices.length
     g.computeVertexNormals()
     return g
   }
@@ -141,7 +144,7 @@ function tuft(p: Painter, center: V, rx: number, ry: number, rz: number, lower: 
         const ridge=p.vertex(mid.clone().addScaledVector(normal,w*.32),color.clone().multiplyScalar(1.16),.47,.66,wind)
         const right=p.vertex(mid.clone().addScaledVector(side,w),color,.95,.55,wind)
         const end=p.vertex(tip,color.clone().multiplyScalar(1.08),.5,1,wind)
-        p.tri(tail,left,ridge);p.tri(tail,ridge,right);p.tri(left,end,ridge);p.tri(ridge,end,right)
+        p.leaves.push(tail,left,ridge,tail,ridge,right,left,end,ridge,ridge,end,right)
       }
     }
   }
@@ -159,9 +162,8 @@ function blade(p: Painter, root: V, angle: number, reach: number, height: number
   const start=p.vertex(root,palette(low),0,0,.08*flex)
   const l=p.vertex(mid.clone().sub(edge),palette(high,.82),0,.55,.55*flex)
   const r=p.vertex(mid.clone().add(edge),palette(high,.95),1,.55,.55*flex)
-  const keel=p.vertex(mid.clone().add(point(-dx*width*.35,width*.24,-dz*width*.35)),palette(high),.5,.6,.57*flex)
   const t=p.vertex(tip,palette(high,1.06),.55,1,flex)
-  p.tri(start,l,keel);p.tri(start,keel,r);p.tri(l,t,keel);p.tri(keel,t,r)
+  p.tri(start,l,t);p.tri(start,t,r)
 }
 
 // A single folded spray has a scalloped end and a central, light-catching ridge.
@@ -175,8 +177,8 @@ function spray(p:Painter,root:V,angle:number,w:number,h:number,reach:number,shad
   const edge=[left,at(-.87,.91,.77,light),at(-.42,.72,.90,shade.clone().lerp(light,.75)),
     at(-.16,1.06,.70,light),at(.13,.80,.92,shade.clone().lerp(light,.70)),
     at(.61,.91,.66,light),at(.73,.61,.79,light),right]
-  p.tri(base,left,ridge);p.tri(base,ridge,right)
-  for(let i=1;i<edge.length;i++)p.tri(edge[i-1],edge[i],ridge)
+  p.leaves.push(base,left,ridge,base,ridge,right)
+  for(let i=1;i<edge.length;i++)p.leaves.push(edge[i-1],edge[i],ridge)
 }
 
 function cypress(p: Painter) {
@@ -216,7 +218,7 @@ function copperLeaf(p:Painter,root:V,angle:number,w:number,h:number,reach:number
   const ridge=at(-.10,.51,1.12,.82)
   const rim=[at(0,0,0,.05),at(-.72,.42,.65,.38),at(-.84,.88,.82,.68),at(-.49,.99,.80,.99),
     at(.05,.94,.78,.86),at(.58,1.02,.79,.97),at(.82,.84,.79,.88),at(.66,.50,.74,.58)]
-  for(let i=0;i<rim.length;i++)p.tri(rim[i],rim[(i+1)%rim.length],ridge)
+  for(let i=0;i<rim.length;i++)p.leaves.push(rim[i],rim[(i+1)%rim.length],ridge)
 }
 
 function autumn(p: Painter) {
@@ -290,12 +292,12 @@ function meadow(p: Painter, kind: GrassKind) {
       let past:number[]=[]
       for(let j=0;j<whorls.length;j++){
         const [dy,rad]=whorls[j],ring:number[]=[]
-        for(let v=0;v<4;v++){
-          const turn=a+v*Math.PI*.5+j*.46
+        for(let v=0;v<3;v++){
+          const turn=a+v*tau/3+j*.46
           const c=palette(j>4?0xa790c8:j%2?0x8869a2:0x534474,.90+.12*Math.cos(turn))
-          ring.push(p.vertex(top.clone().add(point(j*.002+Math.cos(turn)*rad,dy,Math.sin(turn)*rad)),c,v*.25,j/6,1))
+          ring.push(p.vertex(top.clone().add(point(j*.002+Math.cos(turn)*rad,dy,Math.sin(turn)*rad)),c,v/3,j/6,1))
         }
-        if(j)for(let k=0;k<4;k++){const n=(k+1)%4;p.tri(past[k],ring[k],past[n]);p.tri(past[n],ring[k],ring[n])}
+        if(j)for(let k=0;k<3;k++){const n=(k+1)%3;p.tri(past[k],ring[k],past[n]);p.tri(past[n],ring[k],ring[n])}
         past=ring
       }
     } else {
@@ -501,6 +503,13 @@ export function buildBotany(options:BotanyOptions): THREE.Group {
     batch.transforms.forEach((m,i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,batch.colors[i])})
     mesh.name=batch.kind+' stand '+batch.variant
     mesh.castShadow=['cypress','autumn','pine','olive','shrub','rail'].includes(batch.kind)
+    if(!mesh.castShadow)mesh.layers.set(fineDetailLayer)
+    // Branches and crown surfaces lead the same index buffer used by the full leafy tree.
+    const crown=geo.userData.crownIndices
+    if(crown){
+      mesh.onBeforeShadow=()=>geo.setDrawRange(0,crown)
+      mesh.onBeforeRender=(_renderer,_scene,camera)=>geo.setDrawRange(0,camera.layers.isEnabled(fineDetailLayer)?Infinity:crown)
+    }
     mesh.receiveShadow=true
     mesh.computeBoundingSphere()
     group.add(mesh)

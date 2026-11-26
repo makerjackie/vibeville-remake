@@ -2,6 +2,7 @@ import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import {paintedFrame} from './finish'
 import { createWorld } from './world'
+import {fineDetailLayer} from './geometry'
 import { presets, type Lighting, type Village } from './presets'
 import './style.css'
 
@@ -12,7 +13,8 @@ const mark=document.querySelector('#sunmark')!
 mark.innerHTML=Array.from({length:19},(_,i)=>`<path d="M17.2 2.1 19.2 1.2 18.3 15.5 17.6 16.2Z" transform="rotate(${i*360/19} 18 18)"/>`).join('')
 const stillReview=import.meta.env.DEV && location.search==='?still-review'
 let needsStill=true
-const renderer = new T.WebGLRenderer({canvas,preserveDrawingBuffer:stillReview,antialias:true,alpha:false,powerPreference:'high-performance'})
+// The paint pass performs edge antialiasing at the native target resolution.
+const renderer = new T.WebGLRenderer({canvas,preserveDrawingBuffer:stillReview,antialias:false,alpha:false,powerPreference:'high-performance'})
 let nativePixels=false
 renderer.shadowMap.enabled=true
 renderer.shadowMap.autoUpdate=false
@@ -20,7 +22,11 @@ renderer.info.autoReset=false
 const paint=paintedFrame(renderer)
 renderer.shadowMap.type=T.PCFSoftShadowMap
 const scene=new T.Scene()
+const background=new T.Color(),fog=new T.FogExp2(0xc9dcd0,.0064)
+scene.background=background
+scene.fog=fog
 const camera=new T.PerspectiveCamera(36,1,.12,330)
+camera.layers.enable(fineDetailLayer)
 const orbit=new OrbitControls(camera,canvas)
 orbit.enableDamping=true
 orbit.dampingFactor=.11
@@ -51,8 +57,8 @@ function setTime(next:Lighting) {
   needsStill=true
   time=next
   const e=environment[next]
-  scene.background=new T.Color(e.sky)
-  scene.fog=new T.FogExp2(e.haze,.0064)
+  background.setHex(e.sky)
+  fog.color.setHex(e.haze)
   ambient.color.setHex(e.upper); ambient.groundColor.setHex(e.lower); ambient.intensity=e.hemi
   sun.color.setHex(e.sun); sun.intensity=e.power
   if(next==='night')sun.position.set(-14,24,-30)
@@ -69,17 +75,17 @@ function attach(next:Village) {
     byId('title').textContent=names[next]; villageSelect.value=next
   }
 }
-function setPreset(id:string){
+function applyPreset(id:string, lighting?:Lighting){
   const p=presets[id]
   if(!p) throw Error('Unknown camera preset: '+id)
-  attach(p.scene); setTime(p.time)
+  attach(p.scene); setTime(lighting??p.time)
   orbit.enableDamping=false; orbit.update()
   camera.position.fromArray(p.eye); orbit.target.fromArray(p.target); orbit.update(); orbit.enableDamping=true
   world.resetPlayer(...p.traveler,p.gather)
 }
+function setPreset(id:string){applyPreset(id)}
 function setScene(next:Village){
-  const keep=time
-  setPreset(next==='tern'?'tern_t10':'saffron_t00'); setTime(keep)
+  applyPreset(next==='tern'?'tern_t10':'saffron_t00',time)
 }
 villageSelect.onchange=()=>{setScene(villageSelect.value as Village);villageSelect.blur()}
 timeSelect.onchange=()=>{setTime(timeSelect.value as Lighting);timeSelect.blur()}
@@ -99,15 +105,47 @@ function resize(){
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
 window.addEventListener('resize',resize); resize()
-const frameTimes:number[]=[]
+const gl=renderer.getContext() as WebGL2RenderingContext
+function readRenderer(){
+  const ext=gl.getExtension('WEBGL_debug_renderer_info')
+  return ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):'unknown'
+}
+let rendererName=readRenderer(), contextLossCount=0, zeroDrawFrames=0, renderedFrames=0, gpuWaitFrames=0
+const inFlight:WebGLSync[]=[]
+const frameTimes:number[]=[], draws:number[]=[], faces:number[]=[]
 let last=0,lastShadow=-Infinity
-const draws:number[]=[],faces:number[]=[]
+canvas.addEventListener('webglcontextlost',()=>{
+  contextLossCount++
+  inFlight.length=0
+  last=0
+  frameTimes.length=draws.length=faces.length=0
+})
+canvas.addEventListener('webglcontextrestored',()=>{
+  rendererName=readRenderer()
+  setTime(time)
+})
+function health(){
+  return {contextLost:gl.isContextLost(), contextLossCount, zeroDrawFrames, renderedFrames, gpuWaitFrames}
+}
+function drawWorld(){
+  renderer.info.reset()
+  world.reflect(renderer,scene,camera)
+  const sceneCalls=paint.render(scene,camera,time!=='day')
+  if(sceneCalls===0 && !gl.isContextLost())zeroDrawFrames++
+  return sceneCalls
+}
 const forward=new T.Vector3(),right=new T.Vector3()
 function render(ts:number){
-  if(stillReview && frozen && !needsStill)return
+  if(gl.isContextLost() || (stillReview && frozen && !needsStill))return
+  // rAF can run ahead of Metal. Allow two outstanding frames, including their
+  // shadow and mirror passes. The next accepted interval includes the entire wait.
+  if(inFlight.length===2){
+    const status=gl.clientWaitSync(inFlight[0],0,0)
+    if(status===gl.TIMEOUT_EXPIRED){gpuWaitFrames++;return}
+    gl.deleteSync(inFlight.shift()!)
+  }
   needsStill=false
-  const ms=last?ts-last:16.67; last=ts
-  frameTimes.push(ms); if(frameTimes.length>180)frameTimes.shift()
+  const ms=last?ts-last:0
   const dt=frozen?0:Math.min(ms/1000,.05)
   elapsed+=dt
   const v=Number(held.has('w'))-Number(held.has('s')),h=Number(held.has('d'))-Number(held.has('a'))
@@ -118,21 +156,32 @@ function render(ts:number){
   camera.position.add(delta);orbit.target.add(delta)
   world.update(dt,elapsed);orbit.update()
   if(!frozen&&ts-lastShadow>(h||v?100:450)){renderer.shadowMap.needsUpdate=true;lastShadow=ts}
-  renderer.info.reset();paint.render(scene,camera,time!=='day')
+  const sceneCalls=drawWorld()
+  if(gl.isContextLost())return
+  if(sceneCalls===0){last=0;return}
+  const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+  if(fence){inFlight.push(fence);gl.flush()}
+  renderedFrames++; last=ts
+  if(ms>0){frameTimes.push(ms);if(frameTimes.length>180)frameTimes.shift()}
   draws.push(renderer.info.render.calls);faces.push(renderer.info.render.triangles)
   if(draws.length>180){draws.shift();faces.shift()}
 }
 function stats(){
-  const gl=renderer.getContext(), ext=gl.getExtension('WEBGL_debug_renderer_info')
+  const state=health()
   const sorted=[...frameTimes].sort((a,b)=>a-b),avg=sorted.reduce((a,b)=>a+b,0)/Math.max(sorted.length,1)
-  return {renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',scene:village,time,frameMs:avg,p50Ms:sorted[Math.floor(sorted.length*.5)],p95Ms:sorted[Math.floor(sorted.length*.95)],p99Ms:sorted[Math.floor(sorted.length*.99)],callsRange:[Math.min(...draws),Math.max(...draws)],triangleRange:[Math.min(...faces),Math.max(...faces)],fps:1000/avg,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,resolution:[canvas.width,canvas.height]}
+  const range=(values:number[])=>values.length?[Math.min(...values),Math.max(...values)]:[0,0]
+  return {renderer:rendererName, scene:village,time, ...state, memory:{...renderer.info.memory},
+    programs:renderer.info.programs?.length, sampleFrames:sorted.length, frameMs:avg,
+    p50Ms:sorted[Math.floor(sorted.length*.5)],p95Ms:sorted[Math.floor(sorted.length*.95)],p99Ms:sorted[Math.floor(sorted.length*.99)],
+    callsRange:range(draws),triangleRange:range(faces),fps:avg && last && !state.contextLost?1000/avg:0,
+    calls:state.contextLost?0:renderer.info.render.calls,triangles:state.contextLost?0:renderer.info.render.triangles,resolution:[canvas.width,canvas.height]}
 }
 setPreset('saffron_t00')
-const api={setScene,setTime,setPreset,presets:Object.keys(presets),stats,freeze(value=true,t=2.4){frozen=value;needsStill=true;if(value)elapsed=t},player:()=>world.position(),flock:()=>world.flock(),camera:()=>({eye:camera.position.toArray(),target:orbit.target.toArray()})}
+const api={setScene,setTime,setPreset,presets:Object.keys(presets),stats,health,freeze(value=true,t=2.4){frozen=value;needsStill=true;if(value)elapsed=t},player:()=>world.position(),flock:()=>world.flock(),camera:()=>({eye:camera.position.toArray(),target:orbit.target.toArray()})}
 if(import.meta.env.DEV && window.parent!==window && location.search==='?capture'){
   Object.assign(api,{
     nativeResolution(){nativePixels=true;resize()},
-    framebuffer(){paint.render(scene,camera,time!=='day');return canvas}
+    framebuffer(){drawWorld();return canvas}
   })
 }
 Object.assign(window,{__VIBEVILLE__:api})

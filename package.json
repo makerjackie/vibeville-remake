@@ -11,9 +11,12 @@
     "shots:round2": "node scripts/stack-round.mjs 2",
     "shots:round3": "node scripts/stack-round.mjs 3"
   },
-  "dependencies": { "three": "0.179.1" },
+  "dependencies": {
+    "three": "0.179.1"
+  },
   "devDependencies": {
     "@types/three": "0.179.0",
+    "marked": "^18.3.0",
     "playwright-core": "1.56.1",
     "typescript": "5.9.3",
     "vite": "7.2.2"

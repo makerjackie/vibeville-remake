@@ -26,7 +26,7 @@ export function saffronSettlement(root:T.Group){
     if(radii)zones.push({x,z,rx:radii[0],rz:radii[1]})
     return put(root,obj,x,height('saffron',x,z)+dy,z,angle,scale)
   }
-  place(cragArch(),-17.7,-12.8,.39,1.62,[8.7,4.1],-.14)
+  place(cragArch(),-17.7,-12.8,.39,1.62,[8.7,4.1],-.14).scale.x*=.92
   place(blueHouse(),-8.8,-.85,-.08,.96,[2.1,2.5])
   place(windmill(),-2.6,-6.25,.19,1.05,[2.05,2.38])
   place(cottage({wall:'#b95c44',roof:'#356465',awning:false}),3.25,-1.85,.14,1.20,[2.6,2.4])

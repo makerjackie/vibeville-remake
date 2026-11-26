@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {cutLimestone,bluffLedges} from './assets/rockbeds'
 import {cirrus} from './assets/cirrus'
 import {cloudBanks} from './assets/cloud-banks'
 import {groundMaterial} from './assets/ground-paint'
@@ -99,10 +100,8 @@ export function elevationTexture(id:Village) {
 }
 // Break up grass and beach edges with individual faceted stones and partially buried strata.
 export function stones(id:Village){
-  const r=random(id==='tern'?3759:7291),geometry=new T.IcosahedronGeometry(1,0)
-  const pos=geometry.getAttribute('position'),colors:number[]=[]
-  for(let i=0;i<pos.count;i+=3){const c=new T.Color('#e0dfcf').multiplyScalar(.83+r()*.22);for(let j=0;j<3;j++)colors.push(c.r,c.g,c.b)}
-  geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  // The photographed layout has its own seed, independent of the three new stone meshes.
+  const r=random(id==='tern'?229499491:699931119)
   const material=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:1})
   const items:{x:number,y:number,z:number,s:number[],a:number,c:T.Color}[]=[]
   function cluster(x:number,z:number,n:number,size:number){
@@ -119,9 +118,19 @@ export function stones(id:Village){
     for(let i=0;i<14;i++)cluster(-3+r()*5,-4+r()*4.5,2,.44)
   }
   for(let i=0;i<210;i++)cluster((r()-.5)*46,-8+r()*19,1,.08+r()*.18)
-  const m=new T.InstancedMesh(geometry,material,items.length),ob=new T.Object3D()
-  items.forEach(({x,y,z,s,a,c},i)=>{ob.position.set(x,y,z);ob.rotation.set(Math.sin(a)*.16,a,Math.cos(a)*.18);ob.scale.fromArray(s);ob.updateMatrix();m.setMatrixAt(i,ob.matrix);m.setColorAt(i,c)})
-  m.castShadow=m.receiveShadow=true;return m
+  const group=new T.Group(),ob=new T.Object3D()
+  for(let kind=0;kind<3;kind++){
+    const selected=items.filter((_,i)=>i%3===kind)
+    const mesh=new T.InstancedMesh(cutLimestone(kind),material,selected.length)
+    selected.forEach(({x,y,z,s,a,c},i)=>{
+      ob.position.set(x,y,z);ob.rotation.set(Math.sin(a)*.16,a,Math.cos(a)*.18)
+      ob.scale.set(s[0]*1.09,s[1]*1.18,s[2]*1.08);ob.updateMatrix()
+      mesh.setMatrixAt(i,ob.matrix);mesh.setColorAt(i,c)
+    })
+    mesh.castShadow=mesh.receiveShadow=true;group.add(mesh)
+  }
+  if(id==='saffron')group.add(bluffLedges((x,z)=>height(id,x,z),material))
+  return group
 }
 export function atmosphere(){
  const dome=new T.Mesh(new T.SphereGeometry(220,36,18),new T.ShaderMaterial({

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {noise} from '../geometry'
 
 type Knot = [number, number]
 type Massif = { profile: Knot[]; distance: number; depth: number; turn: number; green: boolean; treeLine?: boolean }
@@ -32,17 +33,17 @@ function alpineBrush() {
   if(grain)return grain
   const c=document.createElement('canvas');c.width=1024;c.height=512
   const ctx=c.getContext('2d')!,r=rng(5107)
-  ctx.fillStyle='#e5e3db';ctx.fillRect(0,0,c.width,c.height)
+  ctx.fillStyle='#d3d9d6';ctx.fillRect(0,0,c.width,c.height)
   // Discontinuous ochre outcrops intersect the greener slopes in long ribbons.
-  for(let j=0;j<40;j++) {
-    const height=8+r()*13, center=r()*512, skew=(r()-.5)*.08,phase=r()*6
-    const wave=(x:number)=>center+skew*(x-512)+3.4*Math.sin(x/180+phase)+2.2*Math.cos(x/79+phase)
-    for(let i=0;i<13;i++) {
-      const x=r()*1190-110,w=8+Math.pow(r(),1.4)*162, h=(.1+.9*r())*height
+  for(let j=0;j<27;j++) {
+    const height=13+r()*37, center=r()*512, skew=(r()-.5)*.08,phase=r()*6
+    const wave=(x:number)=>center+skew*(x-512)+13.4*Math.sin(x/195+phase)+5.7*Math.cos(x/82+phase)
+    for(let i=0;i<20;i++) {
+      const x=r()*1190-110,w=14+Math.pow(r(),1.2)*192, h=(.1+.9*r())*height
       ctx.beginPath();ctx.moveTo(x,wave(x));ctx.lineTo(x+w*.26,wave(x+w*.26)-h*.27)
       ctx.lineTo(x+w*.69,wave(x+w*.69)-h*.24);ctx.lineTo(x+w,wave(x+w))
       ctx.lineTo(x+w*.56,wave(x+w*.56)+h*.58);ctx.lineTo(x+w*.17,wave(x+w*.17)+h*.66);ctx.closePath()
-      ctx.fillStyle=j%4===0?'rgba(117,118,118,.29)':j%4===1?'rgba(181,174,148,.45)':'rgba(255,242,201,.67)'
+      ctx.fillStyle=j%5===0?'rgba(101,123,143,.47)':j%5<3?'rgba(171,167,143,.56)':'rgba(255,240,199,.88)'
       ctx.fill()
     }
   }
@@ -59,22 +60,22 @@ function alpineBrush() {
 export function horizon(id:'tern'|'saffron'):T.Group {
   const group=new T.Group();group.name='Headlands and distant ranges'
   const points:number[]=[],uv:number[]=[],colors:number[]=[],indices:number[]=[]
-  const greenFoot=new T.Color('#547764'),greenTop=new T.Color('#7f986a'),sunGrass=new T.Color('#adab72')
-  const violetFoot=new T.Color('#66728c'),violetTop=new T.Color('#a18eb4'),paleRock=new T.Color('#aaa0b7')
+  const greenFoot=new T.Color('#39715b'),greenTop=new T.Color('#6d985b'),sunGrass=new T.Color('#c4bc8f')
+  const violetFoot=new T.Color('#7f759d'),violetTop=new T.Color('#b09bc0'),paleRock=new T.Color('#c1b7c8')
   const conifer=new T.Color('#526b51'),palePine=new T.Color('#6b7e5b')
   const rearTurn=id==='tern'?0:-.52
   const ridges:Massif[]=[
     {profile:farSkyline,distance:111,depth:27,turn:rearTurn,green:false},
     {profile:escarpment,distance:82,depth:25,turn:id==='tern'?rearTurn:.38,green:true,treeLine:true},
-    {profile:islets,distance:90,depth:13,turn:1.43,green:true},
+    {profile:islets.map(([x,y])=>[x*.68,y*.94]),distance:86,depth:13,turn:id==='tern'?-1.01:1.43,green:true},
     {profile:islets,distance:117,depth:15,turn:2.70,green:false},
     {profile:islets.map(([x,y])=>[x*.59,y*.69]),distance:105,depth:15,turn:-2.29,green:true}
   ]
   const r=rng(13103)
   for(const ridge of ridges){
     const {profile,depth,distance,turn,green}=ridge, cos=Math.cos(turn),sin=Math.sin(turn)
-    const low=profile[0][0],high=profile[profile.length-1][0], nx=Math.ceil((high-low)/1.24)
-    const rows=green?15:11, start=points.length/3
+    const low=profile[0][0],high=profile[profile.length-1][0], nx=Math.ceil((high-low)/(green?2.05:3.45))
+    const rows=green?15:10, start=points.length/3
     const amplification=id==='tern'?1:.79
     const crestAt=(x:number)=>Math.max(-1.4,(sample(profile,x)+.20*Math.sin(x*1.1)+.15*Math.sin(x*2.46))*amplification)
     const ink=(x:number,y:number,z:number,c:T.Color,u:number,v:number)=>{
@@ -85,21 +86,29 @@ export function horizon(id:'tern'|'saffron'):T.Group {
       return -distance-4.2*Math.sin(x*.085+.84)-2.2*Math.sin(x*.198)
     }
     for(let j=0;j<=rows;j++)for(let i=0;i<=nx;i++){
-      const u=i/nx,t=j/rows,x=T.MathUtils.lerp(low,high,u)
-      const crest=crestAt(x), core=Math.sin(t*Math.PI)
-      const frontRavine=.42*Math.cos(x*.29+t*1.4)+.27*Math.sin(x*.53-t*1.6)+.12*Math.cos(x*.87)
-      const terrace=green?.047*Math.sin(t*33+x*.081)*core:0
-      const y=-1.7+(crest+1.7)*(Math.pow(t,green?.70:.85)+terrace)+frontRavine*core*(green?.83:1.4)
-      const xx=x+core*(.48*Math.sin(x*.42+t)+.47*Math.sin(x*.18-t*2.3))
-      const z=crestDepth(x)+depth*(1-t)+frontRavine*(1.2+3.6*core)
-      const c=(green?greenFoot:violetFoot).clone().lerp(green?greenTop:violetTop,.13+.83*t)
-      const bed=.50+.5*Math.sin(y*.99+x*.089+Math.sin(x*.16))
-      c.lerp(green?sunGrass:paleRock,green?Math.pow(bed,4)*.41:Math.pow(bed,3)*.25)
-      c.multiplyScalar(.92+.10*Math.sin(x*.52+1.7*t)+.09*frontRavine+r()*.04)
-      ink(xx,y,z,c,xx/43,y/(green?12:19)+.024*Math.sin(x*.20))
+      const t=j/rows,core=Math.sin(t*Math.PI)
+      const x=T.MathUtils.lerp(low,high,i/nx)+(i===0||i===nx?0:(r()-.5)*.86*core)
+      const crest=crestAt(x)
+      // Two oblique fold systems form drainage saddles between projecting ribs.
+      const ribs=1.-2.*Math.abs(Math.sin(x*.168+t*2.4+.62*Math.sin(x*.077)))
+      const ravine=.54*ribs+.26*Math.sin(x*.35-t*2.7)+.18*Math.cos(x*.73+t)
+      const stratum=t*(green?5.2:3.3)+.20*Math.sin(x*.14)+.13*Math.sin(x*.25+t)
+      const lip=stratum-Math.floor(stratum)
+      const step=(lip<.72?.26*lip:.187-(lip-.72)*.67)-.092
+      const y=-1.7+(crest+1.7)*(Math.pow(t,green?.72:.85)+step*core*.54)+ravine*core*(green?1.49:2.20)
+      const xx=x+core*(.65*Math.sin(x*.42+t)+.62*Math.sin(x*.18-t*2.3))
+      const z=crestDepth(x)+depth*(1-t)+ravine*(1.55+6.25*core)+step*core*2.2
+      const c=(green?greenFoot:violetFoot).clone().lerp(green?greenTop:violetTop,.16+.76*t)
+      const layer=y*(green?.74:.58)+x*.10+.78*Math.sin(x*.17)+.45*ravine
+      const bed=.5+.5*Math.sin(layer)
+      const exposed=Math.pow(bed,green?4.0:3.3)*(.42+.60*noise(x*.12,t*6.1))
+      c.lerp(green?sunGrass:paleRock,exposed)
+      c.multiplyScalar(.92+.14*ribs+.11*ravine+(r()-.4)*.064)
+      ink(xx,y,z,c,xx/55,y/(green?18:24)+.067*Math.sin(x*.17)+ravine*.024)
       if(i&&j) {
         const d=start+j*(nx+1)+i,b=d-nx-1
-        indices.push(b-1,b,d,b-1,d,d-1)
+        if((i+j)%2)indices.push(b-1,b,d-1,b,d,d-1)
+        else indices.push(b-1,b,d,b-1,d,d-1)
       }
     }
     if(ridge.treeLine){
@@ -123,7 +132,7 @@ export function horizon(id:'tern'|'saffron'):T.Group {
   mat.onBeforeCompile=shader=>{
     shader.vertexShader=shader.vertexShader.replace('#include <fog_vertex>',`#include <fog_vertex>
       #ifdef USE_FOG
-        vFogDepth *= mix(0.88,0.61,smoothstep(0.0,16.0,position.y));
+        vFogDepth *= mix(1.02,0.82,smoothstep(0.0,16.0,position.y));
       #endif`)
   }
   group.add(new T.Mesh(geometry,mat));return group

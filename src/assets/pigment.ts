@@ -6,7 +6,7 @@ type LitMaterial = T.MeshLambertMaterial | T.MeshStandardMaterial
 const swatches:Record<Surface,[number,number,number]> = {
   // metres per tile, pigment load and dry-brush relief
   woodwork:[2.65,.53,.14], meadow:[2.7,.90,.25], canopy:[2.1,1.08,.32],
-  stone:[3.0,.87,.22], mountain:[45,1.05,.27], figure:[1.18,.32,.09]
+  stone:[3.0,.87,.22], mountain:[45,.86,.19], figure:[1.18,.32,.09]
 }
 
 let sheet:T.CanvasTexture|undefined
@@ -107,7 +107,7 @@ export function paintMaterial(mat:LitMaterial,surface:Surface){
       }
     `).replace('#include <color_fragment>',`
       #include <color_fragment>
-      vec3 brush=${surface==='meadow'?'texture2D(strokeTile,strokePosition.xz).rgb':'readStrokes(strokePosition,strokePlane)'}-.5;
+      vec3 brush=${surface==='meadow'?'texture2D(strokeTile,strokePosition.xz).rgb':surface==='mountain'?'texture2D(strokeTile,vec2(dot(strokePosition.xz,vec2(.68,.32)),strokePosition.y*3.8+.16*sin(strokePosition.x*3.4)+.21*sin(strokePosition.z*3.3))).rgb':'readStrokes(strokePosition,strokePlane)'}-.5;
       float coverage=${surface==='meadow'?'mix(.34,1.,smoothstep(.13,.82,vSurfaceMix.x))*(1.-.44*clamp(vSurfaceMix.y,0.,1.))':'1.'};
       vec2 washUV=vec2(strokePosition.x+.43*strokePosition.z,strokePosition.y+.59*strokePosition.z);
       vec3 wash=texture2D(strokeTile,washUV*.28+vec2(.29,.73)).rgb-.5;

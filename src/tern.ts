@@ -22,5 +22,5 @@ export function ternSettlement(root:T.Group){
   place(urn(),-7.58,1.05,.2,.9)
   const harbor={x:2.05,z:9.50,angle:-.10}
   put(root,dock(),harbor.x,.025,harbor.z,harbor.angle,.92)
-  return {zones,harbor,boatAt:[2.76,14.78,-.32] as const,sheepSpots:[[-.40,4.6],[-.80,3.86],[-1.29,4.45]] as [number,number][],extraLights:[] as T.Vector3[]}
+  return {zones,harbor,boatAt:[2.86,15.02,.38] as const,sheepSpots:[[-.40,4.6],[-.80,3.86],[-1.29,4.45]] as [number,number][],extraLights:[] as T.Vector3[]}
 }

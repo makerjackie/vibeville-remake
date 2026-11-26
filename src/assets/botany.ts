@@ -218,15 +218,15 @@ function meadow(p: Painter, kind: GrassKind) {
     if(kind==='lavender'){
       // An angular raceme tapering toward its paler, lavender-blue tip.
       for(let j=0;j<3;j++){
-        const radius=.041-j*.007
-        tuft(p,top.clone().add(point(j*.006,j*.045,0)),radius,.039,radius,0x584771, j===2?0xa087b5:0x83699b,4,.16,1)
+        const radius=.050-j*.008
+        tuft(p,top.clone().add(point(j*.006,j*.045,0)),radius,.039,radius,0x513e78, j===2?0xb092d0:0x9673ac,4,.16,1)
       }
     } else {
-      const red=kind==='poppy', radius=red?.077:.039
+      const red=kind==='poppy', radius=red?.094:.046
       for(let petal=0;petal<4;petal++){
         const angle=a+petal*tau/4
         const center=p.vertex(top,palette(red?0xcd3e25:0xe4dda4),.5,.1,1)
-        const rim=(offset:number, radial:number,height:number) => p.vertex(top.clone().add(point(Math.cos(angle+offset)*radius*radial,height,Math.sin(angle+offset)*radius*radial)),palette(red?0xe55a35:0xffffd9),radial,.9,1)
+        const rim=(offset:number, radial:number,height:number) => p.vertex(top.clone().add(point(Math.cos(angle+offset)*radius*radial,height,Math.sin(angle+offset)*radius*radial)),palette(red?0xf0502c:0xffffd9),radial,.9,1)
         const left=rim(-.91,.84,.021), middle=rim(0,1,.029), right=rim(.91,.84,.021)
         p.tri(center,left,middle);p.tri(center,middle,right)
       }

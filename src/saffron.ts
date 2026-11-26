@@ -47,8 +47,8 @@ export function saffronSettlement(root:T.Group){
   }
   const bridgeX=creek(5.55)
   put(root,stoneBridge(6.30),bridgeX,.12,5.55,-.10)
-  stairway(root,[-3.55,4.39],[-3.34,-1.83],20,1.35)
-  stairway(root,[-3.34,-1.83],[-2.52,-4.72],10,1.35)
+  stairway(root,[-3.74,4.39],[-4.77,-.84],18,1.43)
+  stairway(root,[-4.77,-.84],[-2.52,-4.72],14,1.43)
   stairway(root,[-8.50,1.63],[-8.85,3.05],6,1.10)
   place(cart(),-1.65,7.28,1.33,.93,[.8,1.1])
   place(lantern(),-.96,8.93,-.15,.94)
@@ -63,5 +63,5 @@ export function saffronSettlement(root:T.Group){
   const harbor={x:-.47,z:10.24,angle:-.16}
   put(root,dock(),harbor.x,.01,harbor.z,harbor.angle,1.02)
   const torch=(x:number,z:number,h:number)=>new T.Vector3(x,height('saffron',x,z)+h,z)
-  return {zones,harbor,boatAt:[.23,16.25,-.38] as const,sheepSpots:[[-16,2.5],[-15.9,3.9],[-17.65,5.25],[-16.9,1.3]] as [number,number][],extraLights:[torch(-3.5,-5.05,1.7),torch(1.9,6.99,1.45),torch(11.45,1.2,3.8)],bridgeX}
+  return {zones,harbor,boatAt:[.23,16.4,.24] as const,sheepSpots:[[-16,2.5],[-15.9,3.9],[-17.65,5.25],[-16.9,1.3]] as [number,number][],extraLights:[torch(-3.5,-5.05,1.7),torch(1.9,6.99,1.45),torch(11.45,1.2,3.8)],bridgeX}
 }

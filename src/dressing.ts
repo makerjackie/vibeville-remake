@@ -52,7 +52,37 @@ export function plantVillage(id:Village,zones:Footprint[]){
     }
     if(pick>.98&&y>1.1)tree('shrub',x,z,.65+r()*.36)
   }
+  const patches:[number,number,GrassKind][] = id==='tern'?[
+    [7.4,6.2,'lavender'],[9.8,7.8,'lavender'],[10.9,6.8,'grass'],[6.1,6.7,'wildflower'],[12.6,7.8,'poppy'],
+    [14,4.9,'lavender'],[10.1,4.5,'poppy'],[-.5,6.45,'lavender'],[-9.4,5.25,'wildflower'],
+    [1.0,21.18,'poppy'],[-4.9,20.1,'lavender'],[10.9,20.2,'poppy'],[14.8,19.65,'grass']
+  ]:[[3.28,9.0,'lavender'],[6.37,9.54,'lavender'],[5.4,8.4,'grass'],[-.2,9.38,'wildflower'],[-8.6,7.8,'poppy'],[-1.2,-2.3,'lavender'],[10.0,5.25,'lavender']]
+  for(const [x,z,kind] of patches)for(let i=0;i<10;i++){
+    const xx=x+(r()-.5)*1.85,zz=z+(r()-.5)*1.25,yy=height(id,xx,zz)
+    if(yy>.44&&!hit(xx,zz)&&pathFactor(id,xx,zz)<.5)
+      grasses.push({kind,x:xx,y:yy-.015,z:zz,rotation:r()*6.28,scale:.92+r()*.46})
+  }
   return buildBotany({trees,grasses,fields,seed:id==='tern'?2375:8179})
+}
+// Bake soft contact shade into terrain vertices at the scale of foundations and lower tree crowns.
+export function groundContacts(zones:Footprint[],stands:T.Group){
+  const side=280,extent=86,mask=new Float32Array(side*side).fill(1)
+  function dab(x:number,z:number,rx:number,rz:number,opacity:number){
+    const u=(x/extent+.5)*side,v=(z/extent+.5)*side,w=rx/extent*side,h=rz/extent*side
+    for(let j=Math.max(0,Math.floor(v-h));j<=Math.min(side-1,v+h);j++)
+      for(let i=Math.max(0,Math.floor(u-w));i<=Math.min(side-1,u+w);i++){
+        const k=Math.max(0,1-((i-u)/w)**2-((j-v)/h)**2)
+        mask[j*side+i]*=1-opacity*k*k
+      }
+  }
+  for(const p of zones)dab(p.x,p.z,p.rx*1.43,p.rz*1.5,.52)
+  const matrix=new T.Matrix4(),position=new T.Vector3(),scale=new T.Vector3()
+  for(const tree of stands.children){
+    if(!(tree instanceof T.InstancedMesh)||! /^(pine|olive|autumn|cypress|shrub) stand/.test(tree.name))continue
+    const radius=tree.name.startsWith('pine')?2:tree.name.startsWith('shrub')?.7:1.38
+    for(let i=0;i<tree.count;i++){tree.getMatrixAt(i,matrix);position.setFromMatrixPosition(matrix);scale.setFromMatrixScale(matrix);dab(position.x,position.z,radius*scale.x,radius*scale.z,.52)}
+  }
+  return (x:number,z:number)=>mask[Math.min(side-1,Math.max(0,Math.round((z/extent+.5)*side)))*side+Math.min(side-1,Math.max(0,Math.round((x/extent+.5)*side)))]
 }
 export function cobbles(id:Village){
   const r=random(765),obj=new T.Object3D(),mat=new T.MeshLambertMaterial({color:'#b2a995',flatShading:true})

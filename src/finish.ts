@@ -1,0 +1,36 @@
+import * as T from 'three'
+
+// A single low-radius pass preserves the painted motifs while rounding harsh pixel transitions.
+export function paintedFrame(renderer:T.WebGLRenderer){
+  const target=new T.WebGLRenderTarget(1,1,{type:T.UnsignedByteType,colorSpace:T.SRGBColorSpace,samples:2})
+  const geometry=new T.BufferGeometry()
+  geometry.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3))
+  const material=new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{source:{value:target.texture},pixel:{value:new T.Vector2(1,1)},evening:{value:0}},
+    vertexShader:'varying vec2 vUv;void main(){vUv=.5+.5*position.xy;gl_Position=vec4(position,1.);}',
+    fragmentShader:`
+      varying vec2 vUv;uniform sampler2D source; uniform vec2 pixel;uniform float evening;
+      void main(){
+        vec3 c=texture2D(source,vUv).rgb;
+        vec3 a=texture2D(source,vUv+pixel*vec2(.72,.41)).rgb;
+        vec3 b=texture2D(source,vUv-pixel*vec2(.72,.41)).rgb;
+        vec3 avg=(a+b)*.5;float edge=length(a-b);
+        c=mix(c,avg,.12*(1.-smoothstep(.03,.19,edge)));
+        c+=.14*(c-avg);
+        float lum=dot(c,vec3(.2126,.7152,.0722));
+        c=mix(vec3(lum),c,1.085-.025*evening);
+        c*=vec3(1.015,1.012,.996);
+        float grain=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;
+        c+=grain*.0045*(.35+sqrt(max(lum,0.)));
+        c*=1.-.036*dot(vUv-.5,vUv-.5);
+        gl_FragColor=vec4(c,1.);
+        #include <colorspace_fragment>
+      }`})
+  const screen=new T.Scene(),camera=new T.Camera()
+  const triangle=new T.Mesh(geometry,material);triangle.frustumCulled=false;screen.add(triangle)
+  return {resize(w:number,h:number){target.setSize(w,h);material.uniforms.pixel.value.set(1/w,1/h)},
+    render(scene:T.Scene,eye:T.Camera,night:boolean){
+      material.uniforms.evening.value=night?1:0
+      renderer.setRenderTarget(target);renderer.render(scene,eye)
+      renderer.setRenderTarget(null);renderer.render(screen,camera)
+    }}
+}

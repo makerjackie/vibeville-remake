@@ -7,8 +7,8 @@ export function smoke(chimneys:T.Vector3[]){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('seed',new T.Float32BufferAttribute(seeds,2))
   const mat=new T.ShaderMaterial({uniforms:{t:{value:0},night:{value:0}},transparent:true,depthWrite:false,vertexShader:`
    attribute vec2 seed;uniform float t;varying float life;
-   void main(){life=fract(seed.x+t*.19);vec3 p=position+vec3(life*life*.69+sin(seed.y+life*8.)*.14*life,life*2.5,cos(life*6.+seed.y)*.18*life);vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(110.,(82.+336.*life)/max(1.,-mv.z));}`,
-   fragmentShader:`uniform float night;varying float life;void main(){float d=length(gl_PointCoord-.5)*2.;float alpha=(1.-smoothstep(.12,1.,d))*(.34*(1.-life))*smoothstep(0.,.13,life);gl_FragColor=vec4(mix(vec3(.89,.88,.79),vec3(.53,.56,.60),night),alpha);
+   void main(){life=fract(seed.x+t*.19);vec3 p=position+vec3(life*life*.69+sin(seed.y+life*8.)*.14*life,life*2.85,cos(life*6.+seed.y)*.18*life);vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(110.,(147.+545.*life)/max(1.,-mv.z));}`,
+   fragmentShader:`uniform float night;varying float life;void main(){float d=length(gl_PointCoord-.5)*2.;float alpha=(1.-smoothstep(.12,1.,d))*(.40*(1.-life))*smoothstep(0.,.13,life);gl_FragColor=vec4(mix(vec3(.89,.88,.79),vec3(.53,.56,.60),night),alpha);
    #include <colorspace_fragment>
    }`})
   const obj=new T.Points(g,mat);obj.frustumCulled=false

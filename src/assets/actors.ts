@@ -207,7 +207,7 @@ export function createActors(ground:(x:number,z:number)=>number,sheepSpots:Spot[
     trousers.position.set(s*.083,.466,0)
     costume.add(sleeve,trousers);arms.push(sleeve);legs.push(trousers)
   }
-  const birds=Array.from({length:4},(_,i)=>({x:0,z:0,angle:0,stride:i*2,speed:0,scale:[1,.86,1.05,.91][i]}))
+  const birds=Array.from({length:4},(_,i)=>({x:0,z:0,angle:0,stride:i*2,speed:0,scale:[1.23,1.09,1.26,1.12][i]}))
   const bodies=instances(gooseBody(),4),heads=instances(gooseHead(),4),feet=instances(gooseFoot(),8)
   bodies.name='Geese';root.add(bodies,heads,feet)
   const ewes=instances(sheepBody(),sheepSpots.length),muzzles=instances(sheepHead(),sheepSpots.length)
@@ -217,6 +217,7 @@ export function createActors(ground:(x:number,z:number)=>number,sheepSpots:Spot[
   const joint=new T.Object3D(),parent=new T.Matrix4(),combined=new T.Matrix4()
   const sample=new T.Vector2(), across=new T.Vector2()
   const path:T.Vector2[]=[]
+  let following=false
   let moving=0, stride=0, motion=0, targetTurn=.29
   function traceAt(distance:number){
     let previous=new T.Vector2(player.position.x,player.position.z)
@@ -243,7 +244,8 @@ export function createActors(ground:(x:number,z:number)=>number,sheepSpots:Spot[
     joint.updateMatrix();combined.multiplyMatrices(parent,joint.matrix);mesh.setMatrixAt(index,combined)
   }
 
-  function reset(x:number,z:number){
+  function reset(x:number,z:number,gather?:[number,number]){
+    following=false
     player.position.set(x,ground(x,z),z);player.rotation.set(0,.29,0)
     targetTurn=player.rotation.y;moving=0;stride=0;motion=0
     path.length=0
@@ -260,6 +262,10 @@ export function createActors(ground:(x:number,z:number)=>number,sheepSpots:Spot[
       const x=target.x+across.x*side,z=target.y+across.y*side
       if(safe(x,z)){bird.x=x;bird.z=z}
       else {bird.x=target.x;bird.z=target.y}
+      if(gather){
+        const gx=gather[0]+(i%2-.5)*.71+(i>1?.33:0),gz=gather[1]+(i>1?-.53:.14)
+        if(safe(gx,gz)){bird.x=gx;bird.z=gz}
+      }
       bird.speed=0;bird.angle=-dir*Math.PI*.5+i*.14;bird.stride=i*1.76
     })
     update(0,0)
@@ -284,7 +290,7 @@ export function createActors(ground:(x:number,z:number)=>number,sheepSpots:Spot[
     player.position.y=ground(player.position.x,player.position.z)
     delta.set(player.position.x-x,player.position.y-y,player.position.z-z)
     const dist=Math.hypot(delta.x,delta.z)
-    if(dist>0){targetTurn=Math.atan2(delta.x,delta.z);moving+=dist}
+    if(dist>0){following=true;targetTurn=Math.atan2(delta.x,delta.z);moving+=dist}
     return delta
   }
 
@@ -308,7 +314,7 @@ export function createActors(ground:(x:number,z:number)=>number,sheepSpots:Spot[
       const gx=onLand?offsetX:target.x,gz=onLand?offsetZ:target.y
       const dx=gx-bird.x,dz=gz-bird.z,dist=Math.hypot(dx,dz)
       let step=0
-      if(dt>0&&dist>.045){
+      if(following&&dt>0&&dist>.045){
         step=Math.min(dist,dt*Math.min(3.75,dist*2.8+.12))
         const nx=bird.x+dx/dist*step,nz=bird.z+dz/dist*step
         if(safe(nx,nz)){bird.x=nx;bird.z=nz}
@@ -340,5 +346,5 @@ export function createActors(ground:(x:number,z:number)=>number,sheepSpots:Spot[
     for(const m of [bodies,heads,feet,ewes,muzzles])m.instanceMatrix.needsUpdate=true
   }
   reset(0,0)
-  return {root,reset,move,update,position:()=>player.position.toArray()}
+  return {root,reset,move,update,position:()=>player.position.toArray(),flock:()=>birds.map(b=>[b.x,b.z])}
 }

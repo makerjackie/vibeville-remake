@@ -47,8 +47,8 @@ try{
     await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done)))))
     const img=join(out,key+'.jpg')
     if(!performanceRun){
-    await page.screenshot({path:img,type:'jpeg',quality:94,timeout:60000})
-    execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',join(root,'refs',file),'-i',img,'-filter_complex','[0:v]scale=1296:742,setsar=1[a];[1:v]scale=1296:742,setsar=1[b];[a][b]hstack','-frames:v','1','-q:v','2',join(out,'compare_'+file)])
+      await page.screenshot({path:img,type:'jpeg',quality:94,timeout:60000})
+      execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',join(root,'refs',file),'-i',img,'-filter_complex','[0:v]scale=1296:742,setsar=1[a];[1:v]scale=1296:742,setsar=1[b];[a][b]hstack','-frames:v','1','-q:v','2',join(out,'compare_'+file)])
     }
     if(performanceRun){
       await page.evaluate(()=>window.__VIBEVILLE__.freeze(false))
@@ -59,13 +59,14 @@ try{
     if(errors.length)throw Error(errors.join('\n'))
   }
   if(process.argv.includes('--interactions')){
-    const app=()=>page.evaluate(()=>({p:window.__VIBEVILLE__.player(),cam:window.__VIBEVILLE__.camera(),stats:window.__VIBEVILLE__.stats()}))
+    const app=()=>page.evaluate(()=>({p:window.__VIBEVILLE__.player(),geese:window.__VIBEVILLE__.flock(),cam:window.__VIBEVILLE__.camera(),stats:window.__VIBEVILLE__.stats()}))
     await page.evaluate(()=>{window.__VIBEVILLE__.setPreset('tern_t10');window.__VIBEVILLE__.freeze(false)})
     await page.locator('#world').focus()
     const start=await app()
     await page.keyboard.down('d');await page.waitForTimeout(700);await page.keyboard.up('d')
     const walked=await app()
     if(Math.hypot(walked.p[0]-start.p[0],walked.p[2]-start.p[2])<.6)throw Error('Traveler did not walk')
+    if(walked.geese.length!==4||walked.geese.some((g,i)=>Math.hypot(g[0]-start.geese[i][0],g[1]-start.geese[i][1])<.1))throw Error('Goose flock did not follow')
     if(Math.abs((walked.cam.target[0]-start.cam.target[0])-(walked.p[0]-start.p[0]))>.02)throw Error('Camera did not follow')
     await page.mouse.move(810,440);await page.mouse.down();await page.mouse.move(1010,480,{steps:9});await page.mouse.up();await page.waitForTimeout(300)
     const orbited=await app()
@@ -83,7 +84,7 @@ try{
     if((await app()).stats.scene!=='saffron'||(await app()).stats.time!=='night')throw Error('Scene switch lost lighting')
     await page.selectOption('#day','day')
     if(errors.length)throw Error(errors.join('\n'))
-    console.log('Passed keyboard, follow, orbit, zoom, HUD, night, and scene-switch checks')
+    console.log('Passed keyboard, flock, camera follow, orbit, zoom, HUD, night, and scene-switch checks')
   }
   await writeFile(join(out,performanceRun?'performance.json':'capture.json'),JSON.stringify(results,null,2)+'\n')
 }finally{

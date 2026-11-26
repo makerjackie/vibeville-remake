@@ -2,9 +2,9 @@ import * as T from 'three'
 import type { Village, Lighting } from './presets'
 import {horizon} from './assets/horizon'
 import {atmosphere,ground,height,stones} from './landscape'
-import {water} from './water'
+import {reflectingWater as water} from './assets/reflecting-water'
 import {batchStatic,put} from './geometry'
-import {cobbles,flight,plantVillage} from './dressing'
+import {cobbles,flight,plantVillage,groundContacts} from './dressing'
 import {lamps,smoke} from './effects'
 import {boat} from './assets/harbor'
 import {createActors} from './assets/actors'
@@ -31,6 +31,7 @@ export function createWorld(id: Village) {
   batchStatic(fixed)
   const groundHeight=(x:number,z:number)=>height(id,x,z)
   const puffs=smoke(vents),lit=lamps([...data.extraLights,...lights.reverse()],groundHeight)
+  sea.setLights([...lights,...data.extraLights])
   const skiff=boat();batchStatic(skiff);put(root,skiff,data.boatAt[0],.025,data.boatAt[1],data.boatAt[2])
   const stand=plantVillage(id,data.zones)
   const actorFloor=(x:number,z:number)=>{
@@ -44,8 +45,8 @@ export function createWorld(id: Village) {
     return groundHeight(x,z)
   }
   const actors=createActors(actorFloor,data.sheepSpots)
-  root.add(s.mesh,sea.mesh,ground(id),horizon(id),stones(id),cobbles(id),stand,fixed,puffs.obj,lit.group,birds.root,actors.root)
-  return {root,position:actors.position,setTime(t:Lighting){
+  root.add(s.mesh,sea.mesh,ground(id,groundContacts(data.zones,stand)),horizon(id),stones(id),cobbles(id),stand,fixed,puffs.obj,lit.group,birds.root,actors.root)
+  return {root,position:actors.position,flock:actors.flock,setTime(t:Lighting){
     for(const w of windows){w.emissive.set(t==='day'?'#000000':'#ffc45a');w.emissiveIntensity=t==='night'?1.9:.78}
     lit.setTime(t);s.setTime(t);sea.setTime(t);puffs.setTime(t)
   }, update(dt:number,t:number){
@@ -54,5 +55,5 @@ export function createWorld(id: Village) {
     skiff.rotation.z=.018*Math.sin(t*.94);skiff.rotation.x=.035*Math.sin(t*.83+.8)
     mills.forEach(m=>{m.rotation.z=.32+t*.44})
     cloth.forEach((m,i)=>{m.rotation.x=.055*Math.sin(t*2+i*.8);m.rotation.z=.019*Math.sin(t*1.1+i*1.1)})
-  },resetPlayer(x:number,z:number){actors.reset(x,z)},move(dx:number,dz:number){return actors.move(dx,dz)}}
+  },resetPlayer(x:number,z:number,gather?:[number,number]){actors.reset(x,z,gather)},move(dx:number,dz:number){return actors.move(dx,dz)}}
 }

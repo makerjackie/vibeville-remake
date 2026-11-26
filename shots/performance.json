@@ -1,0 +1,402 @@
+[
+  {
+    "key": "saffron_t00",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 16.6661111111111,
+    "p50Ms": 16.699999999999818,
+    "p95Ms": 16.799999999999727,
+    "p99Ms": 16.800000000000182,
+    "callsRange": [
+      118,
+      234
+    ],
+    "triangleRange": [
+      625577,
+      1251151
+    ],
+    "fps": 60.00200006666893,
+    "calls": 118,
+    "triangles": 625577,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "saffron_t03",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 16.666666666666668,
+    "p50Ms": 16.699999999999818,
+    "p95Ms": 16.799999999999272,
+    "p99Ms": 16.800000000000182,
+    "callsRange": [
+      99,
+      209
+    ],
+    "triangleRange": [
+      620961,
+      1242187
+    ],
+    "fps": 59.99999999999999,
+    "calls": 99,
+    "triangles": 620961,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "saffron_t06",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 16.66611111111111,
+    "p50Ms": 16.69999999999891,
+    "p95Ms": 16.799999999999272,
+    "p99Ms": 16.80000000000109,
+    "callsRange": [
+      100,
+      215
+    ],
+    "triangleRange": [
+      624533,
+      1249723
+    ],
+    "fps": 60.00200006666889,
+    "calls": 100,
+    "triangles": 624533,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "saffron_t09",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 16.665555555555553,
+    "p50Ms": 16.69999999999891,
+    "p95Ms": 16.700000000000728,
+    "p99Ms": 16.799999999999272,
+    "callsRange": [
+      118,
+      325
+    ],
+    "triangleRange": [
+      625577,
+      1437804
+    ],
+    "fps": 60.00400026668446,
+    "calls": 118,
+    "triangles": 625577,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "saffron_t12",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "saffron",
+    "time": "day",
+    "frameMs": 16.666111111111118,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.799999999999272,
+    "p99Ms": 16.799999999999272,
+    "callsRange": [
+      118,
+      234
+    ],
+    "triangleRange": [
+      625577,
+      1251151
+    ],
+    "fps": 60.00200006666886,
+    "calls": 118,
+    "triangles": 625577,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "saffron_t15",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "saffron",
+    "time": "dusk",
+    "frameMs": 16.666666666666668,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.799999999999272,
+    "p99Ms": 16.799999999999272,
+    "callsRange": [
+      136,
+      270
+    ],
+    "triangleRange": [
+      627395,
+      1254787
+    ],
+    "fps": 59.99999999999999,
+    "calls": 136,
+    "triangles": 627395,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "saffron_t18",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "saffron",
+    "time": "night",
+    "frameMs": 16.666111111111118,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.700000000000728,
+    "p99Ms": 16.799999999999272,
+    "callsRange": [
+      124,
+      257
+    ],
+    "triangleRange": [
+      615927,
+      1231895
+    ],
+    "fps": 60.00200006666886,
+    "calls": 124,
+    "triangles": 615927,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "saffron_t21",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "saffron",
+    "time": "night",
+    "frameMs": 16.665555555555553,
+    "p50Ms": 16.700000000000728,
+    "p95Ms": 16.700000000000728,
+    "p99Ms": 16.80000000000291,
+    "callsRange": [
+      135,
+      268
+    ],
+    "triangleRange": [
+      615971,
+      1231939
+    ],
+    "fps": 60.00400026668446,
+    "calls": 135,
+    "triangles": 615971,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "saffron_t24",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "saffron",
+    "time": "night",
+    "frameMs": 16.666111111111118,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.700000000004366,
+    "p99Ms": 16.80000000000291,
+    "callsRange": [
+      132,
+      268
+    ],
+    "triangleRange": [
+      615959,
+      1231939
+    ],
+    "fps": 60.00200006666886,
+    "calls": 134,
+    "triangles": 615967,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "tern_t00",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 16.666111111111118,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.700000000004366,
+    "p99Ms": 16.80000000000291,
+    "callsRange": [
+      69,
+      147
+    ],
+    "triangleRange": [
+      860444,
+      1720929
+    ],
+    "fps": 60.00200006666886,
+    "calls": 69,
+    "triangles": 860444,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "tern_t02",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 16.666111111111118,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.799999999995634,
+    "p99Ms": 16.80000000000291,
+    "callsRange": [
+      74,
+      154
+    ],
+    "triangleRange": [
+      860464,
+      1720701
+    ],
+    "fps": 60.00200006666886,
+    "calls": 76,
+    "triangles": 860472,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "tern_t04",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 16.66555555555553,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.700000000004366,
+    "p99Ms": 16.80000000000291,
+    "callsRange": [
+      69,
+      185
+    ],
+    "triangleRange": [
+      860444,
+      1898160
+    ],
+    "fps": 60.00400026668453,
+    "calls": 69,
+    "triangles": 860444,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "tern_t06",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 16.666111111111118,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.700000000004366,
+    "p99Ms": 16.80000000000291,
+    "callsRange": [
+      73,
+      141
+    ],
+    "triangleRange": [
+      860460,
+      1720897
+    ],
+    "fps": 60.00200006666886,
+    "calls": 73,
+    "triangles": 860460,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "tern_t08",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 16.666111111111118,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.799999999995634,
+    "p99Ms": 16.80000000000291,
+    "callsRange": [
+      69,
+      201
+    ],
+    "triangleRange": [
+      860444,
+      1902428
+    ],
+    "fps": 60.00200006666886,
+    "calls": 69,
+    "triangles": 860444,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "tern_t10",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 16.666666666666668,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.80000000000291,
+    "p99Ms": 16.80000000000291,
+    "callsRange": [
+      80,
+      158
+    ],
+    "triangleRange": [
+      860488,
+      1720973
+    ],
+    "fps": 59.99999999999999,
+    "calls": 80,
+    "triangles": 860488,
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "tern_t12",
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+    "scene": "tern",
+    "time": "day",
+    "frameMs": 16.66555555555557,
+    "p50Ms": 16.69999999999709,
+    "p95Ms": 16.799999999995634,
+    "p99Ms": 16.80000000000291,
+    "callsRange": [
+      69,
+      201
+    ],
+    "triangleRange": [
+      860444,
+      1902428
+    ],
+    "fps": 60.00400026668439,
+    "calls": 69,
+    "triangles": 860444,
+    "resolution": [
+      1920,
+      1080
+    ]
+  }
+]

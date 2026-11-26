@@ -78,6 +78,13 @@ function swatches(){
       }
     })
   }
+  for(let i=0;i<6700;i++){
+    const x=side*r(),y=side*r(),w=1.1+r()*5.5,h=.85+r()*2.4,dir=.45*Math.sin(x*.037+y*.021)
+    grass.fillStyle=r()<.49?'rgba(47,133,0,.42)':'rgba(222,158,0,.54)'
+    grass.beginPath();grass.moveTo(x-w,y+h);grass.lineTo(x-w*.6,y+.1)
+    grass.lineTo(x+w*.83,y-w*dir);grass.lineTo(x+w,y+h*.76-w*dir)
+    grass.lineTo(x,y+h*1.3);grass.fill()
+  }
   // Sand has short hooked ripple marks with a fine, broken lip catching sunlight.
   const beach=paper('#838383')
   for(let i=0;i<450;i++){
@@ -155,7 +162,7 @@ export function groundMaterial(){
       vec3 leaf = vec3(.98 + 1.68*blades - .49*green,
                        1.06 + 1.55*blades + .18*green,
                        1.08 + 1.33*blades + .75*green);
-      leaf *= 1. + .33*mossTone;
+      leaf *= 1. + .82*mossTone;
       float ridge = pigment.b-.50;
       vec3 sandWash = vec3(1.06+1.04*ridge,1.045+1.18*ridge,1.015+1.34*ridge);
       vec3 clay = vec3(1.035 + 1.2*(pigment.a-.5),1.02+1.32*(pigment.a-.5),1.+1.48*(pigment.a-.5));

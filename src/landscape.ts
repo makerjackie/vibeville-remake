@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {cloudBanks} from './assets/cloud-banks'
 import {groundMaterial} from './assets/ground-paint'
 import {clamp,hash,noise,random,smooth,triangles} from './geometry'
 import type {Village, Lighting} from './presets'
@@ -115,34 +116,6 @@ export function stones(id:Village){
   items.forEach(({x,y,z,s,a,c},i)=>{ob.position.set(x,y,z);ob.rotation.set(Math.sin(a)*.16,a,Math.cos(a)*.18);ob.scale.fromArray(s);ob.updateMatrix();m.setMatrixAt(i,ob.matrix);m.setColorAt(i,c)})
   m.castShadow=m.receiveShadow=true;return m
 }
-// Build each cloud from a single scalloped envelope, so intersecting puff seams never show.
-function cumulus() {
-  const vertices:number[]=[],colors:number[]=[],indices:number[]=[]
-  const patches=[[-95,18,-37,13,4,4.7],[-93,15,-69,10,3.4,4.1],[-113,22,-3,14.5,5.2,5],[-57,20,-105,13,3.8,4.6],[61,23,-112,15,4.4,4.9],[82,19,53,12,3.9,4]]
-  const r=random(20734)
-  for(const [cx,cy,cz,wx,hy,dz] of patches){
-    const start=vertices.length/3,turn=Math.atan2(-cx,-cz)
-    const lumps=Array.from({length:11},(_,i)=>({x:(i/10-.5)*1.87,z:(r()-.5)*.62,r:.22+r()*.30,h:.31+r()*.63}))
-    const nx=52,nz=25
-    for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
-      const x=i/nx*2.46-1.23,z=j/nz*2.08-1.04
-      let depth=0
-      for(const k of lumps){const v=1-((x-k.x)/k.r)**2-((z-k.z)/(k.r*1.7))**2;if(v>0)depth=Math.max(depth,k.h*Math.sqrt(v))}
-      const ripple=.14*noise(x*10+cx,z*10+cz)+.06*Math.sin(x*15-z*11)
-      const h=depth*(.9+ripple)
-      const px=x*wx,pz=z*dz
-      vertices.push(cx+px*Math.cos(turn)+pz*Math.sin(turn),cy+h*hy,cz-px*Math.sin(turn)+pz*Math.cos(turn))
-      const c=new T.Color('#adc3c1').lerp(new T.Color('#fff8da'),smooth(.02,.59,h+.16*z))
-      colors.push(c.r,c.g,c.b)
-      if(i&&j&&h>.015){const v=start+j*(nx+1)+i;indices.push(v-1,v,v-nx-2,v,v-nx-1,v-nx-2)}
-    }
-  }
-  const g=triangles(vertices,colors);g.setIndex(indices);g.computeVertexNormals()
-  const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false})
-  const mesh=new T.Mesh(g,mat)
-  mesh.renderOrder=-5
-  return mesh
-}
 export function atmosphere(){
  const dome=new T.Mesh(new T.SphereGeometry(220,36,18),new T.ShaderMaterial({
  side:T.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new T.Color()},horizon:{value:new T.Color()},cloud:{value:new T.Color()},moon:{value:0},uTime:{value:0}},
@@ -155,7 +128,7 @@ export function atmosphere(){
  vec2 p=d.xz/max(.032,h+.047)*1.75+vec2(4.,uTime*.003);
  float v=.55*n(p)+.28*n(p*2.1)+.12*n(p*4.3)+.05*n(p*8.3);
  float shape=smoothstep(.56,.625,v)*smoothstep(.055,.18,h);
- c=mix(c,cloud*(.88+.14*smoothstep(.56,.72,v)),shape*(.45-moon*.21));
+ c=mix(c,cloud*(.88+.14*smoothstep(.56,.72,v)),shape*(.07+moon*.17));
  float dist=distance(d,normalize(vec3(-.27058,.15048,-.95086)));
  c=mix(c,vec3(.98,.89,.64),moon*(1.-smoothstep(.032,.034,dist)));
  gl_FragColor=vec4(c,1.);
@@ -163,10 +136,10 @@ export function atmosphere(){
  }`
  }))
  dome.renderOrder=-10
- const sky=new T.Group(),banks=cumulus();sky.add(dome,banks)
+ const sky=new T.Group(),banks=cloudBanks();sky.add(dome,banks)
  return {mesh:sky,setTime(t:Lighting){
    banks.visible=t!=='night'
-   banks.material.color.set(t==='day'?'#fff9e9':t==='dusk'?'#d89e8e':'#46556b')
+   banks.material.color.set(t==='day'?'#fffefb':t==='dusk'?'#d89e8e':'#46556b')
    const u=dome.material.uniforms
    u.top.value.set(t==='day'?'#83c3d2':t==='night'?'#2c3a59':'#e78e75')
    u.horizon.value.set(t==='day'?'#c4e3d2':t==='night'?'#576a82':'#f3c89c')

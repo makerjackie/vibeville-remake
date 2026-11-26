@@ -144,3 +144,16 @@
 ## 第四轮 · 复刻教程
 
 新增独立的 Vite 教程入口及五篇英文译稿。四组可拖动对比和同机位三轮实拍连到制作手记；工具包提供 16 张原帧、四个提示词标签、关键帧拼图、双语 ZIP 和分语言 CLI 命令。制作手记在构建时由 Markdown 转换，提示词按原文读入。ZIP 用系统 zip 在构建时打包。教程构建独立于 Three.js。
+
+## 第四轮 · 上线验收
+
+`pnpm build` 通过。Vite 生成四个静态 HTML 入口、两张 1200×630 分享图、双语 404 页和 ZIP。中英文卡片都能从对应入口的初始 HTML 读出。Wrangler 配置指向 `./dist`，自定义域名为 `vibeville.ynot.games`，部署由项目负责人执行。
+
+在 `vite preview --port 5289` 的生产构建上完成以下实测。5288 开发服务仍由原进程 PID 81221 监听。
+
+- Chrome / ANGLE Metal / Apple M2 Pro，1920×1080。在同一页面连续运行 16 个机位，每站采样 180 帧，均约 60.00 fps，P95 为 16.7–16.8 ms。16 站均保持原画质，无上下文丢失或空绘制，峰值 811,716 个三角形。[逐镜数据](shots/site/performance.json)
+- 生产版默认关闭详细帧统计，保留实际绘制帧的低成本自适应判断。另用 Playwright 将前台页面节拍放慢至约 30 fps，观察到 390×844 的绘制缓冲区降至 280×607；此档将阴影和水面倒影的定期刷新间隔加倍。
+- Playwright 为临时上下文授予 clipboard-read/write。中英文各四份提示词逐字比对 Markdown；单图读回 1728×988 PNG。一键复制在一个 ClipboardItem 中读回一致的第一轮提示词、3456×1980 PNG，以及带正文和内嵌拼图的 HTML。另测关闭剪贴板后的 JPEG 下载和提示。
+- 两种语言都通过页面按钮下载 ZIP，解压并逐字节比对全部 28 个文件。核对 CLI 文本、shell 语法、四个附件路径、语言选择和下载 URL；该 URL 在 dist 有对应 ZIP，预览返回 200。
+- 禁用浏览器缓存后，教程桌面、手机和两种语言的首屏资源均为 1,158,998 字节（Resource Timing 的 decodedBodySize 合计）。16 张 JPEG 原帧保留 1728px，拖动对比图为 1200px WebP。
+- 桌面 1440×900、手机 390×844 的游戏和教程双语实拍共八张。[截图目录](shots/site/) · [中文桌面教程](shots/site/remake-zh-desktop.jpg) · [英文手机游戏](shots/site/game-en-mobile.jpg)

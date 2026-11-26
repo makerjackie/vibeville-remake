@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
+import { sharePages } from './scripts/share-pages.mjs'
 import { marked } from 'marked'
 import { buildKit, kitPath } from './scripts/remake-kit.mjs'
 
@@ -24,6 +25,6 @@ export default defineConfig({
       })
     },
     generateBundle() { this.emitFile({type:'asset', fileName:kitPath, source:buildKit()}) }
-  }],
+  }, sharePages()],
   server: {watch: {usePolling:true,interval:250,ignored:['**/.codex-run/**','**/shots/**','**/refs/**']}}
 })

@@ -1,0 +1,22 @@
+{
+  "game": {
+    "zh": [
+      "VIBEVILLE · 海边小镇",
+      "在藏红湾和燕鸥湾漫步，看风车转动，等码头的灯火亮起。Danny Postma 的 VIBEVILLE 非官方复刻。"
+    ],
+    "en": [
+      "VIBEVILLE · The coastal villages",
+      "Walk through Saffron Reach and Tern Inlet, from the turning windmill to the lanterns on the quay. An unofficial remake of Danny Postma’s VIBEVILLE."
+    ]
+  },
+  "remake": {
+    "zh": [
+      "如何复刻 VIBEVILLE · 小镇制作手记",
+      "从 16 张参考帧到两个可以漫步的海边小镇。查看三轮对比，下载完整提示词和参考图。"
+    ],
+    "en": [
+      "Remaking VIBEVILLE · Field notes",
+      "Follow three rounds of work from 16 reference frames to two walkable coastal villages. Take the prompts and reference images with you."
+    ]
+  }
+}

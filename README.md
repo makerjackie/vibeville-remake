@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile --store-dir .codex-run/pnpm-store
 pnpm dev
 ```
 
-打开 [本机小镇](http://localhost:5288/)。同一局域网中的设备可访问 Vite 打印的 Network 地址；本次验证使用 [192.168.1.110:5288](http://192.168.1.110:5288/)。开发服务监听 `0.0.0.0:5288`，端口被占用时会退出。生产构建使用 `pnpm build`，停止开发服务后可以运行 `pnpm preview` 查看构建结果。
+打开 [本机小镇](http://localhost:5288/)。同一局域网中的设备可访问 Vite 打印的 Network 地址；本次验证使用 [192.168.1.110:5288](http://192.168.1.110:5288/)。开发服务监听 `0.0.0.0:5288`，端口被占用时会退出。`pnpm build` 构建生产文件，`pnpm preview` 在 5289 预览，可与开发服务同时运行。
 
 ## 操作
 
@@ -21,7 +21,47 @@ pnpm dev
 | 滚轮或双指缩放 | 推近或拉远 |
 | W / A / S / D | 相对画面的前、左、后、右移动，相机同步跟随 |
 | H | 隐藏或恢复全部界面 |
-| 右上两个菜单 | 选村庄和 Daylight、Dusk 或 Night。切换村庄会保留所选光照 |
+| 右上两个菜单 | 选择藏红湾、燕鸥湾，以及白天、黄昏或夜晚。切换村庄会保留光照 |
+| 中 / EN | 切换界面和教程语言，记住本次选择 |
+| 如何复刻 → | 打开教程、对比图和双语工具包 |
+
+## 复刻教程与分享
+
+首次访问默认中文，`?lang=en` 和 `?lang=zh` 优先于浏览器保存的选择。中英文分享地址各有独立 HTML，社交平台可以直接读取 OG 和 Twitter 卡片。
+
+| | 中文 | English |
+|---|---|---|
+| 游戏 | `/` | `/en/` |
+| 教程 | `/remake/` | `/remake/en/` |
+
+教程从 `remake-kit/zh/`、`remake-kit/en/` 读取 Markdown。发布用原帧、压缩预览与分享图在 `public/remake/`。构建时用系统 `zip` 生成 `dist/remake/vibeville-kit.zip`，内含两种语言的提示词、制作手记、16 张原帧和使用说明。CLI 示例会选用当前语言的 BRIEF.md。
+
+## 构建与部署
+
+构建机需要 Node.js 22.12+、pnpm 和系统 `zip`。从仓库根目录运行：
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm preview
+```
+
+在 [5289 游戏预览](http://127.0.0.1:5289/) 和 [教程预览](http://127.0.0.1:5289/remake/) 检查最终产物。`dist/` 包含全部 HTML、JS、CSS、图片和 ZIP，可作为 Cloudflare Workers Static Assets 直接托管。
+
+发布时，在已登录并管理 ynot.games 的 Cloudflare 账户下，由部署者从仓库根目录执行 `pnpm dlx wrangler@4 deploy`。`wrangler.jsonc` 指定 `./dist`、自定义域名 `vibeville.ynot.games` 和 `404-page` 模式。缺失路径使用根目录的双语 404 页。教程中的下载命令使用该域名的 HTTPS 地址。详细行为见 [Cloudflare 静态资源 404 文档](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/)。
+
+## 上线验收
+
+启动 5289 的生产预览后，在另一终端运行：
+
+```sh
+pnpm shots:site
+VIBEVILLE_SHOTS_URL=http://127.0.0.1:5289 pnpm shots --perf
+```
+
+第一条使用 Chrome 的剪贴板读写权限，检查两种语言的四份提示词、PNG 原图、混合剪贴板、ZIP 解压后的文件和 CLI 下载地址，并测量冷缓存教程首屏。它还会验证下载兜底和模拟慢帧时的分辨率调整。游戏及教程的中英文截图保存在 `shots/site/`，桌面为 1440×900，触屏手机为 390×844。第二条在 M2 Pro 的原生 1080p 上测速，报告写入 [上线性能记录](shots/site/performance.json)。
+
+正常浏览只为自适应画质累计前台绘制帧数和时间。一个连续三秒窗口的平均帧间隔超过 25 ms 后，当前页面将像素比调至原来的 72%，并把周期性阴影和倒影刷新的间隔加倍。渲染健康状态随时可读，生产版在首次调用 `stats()` 后开始保存详细的 180 帧采样。
 
 ## 重拍和验证
 

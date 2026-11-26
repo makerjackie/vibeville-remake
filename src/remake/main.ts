@@ -57,7 +57,7 @@ function render(lang: Language) {
         <a class="cta" href="#kit">${t('获取复刻工具包','Get the remake kit')} ↓</a>
         <p class="credit">${t('原作','Original by')} ${originalLink} · ${t('非官方复刻','Unofficial remake')}<br>${t('参考帧截自原推文视频，版权归原作者。','Reference frames are taken from the original clips and belong to their creator.')}</p>
       </div>
-      <figure class="hero"><img src="/remake/harbor.webp" alt="${views[0]}" width="1440" height="736" fetchpriority="high">
+      <figure class="hero"><img src="/remake/harbor.webp" alt="${views[0]}" width="1440" height="700" fetchpriority="high">
         <figcaption><span>${title(keys[0])} · ${views[0]}</span><span>${round(3)} / ${timestamp(keys[0])}</span></figcaption></figure>
     </section>
     <section id="compare"><h2>${labels[0]}</h2><p>${t('拖动分隔线，或用方向键比较同一机位的原片与第三轮画面。','Drag the divider or use the arrow keys to compare the footage with the third build from the same viewpoint.')}</p>
@@ -85,7 +85,7 @@ function render(lang: Language) {
       <div class="gallery">${ids.map(id => `<figure>
         <div class="thumb"><img loading="lazy" width="384" height="220" src="/remake/thumbs/${id}.webp" alt="${title(id)} · ${timestamp(id)}">
         ${keys.includes(id)?'<span class="tag">'+t('关键帧','Key frame')+'</span>':''}</div>
-        <figcaption>${id}</figcaption><div class="actions"><button data-image="${id}">${imageLabel}</button><a download href="${ref(id)}">${saveLabel} ↓</a></div></figure>`).join('')}</div>
+        <figcaption>${id}</figcaption><div class="actions"><button data-image="${id}" aria-label="${imageLabel} · ${id}">${imageLabel}</button><a download href="${ref(id)}" aria-label="${saveLabel} · ${id}">${saveLabel} ↓</a></div></figure>`).join('')}</div>
       <h3>${t('提示词','The prompts')}</h3>
       <div class="tabs" role="tablist" aria-label="${t('提示词','Prompts')}">${tabs.map((s,i) => `<button id="tab-${i}" role="tab" aria-controls="prompt-panel">${s}</button>`).join('')}</div>
       <div id="prompt-panel" role="tabpanel"><pre id="prompt" tabindex="0"></pre>

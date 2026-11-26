@@ -168,7 +168,7 @@ export function reflectingWater(id:Village) {
   // Reflector implements the three-argument form of the Object3D hook.
   const renderMirror=surface.onBeforeRender.bind(surface) as (renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera)=>void
   surface.onBeforeRender=()=>{}
-  function reflect(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera){
+  function reflect(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,intervalScale:number){
     camera.updateWorldMatrix(true,false)
     eye.setFromMatrixPosition(camera.matrixWorld)
     for(let i=0;i<markers.length;i++){
@@ -178,7 +178,7 @@ export function reflectingWater(id:Village) {
     }
     const now=performance.now(), moved=eye.distanceToSquared(previousEye)>.013 || Math.abs(camera.quaternion.dot(previousAim))<.99997
     // Texture coordinates remain tied to world space while the previous projection is reused.
-    if(!refresh && (renderer.shadowMap.needsUpdate || now-lastReflection<(moved?75:320)))return
+    if(!refresh && (renderer.shadowMap.needsUpdate || now-lastReflection<(moved?75:320)*intervalScale))return
     // Complete the mirror before the village pass, keeping its color and depth tiles together.
     surface.updateWorldMatrix(true,false)
     renderMirror(renderer,scene,camera)

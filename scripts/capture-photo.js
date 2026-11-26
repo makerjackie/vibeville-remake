@@ -1,3 +1,5 @@
+import baseStyles from '../src/site/base.css?raw'
+import sunMark from '../public/sun.svg?raw'
 import hudStyles from '../src/style.css?raw'
 
 const encodeJpeg=canvas=>new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94))
@@ -10,9 +12,12 @@ export async function photograph(doc,api){
   ctx.drawImage(view,0,0)
   // Rasterize the live HTML overlay with its own CSS and actual selected values.
   const body=doc.createElement('body')
+  body.lang=doc.documentElement.lang
   body.dataset.time=doc.body.dataset.time
   body.innerHTML='<style></style>'+doc.querySelector('#hud').outerHTML
-  body.querySelector('style').textContent=hudStyles+'body{background:transparent}#hud{position:absolute}'
+  const logo=body.querySelector('.brand img')
+  logo.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sunMark)
+  body.querySelector('style').textContent=hudStyles.replace("@import './site/base.css';",baseStyles)+'body{background:transparent}#hud{position:absolute}'
   for(const select of body.querySelectorAll('select')){
     for(const option of select.options)option.toggleAttribute('selected',option.value===doc.getElementById(select.id).value)
   }

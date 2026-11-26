@@ -8,7 +8,7 @@ import { runInLocalTab } from './tab-receiver.mjs'
 import { checkSample } from './render-checks.js'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
-const url='http://127.0.0.1:5288'
+const url=process.env.VIBEVILLE_SHOTS_URL || 'http://127.0.0.1:5288'
 const out=join(root,'shots'),work=join(root,'.codex-run','capture')
 await mkdir(out,{recursive:true}); await mkdir(work,{recursive:true})
 process.env.TMPDIR=work
@@ -28,6 +28,7 @@ async function isReady(){try{return (await fetch(url,{signal:AbortSignal.timeout
 let server, browser
 try{
   if(!await isReady()){
+    if(process.env.VIBEVILLE_SHOTS_URL)throw Error('Start the requested preview at '+url)
     server=spawn(process.execPath,[resolve(root,'node_modules/vite/bin/vite.js'),'--host','0.0.0.0','--port','5288','--strictPort'],{cwd:root,stdio:'inherit'})
     for(let i=0;i<80&&!await isReady();i++)await delay(120)
     if(!await isReady())throw Error('Vite did not start at '+url)
@@ -45,6 +46,9 @@ try{
     ignoreDefaultArgs:['--disable-gpu']
   })
   const page=browser.pages()[0]
+  await page.route('**/scripts/render-checks.js', route => route.fulfill({
+    path: join(root,'scripts/render-checks.js'),contentType:'text/javascript'
+  }))
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
@@ -55,6 +59,7 @@ try{
   console.log(softwareReview?'Visual review only, '+initial.renderer:initial.renderer)
   const known=await page.evaluate(()=>window.__VIBEVILLE__.presets)
   if(referenceFiles.some(f=>!known.includes(f.slice(0,-4))))throw Error('A reference is missing its camera preset')
+  if(performanceRun && process.env.VIBEVILLE_SHOTS_URL)await mkdir(join(out,'site'),{recursive:true})
   const results=[]
   for(const file of soak&&!performanceRun?[]:files){
     const key=file.slice(0,-4)
@@ -129,7 +134,7 @@ try{
   }
   const report=workload?{measurement:'Frozen preset workload, including requested shadow and reflection refresh',frames:results}:results
   checkSample(await page.evaluate(()=>window.__VIBEVILLE__.stats()),{hardware:!softwareReview})
-  if(results.length)await writeFile(join(out,performanceRun?'performance.json':workload?'workload.json':'capture.json'),JSON.stringify(report,null,2)+'\n')
+  if(results.length)await writeFile(join(out,performanceRun?(process.env.VIBEVILLE_SHOTS_URL?'site/performance.json':'performance.json'):workload?'workload.json':'capture.json'),JSON.stringify(report,null,2)+'\n')
   }
 }finally{
   if(browser)await browser.close()

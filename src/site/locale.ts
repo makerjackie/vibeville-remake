@@ -1,17 +1,7 @@
-export type Language = 'zh' | 'en'
-export type Page = 'game' | 'remake'
+import { shareInfo, type Page, type Language } from './share'
+export type { Language } from './share'
 export const original = 'https://x.com/dannypostma/status/2125521082711244920'
 const storageKey = 'vibeville.language'
-const translations = {
-  game: {
-    zh: ['VIBEVILLE · 海边小镇', '在藏红湾和燕鸥湾漫步，看风车转动，等码头的灯火亮起。Danny Postma 的 VIBEVILLE 非官方复刻。'],
-    en: ['VIBEVILLE · The coastal villages', 'Walk through Saffron Reach and Tern Inlet, from the turning windmill to the lanterns on the quay. An unofficial remake of Danny Postma’s VIBEVILLE.']
-  },
-  remake: {
-    zh: ['如何复刻 VIBEVILLE · 小镇制作手记', '从 16 张参考帧到两个可以漫步的海边小镇。查看三轮对比，下载完整提示词和参考图。'],
-    en: ['Remaking VIBEVILLE · Field notes', 'Follow three rounds of work from 16 reference frames to two walkable coastal villages. Take the prompts and reference images with you.']
-  }
-}
 export function setupLanguage(page: Page, render: (lang: Language) => void) {
   const url = new URL(location.href)
   let saved: string | null = null
@@ -22,15 +12,18 @@ export function setupLanguage(page: Page, render: (lang: Language) => void) {
   const choices = document.querySelectorAll<HTMLButtonElement>('[data-lang]')
   function apply(lang: Language, clicked = false) {
     document.documentElement.lang = lang
-    const [title, description] = translations[page][lang]
+    const {title, description, path, fields} = shareInfo(page,lang)
     document.title = title
     document.querySelector('meta[name="description"]')!.setAttribute('content', description)
+    for (const [field, value] of Object.entries(fields)) {
+      document.querySelector(`meta[property="${field}"], meta[name="${field}"]`)?.setAttribute('content',value)
+    }
     try { localStorage.setItem(storageKey, lang) } catch { /* Storage is optional */ }
-    if (clicked) {
-      url.searchParams.set('lang', lang)
-      url.pathname = page === 'game' ? '/' : '/remake/'
-      if (lang === 'en') url.pathname += 'en/'
-      history.replaceState(null, '', url)
+    const current = new URL(location.href)
+    if (clicked || current.pathname !== path) {
+      if (clicked) current.searchParams.set('lang', lang)
+      current.pathname = path
+      history.replaceState(null, '', current)
     }
     choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)))
     render(lang)

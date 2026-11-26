@@ -15,6 +15,13 @@ let needsStill=true
 // The paint pass performs edge antialiasing at the native target resolution.
 const renderer = new T.WebGLRenderer({canvas,preserveDrawingBuffer:stillReview,antialias:false,alpha:false,powerPreference:'high-performance'})
 let nativePixels=false
+let reducedQuality = false
+let qualityMs = 0, qualityFrames = 0, settleFrames = 2
+function resetQualityWindow() {
+  qualityMs = qualityFrames = 0
+  settleFrames = 2
+}
+document.addEventListener('visibilitychange', resetQualityWindow)
 renderer.shadowMap.enabled=true
 renderer.shadowMap.autoUpdate=false
 renderer.info.autoReset=false
@@ -76,6 +83,7 @@ let world:ReturnType<typeof createWorld>, village:Village, time:Lighting='day', 
 function setTime(next:Lighting) {
   if(!(next in environment)) throw Error('Unknown lighting')
   needsStill=true
+  resetQualityWindow()
   time=next
   const e=environment[next]
   background.setHex(e.sky)
@@ -122,7 +130,8 @@ window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()))
 window.addEventListener('blur',()=>held.clear())
 function resize(){
   const fullHD=Math.sqrt(1920*1080/(innerWidth*innerHeight))
-  renderer.setPixelRatio(nativePixels?1:Math.min(devicePixelRatio,1.6,Math.max(1,fullHD)))
+  const ratio = nativePixels ? 1 : Math.min(devicePixelRatio,1.6,Math.max(1,fullHD))
+  renderer.setPixelRatio(ratio * (reducedQuality ? .72 : 1))
   renderer.setSize(innerWidth,innerHeight,false);paint.resize(canvas.width,canvas.height)
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
@@ -151,7 +160,7 @@ function health(){
 }
 function drawWorld(){
   renderer.info.reset()
-  world.reflect(renderer,scene,camera)
+  world.reflect(renderer,scene,camera,reducedQuality ? 2 : 1)
   const sceneCalls=paint.render(scene,camera,time)
   if(sceneCalls===0 && !gl.isContextLost())zeroDrawFrames++
   return sceneCalls
@@ -177,25 +186,44 @@ function render(ts:number){
   const delta=world.move((forward.x*v+right.x*h)*k,(forward.z*v+right.z*h)*k)
   camera.position.add(delta);orbit.target.add(delta)
   world.update(dt,elapsed);orbit.update()
-  if(!frozen&&ts-lastShadow>(h||v?100:450)){renderer.shadowMap.needsUpdate=true;lastShadow=ts}
+  if(!frozen&&ts-lastShadow>(h||v?100:450)*(reducedQuality ? 2 : 1)){renderer.shadowMap.needsUpdate=true;lastShadow=ts}
   const sceneCalls=drawWorld()
   if(gl.isContextLost())return
   if(sceneCalls===0){last=0;return}
   const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
   if(fence){inFlight.push(fence);gl.flush()}
   renderedFrames++; last=ts
-  if(ms>0){frameTimes.push(ms);if(frameTimes.length>180)frameTimes.shift()}
-  draws.push(renderer.info.render.calls);faces.push(renderer.info.render.triangles)
-  if(draws.length>180){draws.shift();faces.shift()}
+  if (!reducedQuality && !frozen && !document.hidden && ms > 0) {
+    if (settleFrames > 0) settleFrames--
+    else {
+      qualityMs += ms
+      qualityFrames++
+      if (qualityMs >= 3000) {
+        if (qualityMs / qualityFrames > 25) {
+          reducedQuality = true
+          resize()
+        }
+        qualityMs = qualityFrames = 0
+      }
+    }
+  }
+  if (recording) {
+    if(ms>0){frameTimes.push(ms);if(frameTimes.length>180)frameTimes.shift()}
+    draws.push(renderer.info.render.calls);faces.push(renderer.info.render.triangles)
+    if(draws.length>180){draws.shift();faces.shift()}
+  }
 }
+// The debug client starts collecting a detailed frame window on first request.
+let recording = import.meta.env.DEV
 function stats(){
+  recording = true
   const state=health()
   const sorted=[...frameTimes].sort((a,b)=>a-b),avg=sorted.reduce((a,b)=>a+b,0)/Math.max(sorted.length,1)
-  const range=(values:number[])=>values.length?[Math.min(...values),Math.max(...values)]:[0,0]
-  return {renderer:rendererName, scene:village,time, ...state, memory:{...renderer.info.memory},
+  const range=(values:number[], current:number)=>values.length?[Math.min(...values),Math.max(...values)]:[current,current]
+  return {renderer:rendererName, reducedQuality, scene:village,time, ...state, memory:{...renderer.info.memory},
     programs:renderer.info.programs?.length, sampleFrames:sorted.length, frameMs:avg,
     p50Ms:sorted[Math.floor(sorted.length*.5)],p95Ms:sorted[Math.floor(sorted.length*.95)],p99Ms:sorted[Math.floor(sorted.length*.99)],
-    callsRange:range(draws),triangleRange:range(faces),fps:avg && last && !state.contextLost?1000/avg:0,
+    callsRange:range(draws,renderer.info.render.calls),triangleRange:range(faces,renderer.info.render.triangles),fps:avg && last && !state.contextLost?1000/avg:0,
     calls:state.contextLost?0:renderer.info.render.calls,triangles:state.contextLost?0:renderer.info.render.triangles,resolution:[canvas.width,canvas.height]}
 }
 setupLanguage('game', localize)

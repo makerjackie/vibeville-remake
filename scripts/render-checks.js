@@ -15,6 +15,7 @@ export function checkSample(stats, { hardware = true, performanceRun = false } =
     throw Error('Hardware WebGL required: ' + stats.renderer)
   }
   if (performanceRun) {
+    if (stats.reducedQuality) throw Error('Adaptive quality engaged on the target GPU')
     if (!/metal/i.test(stats.renderer)) throw Error('Metal required: ' + stats.renderer)
     if (stats.resolution.join('x') !== '1920x1080') throw Error('Expected native 1920 × 1080')
     if (stats.sampleFrames !== 180) throw Error('Incomplete frame-time window')

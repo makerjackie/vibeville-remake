@@ -249,15 +249,15 @@ function farmPlant(p: Painter, wheat: boolean) {
   for(let i=0;i<4;i++){
     const a=i*2.4, r=.16*Math.sqrt(p.rand())
     const foot=point(Math.cos(a)*r,0,Math.sin(a)*r)
-    const h=.45+p.rand()*.24
+    const h=.60+p.rand()*.30
     const head=foot.clone().add(point(.028,h,.014))
     branch(p,foot,head,.009,.005,0xb59a44,3,.9)
     for(let j=0;j<2;j++) blade(p,foot.clone().add(point(0,h*(.14+j*.21),0)),a+2*j,.07+p.rand()*.06,.16,.018,0x989043,0xe0bb61)
     // Lozenge-shaped kernels give the ear a broken silhouette even in profile.
     for(let j=0;j<3;j++) {
       const at=head.clone().add(point(j*.009,.036*j,0)), side=j%2?1:-1
-      blade(p,at,a+Math.PI*(side+1)/2,.037,.088,.018,0xb48b36,0xe9be56,.95)
-      blade(p,at,a+Math.PI*(1-side)/2,.028,.066,.016,0xcb9f40,0xecce76,.95)
+      blade(p,at,a+Math.PI*(side+1)/2,.058,.15,.034,0xc09a37,0xf2ce60,.95)
+      blade(p,at,a+Math.PI*(1-side)/2,.042,.109,.027,0xd5ad42,0xf5d67c,.95)
     }
     blade(p,head.clone().add(point(.018,.09,0)),a,.015,.086,.006,0xcea449,0xefcd72,.98)
   }

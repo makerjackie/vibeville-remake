@@ -4,16 +4,17 @@ import {horizon} from './assets/horizon'
 import {atmosphere,ground,height,stones} from './landscape'
 import {water} from './water'
 import {batchStatic,put} from './geometry'
-import {cobbles,flight,plantVillage, type Footprint} from './dressing'
+import {cobbles,flight,plantVillage} from './dressing'
 import {lamps,smoke} from './effects'
 import {boat} from './assets/harbor'
 import {createActors} from './assets/actors'
 import {updateBotany} from './assets/botany'
+import {saffronSettlement} from './saffron'
 import {ternSettlement} from './tern'
 
 export function createWorld(id: Village) {
   const root=new T.Group(),fixed=new T.Group()
-  const data=id==='tern'?ternSettlement(fixed):{zones:[] as Footprint[],harbor:{x:0,z:11,angle:0},boatAt:[2,17,0] as const,sheepSpots:[] as [number,number][],extraLights:[] as T.Vector3[]}
+  const data=id==='tern'?ternSettlement(fixed):saffronSettlement(fixed)
   const s=atmosphere(),sea=water(id),birds=flight()
   const windows=new Set<T.MeshStandardMaterial>(),lights:T.Vector3[]=[],vents:T.Vector3[]=[],cloth:T.Object3D[]=[],mills:T.Object3D[]=[]
   fixed.updateMatrixWorld(true)
@@ -29,10 +30,14 @@ export function createWorld(id: Village) {
   })
   batchStatic(fixed)
   const groundHeight=(x:number,z:number)=>height(id,x,z)
-  const puffs=smoke(vents),lit=lamps([...lights,...data.extraLights],groundHeight)
+  const puffs=smoke(vents),lit=lamps([...data.extraLights,...lights.reverse()],groundHeight)
   const skiff=boat();batchStatic(skiff);put(root,skiff,data.boatAt[0],.025,data.boatAt[1],data.boatAt[2])
   const stand=plantVillage(id,data.zones)
   const actorFloor=(x:number,z:number)=>{
+    if('bridgeX' in data && Math.abs(z-5.55)<.98 && Math.abs(x-data.bridgeX)<3.15){
+      const t=(x-data.bridgeX)/3.15
+      return Math.max(groundHeight(x,z),1.646-.45*t*t)
+    }
     const dx=x-data.harbor.x,dz=z-data.harbor.z,c=Math.cos(data.harbor.angle),sn=Math.sin(data.harbor.angle)
     const xx=dx*c-dz*sn,zz=dx*sn+dz*c
     if(Math.abs(xx)<1.23&&zz>=-.3&&zz<5.7)return Math.max(.535,groundHeight(x,z))

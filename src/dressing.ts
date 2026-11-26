@@ -20,7 +20,7 @@ export function plantVillage(id:Village,zones:Footprint[]){
     ['autumn',11,-2.2,1.22],['pine',15.2,-5.3,1.3],['olive',-5.75,1,1.0]
   ]:[
     ['cypress',1.45,-3,1.38],['cypress',6.4,.2,1.25],['pine',8.8,-5.8,1.28],
-    ['autumn',10.8,-6.4,1.6],['autumn',-1.3,-11.5,1.53],['olive',-11.8,-.5,.92],
+    ['autumn',10.8,-6.4,1.6],['autumn',1.6,-12.5,1.26],['olive',-11.8,-.5,.92],
     ['autumn',18.8,1,1.1],['cypress',-1.6,-9.8,1.2]
   ]
   focus.forEach(([kind,x,z,s])=>tree(kind,x,z,s))
@@ -31,6 +31,7 @@ export function plantVillage(id:Village,zones:Footprint[]){
     const side=id==='tern'?(x< -16&&z<.5)||(x>18&&z< -2.5):x<-14.7||x>16
     const back=id==='tern'?z<-5.5:z<-6
     if(!side&&!back)continue
+    if(id==='saffron'&&((z < -7&& ((x+4)**2/38+(z+12)**2/95<1))||(x< -14&&z>-.7)))continue
     if(Math.abs(x)<5&&z< -12&&r()<.7)continue
     if(trees.some(p=>Math.hypot(p.x-x,p.z-z)<2.15+r()*.75))continue
     const pick=r(),kind:TreeKind=pick<.32?'cypress':pick<.55?'autumn':pick<.82?'pine':'olive'

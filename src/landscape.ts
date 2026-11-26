@@ -3,7 +3,7 @@ import {groundMaterial} from './assets/ground-paint'
 import {clamp,hash,noise,random,smooth,triangles} from './geometry'
 import type {Village, Lighting} from './presets'
 
-export const shore=(id:Village,x:number)=>id==='tern'?10.3+.8*Math.sin(x*.38)+.85*Math.sin(x*.18+.1):11.1+.94*Math.sin(x*.38+1)+.95*Math.sin(x*.15)
+export const shore=(id:Village,x:number)=>id==='tern'?10.3+.8*Math.sin(x*.38)+.85*Math.sin(x*.18+.1):11.1+.94*Math.sin(x*.38+1)+.95*Math.sin(x*.15)+Math.max(0,x)*.29
 const inlandShape=(x:number,z:number)=>27-Math.hypot(x*.85,(z+5)*1.20)
 export function creek(z:number){return -5.7+1.05*Math.sin((z-3)*.37)}
 export function height(id:Village,x:number,z:number):number {
@@ -105,7 +105,7 @@ export function atmosphere(){
  float v=.55*n(p)+.28*n(p*2.1)+.12*n(p*4.3)+.05*n(p*8.3);
  float shape=smoothstep(.56,.625,v)*smoothstep(.055,.18,h);
  c=mix(c,cloud*(.88+.14*smoothstep(.56,.72,v)),shape*(.88-moon*.45));
- float dist=distance(d,normalize(vec3(-.39,.305,-.91)));
+ float dist=distance(d,normalize(vec3(-.27058,.15048,-.95086)));
  c=mix(c,vec3(.98,.89,.64),moon*(1.-smoothstep(.032,.034,dist)));
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>

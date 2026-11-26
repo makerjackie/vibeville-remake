@@ -337,7 +337,7 @@ export function windmill(): T.Group {
   const fabric=paint('#a24435','canvas');fabric.side=T.DoubleSide
   const pale=paint('#dec68f','canvas');pale.side=T.DoubleSide
   for(let i=0;i<6;i++){
-    const blade=group(rot,0,0,0);blade.rotation.z=i*Math.PI/3
+    const blade=group(rot,0,0,0);blade.rotation.z=i*Math.PI/3;blade.scale.x=1.62
     stick(blade,[0,.13,0],[0,2.86,0],.075,paint('#493b32'))
     stick(blade,[.08,.53,0],[.48,2.78,0],.064,oak)
     panel(blade,[[.015,.67],[.13,.67],[.52,2.77],[-.042,2.88]],fabric,0,0,.021)

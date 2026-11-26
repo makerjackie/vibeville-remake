@@ -62,10 +62,10 @@ export function horizon(id:'tern'|'saffron'):T.Group {
   const greenFoot=new T.Color('#547764'),greenTop=new T.Color('#7f986a'),sunGrass=new T.Color('#adab72')
   const violetFoot=new T.Color('#66728c'),violetTop=new T.Color('#a18eb4'),paleRock=new T.Color('#aaa0b7')
   const conifer=new T.Color('#526b51'),palePine=new T.Color('#6b7e5b')
-  const rearTurn=id==='tern'?0:-.14
+  const rearTurn=id==='tern'?0:-.52
   const ridges:Massif[]=[
     {profile:farSkyline,distance:111,depth:27,turn:rearTurn,green:false},
-    {profile:escarpment,distance:82,depth:25,turn:rearTurn+(id==='tern'?0:.35),green:true,treeLine:true},
+    {profile:escarpment,distance:82,depth:25,turn:id==='tern'?rearTurn:.38,green:true,treeLine:true},
     {profile:islets,distance:90,depth:13,turn:1.43,green:true},
     {profile:islets,distance:117,depth:15,turn:2.70,green:false},
     {profile:islets.map(([x,y])=>[x*.59,y*.69]),distance:105,depth:15,turn:-2.29,green:true}
@@ -75,7 +75,7 @@ export function horizon(id:'tern'|'saffron'):T.Group {
     const {profile,depth,distance,turn,green}=ridge, cos=Math.cos(turn),sin=Math.sin(turn)
     const low=profile[0][0],high=profile[profile.length-1][0], nx=Math.ceil((high-low)/1.24)
     const rows=green?15:11, start=points.length/3
-    const amplification=id==='tern'?1:1.01
+    const amplification=id==='tern'?1:.79
     const crestAt=(x:number)=>Math.max(-1.4,(sample(profile,x)+.20*Math.sin(x*1.1)+.15*Math.sin(x*2.46))*amplification)
     const ink=(x:number,y:number,z:number,c:T.Color,u:number,v:number)=>{
       points.push(x*cos-z*sin,y,x*sin+z*cos)

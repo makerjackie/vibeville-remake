@@ -23,7 +23,7 @@ export function lamps(positions:T.Vector3[],ground:(x:number,z:number)=>number){
   const lights:T.PointLight[]=[]
   positions.forEach((p,i)=>{
     const s=new T.Sprite(mat);s.position.copy(p);s.scale.setScalar(.84);group.add(s)
-    if(i<6){const light=new T.PointLight(0xffb74e,28,8,1.55);light.position.copy(p);group.add(light);lights.push(light)}
+    if(i<9){const light=new T.PointLight(0xffad44,23,7.8,1.60);light.position.copy(p);group.add(light);lights.push(light)}
     const radius=2.25, verts:number[]=[],uv:number[]=[],indices:number[]=[]
     for(let j=0;j<=10;j++)for(let k=0;k<=10;k++){
       const x=p.x+(k/10-.5)*2*radius,z=p.z+(j/10-.5)*2*radius,y=ground(x,z)
@@ -33,5 +33,5 @@ export function lamps(positions:T.Vector3[],ground:(x:number,z:number)=>number){
     const floor=new T.BufferGeometry();floor.setAttribute('position',new T.Float32BufferAttribute(verts,3));floor.setAttribute('uv',new T.Float32BufferAttribute(uv,2));floor.setIndex(indices)
     group.add(new T.Mesh(floor,new T.MeshBasicMaterial({color:0xffaa3d,map:halo,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.43,polygonOffset:true,polygonOffsetFactor:-1})))
   })
-  return {group,setTime(t:Lighting){group.visible=t!=='day';for(const p of lights)p.intensity=t==='night'?32:16}}
+  return {group,setTime(t:Lighting){group.visible=t!=='day';for(const p of lights)p.intensity=t==='night'?23:12}}
 }

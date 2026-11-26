@@ -340,7 +340,7 @@ export function bannerLine(length:number){
   const n=Math.max(2,Math.round(length/.92));
   for(let i=0;i<n;i++){
     const flag=new THREE.Group();g.add(flag);
-    const center=(i+.5)/n, drop=1.01+Math.sin(i*1.96)*.092;
+    const center=(i+.5)/n, drop=1.33+Math.sin(i*1.96)*.092;
     flag.position.set(length*(center-.5),curve(center),0);
     flag.userData.motion='cloth';
     const w=length/n*.91;

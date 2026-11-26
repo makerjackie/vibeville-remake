@@ -32,7 +32,7 @@ try{
   page.on('pageerror',err=>errors.push(err.message))
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
   await page.goto(url,{waitUntil:'networkidle'})
-  await page.waitForFunction(()=>window.__VIBEVILLE__,{timeout:20000})
+  await page.waitForFunction(()=>window.__VIBEVILLE__,null,{timeout:20000})
   const initial=await page.evaluate(()=>window.__VIBEVILLE__.stats())
   if(!initial.renderer||/SwiftShader|llvmpipe|unknown/i.test(initial.renderer))throw Error('Hardware WebGL required: '+initial.renderer)
   console.log(initial.renderer)
@@ -46,8 +46,10 @@ try{
     await page.evaluate(k=>{const app=window.__VIBEVILLE__;app.setPreset(k);app.freeze(true,2.4)},key)
     await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done)))))
     const img=join(out,key+'.jpg')
+    if(!performanceRun){
     await page.screenshot({path:img,type:'jpeg',quality:94,timeout:60000})
     execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',join(root,'refs',file),'-i',img,'-filter_complex','[0:v]scale=1296:742,setsar=1[a];[1:v]scale=1296:742,setsar=1[b];[a][b]hstack','-frames:v','1','-q:v','2',join(out,'compare_'+file)])
+    }
     if(performanceRun){
       await page.evaluate(()=>window.__VIBEVILLE__.freeze(false))
       await page.evaluate(()=>new Promise(done=>{let frames=0;function next(){if(++frames>=222)done();else requestAnimationFrame(next)}requestAnimationFrame(next)}))
@@ -55,6 +57,33 @@ try{
     const stats=await page.evaluate(()=>window.__VIBEVILLE__.stats())
     results.push({key,...stats});console.log(key,Math.round(stats.fps)+' fps',stats.calls+' calls',stats.triangles+' tris')
     if(errors.length)throw Error(errors.join('\n'))
+  }
+  if(process.argv.includes('--interactions')){
+    const app=()=>page.evaluate(()=>({p:window.__VIBEVILLE__.player(),cam:window.__VIBEVILLE__.camera(),stats:window.__VIBEVILLE__.stats()}))
+    await page.evaluate(()=>{window.__VIBEVILLE__.setPreset('tern_t10');window.__VIBEVILLE__.freeze(false)})
+    await page.locator('#world').focus()
+    const start=await app()
+    await page.keyboard.down('d');await page.waitForTimeout(700);await page.keyboard.up('d')
+    const walked=await app()
+    if(Math.hypot(walked.p[0]-start.p[0],walked.p[2]-start.p[2])<.6)throw Error('Traveler did not walk')
+    if(Math.abs((walked.cam.target[0]-start.cam.target[0])-(walked.p[0]-start.p[0]))>.02)throw Error('Camera did not follow')
+    await page.mouse.move(810,440);await page.mouse.down();await page.mouse.move(1010,480,{steps:9});await page.mouse.up();await page.waitForTimeout(300)
+    const orbited=await app()
+    if(Math.abs(orbited.cam.eye[0]-walked.cam.eye[0])<.4)throw Error('Drag did not orbit')
+    const dist=c=>Math.hypot(...c.eye.map((v,i)=>v-c.target[i]))
+    await page.mouse.wheel(0,-340);await page.waitForTimeout(400)
+    if(Math.abs(dist((await app()).cam)-dist(orbited.cam))<.5)throw Error('Wheel did not zoom')
+    await page.keyboard.press('h');if(await page.locator('#hud').isVisible())throw Error('HUD did not hide')
+    await page.keyboard.press('h');if(!await page.locator('#hud').isVisible())throw Error('HUD did not return')
+    await page.evaluate(()=>window.__VIBEVILLE__.setPreset('tern_t10'))
+    await page.selectOption('#day','night')
+    await page.waitForTimeout(350);if((await app()).stats.time!=='night')throw Error('Night switch failed')
+    await page.screenshot({path:join(out,'tern_night.jpg'),type:'jpeg',quality:94})
+    await page.selectOption('#village','saffron')
+    if((await app()).stats.scene!=='saffron'||(await app()).stats.time!=='night')throw Error('Scene switch lost lighting')
+    await page.selectOption('#day','day')
+    if(errors.length)throw Error(errors.join('\n'))
+    console.log('Passed keyboard, follow, orbit, zoom, HUD, night, and scene-switch checks')
   }
   await writeFile(join(out,performanceRun?'performance.json':'capture.json'),JSON.stringify(results,null,2)+'\n')
 }finally{

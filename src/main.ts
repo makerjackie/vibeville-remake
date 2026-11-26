@@ -107,6 +107,6 @@ function stats(){
   return {renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',scene:village,time,frameMs:avg,p95Ms:sorted[Math.floor(sorted.length*.95)],fps:1000/avg,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,resolution:[canvas.width,canvas.height]}
 }
 setPreset('saffron_t00')
-const api={setScene,setTime,setPreset,presets:Object.keys(presets),stats,freeze(value=true,t=2.4){frozen=value;if(value)elapsed=t},camera:()=>({eye:camera.position.toArray(),target:orbit.target.toArray()})}
+const api={setScene,setTime,setPreset,presets:Object.keys(presets),stats,freeze(value=true,t=2.4){frozen=value;if(value)elapsed=t},player:()=>world.position(),camera:()=>({eye:camera.position.toArray(),target:orbit.target.toArray()})}
 Object.assign(window,{__VIBEVILLE__:api})
 renderer.setAnimationLoop(render)

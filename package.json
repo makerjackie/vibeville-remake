@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5288 --strictPort",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && node scripts/reference-grid.mjs && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 5289 --strictPort",
     "shots": "node scripts/shots.mjs",
     "shots:round2": "node scripts/stack-round.mjs 2",
@@ -17,8 +17,8 @@
   },
   "devDependencies": {
     "@types/three": "0.179.0",
-    "marked": "^18.3.0",
     "playwright-core": "1.56.1",
+    "sharp": "^0.35.5",
     "typescript": "5.9.3",
     "vite": "7.2.2"
   }

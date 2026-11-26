@@ -23,7 +23,7 @@ pnpm dev
 | H | 隐藏或恢复全部界面 |
 | 右上两个菜单 | 选择藏红湾、燕鸥湾，以及白天、黄昏或夜晚。切换村庄会保留光照 |
 | 中 / EN | 切换界面和教程语言，记住本次选择 |
-| 如何复刻 → | 打开教程、对比图和双语工具包 |
+| 如何复刻 → | 打开当前语言的一键复刻页面 |
 
 ## 复刻教程与分享
 
@@ -34,11 +34,13 @@ pnpm dev
 | 游戏 | `/` | `/en/` |
 | 教程 | `/remake/` | `/remake/en/` |
 
-教程从 `remake-kit/zh/`、`remake-kit/en/` 读取 Markdown。发布用原帧、压缩预览与分享图在 `public/remake/`。构建时用系统 `zip` 生成 `dist/remake/vibeville-kit.zip`，内含两种语言的提示词、制作手记、16 张原帧和使用说明。CLI 示例会选用当前语言的 BRIEF.md。
+在教程页点击「一键复制：提示词 + 参考图」，然后粘贴到 Codex App 或 ChatGPT。接收端若只带上其中一项，旁边的小按钮可单独补复制。手头没有参考图时，可以先复制生图提示词，生成四张风格一致的概念图。
+
+页面按语言读取 `remake-kit/oneshot.{zh,en}.md` 和 `remake-kit/image-prompt.{zh,en}.md`。构建时，`scripts/reference-grid.mjs` 用 sharp 把四张原帧和场景标签合成为 `public/remake/reference-grid.png`（2048 × 1174），并生成 WebP 供页面预览。一键复制使用同一条剪贴板记录写入纯文本、PNG 和含内嵌图片的 HTML。完整的 16 张 JPG 位于 `public/remake/refs/`。
 
 ## 构建与部署
 
-构建机需要 Node.js 22.12+、pnpm 和系统 `zip`。从仓库根目录运行：
+构建机需要 Node.js 22.12+ 和 pnpm。从仓库根目录运行：
 
 ```sh
 pnpm install --frozen-lockfile
@@ -46,9 +48,9 @@ pnpm build
 pnpm preview
 ```
 
-在 [5289 游戏预览](http://127.0.0.1:5289/) 和 [教程预览](http://127.0.0.1:5289/remake/) 检查最终产物。`dist/` 包含全部 HTML、JS、CSS、图片和 ZIP，可作为 Cloudflare Workers Static Assets 直接托管。
+在 [5289 游戏预览](http://127.0.0.1:5289/) 和 [教程预览](http://127.0.0.1:5289/remake/) 检查最终产物。`dist/` 包含全部 HTML、JS、CSS 和图片，可作为 Cloudflare Workers Static Assets 直接托管。
 
-发布时，在已登录并管理 ynot.games 的 Cloudflare 账户下，由部署者从仓库根目录执行 `pnpm dlx wrangler@4 deploy`。`wrangler.jsonc` 指定 `./dist`、自定义域名 `vibeville.ynot.games` 和 `404-page` 模式。缺失路径使用根目录的双语 404 页。教程中的下载命令使用该域名的 HTTPS 地址。详细行为见 [Cloudflare 静态资源 404 文档](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/)。
+发布时，在已登录并管理 ynot.games 的 Cloudflare 账户下，由部署者从仓库根目录执行 `pnpm dlx wrangler@4 deploy`。`wrangler.jsonc` 指定 `./dist`、自定义域名 `vibeville.ynot.games` 和 `404-page` 模式。缺失路径使用根目录的双语 404 页。复刻提示词中的参考帧地址使用该域名。详细行为见 [Cloudflare 静态资源 404 文档](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/)。
 
 ## 上线验收
 
@@ -59,7 +61,7 @@ pnpm shots:site
 VIBEVILLE_SHOTS_URL=http://127.0.0.1:5289 pnpm shots --perf
 ```
 
-第一条使用 Chrome 的剪贴板读写权限，检查两种语言的四份提示词、PNG 原图、混合剪贴板、ZIP 解压后的文件和 CLI 下载地址，并测量冷缓存教程首屏。它还会验证下载兜底和模拟慢帧时的分辨率调整。游戏及教程的中英文截图保存在 `shots/site/`，桌面为 1440×900，触屏手机为 390×844。第二条在 M2 Pro 的原生 1080p 上测速，报告写入 [上线性能记录](shots/site/performance.json)。
+第一条在 5289 预览源授予 Chrome 剪贴板权限，核对双语提示词原文、PNG 像素和带图 HTML，逐个检查 16 张参考帧，同时验证语言切换、分享卡片和慢帧时的游戏分辨率调整。只验收教程可运行 `pnpm shots:site --remake`。教程中英文整页截图保存在 `shots/site/`，桌面视口为 1440×900，触屏手机视口为 390×844。第二条在 M2 Pro 的原生 1080p 上测速，报告写入 [上线性能记录](shots/site/performance.json)。
 
 正常浏览只为自适应画质累计前台绘制帧数和时间。一个连续三秒窗口的平均帧间隔超过 25 ms 后，当前页面将像素比调至原来的 72%，并把周期性阴影和倒影刷新的间隔加倍。渲染健康状态随时可读，生产版在首次调用 `stats()` 后开始保存详细的 180 帧采样。
 

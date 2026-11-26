@@ -157,3 +157,16 @@
 - 两种语言都通过页面按钮下载 ZIP，解压并逐字节比对全部 28 个文件。核对 CLI 文本、shell 语法、四个附件路径、语言选择和下载 URL；该 URL 在 dist 有对应 ZIP，预览返回 200。
 - 禁用浏览器缓存后，教程桌面、手机和两种语言的首屏资源均为 1,158,998 字节（Resource Timing 的 decodedBodySize 合计）。16 张 JPEG 原帧保留 1728px，拖动对比图为 1200px WebP。
 - 桌面 1440×900、手机 390×844 的游戏和教程双语实拍共八张。[截图目录](shots/site/) · [中文桌面教程](shots/site/remake-zh-desktop.jpg) · [英文手机游戏](shots/site/game-en-mobile.jpg)
+
+## 第五轮 · 一键复刻
+
+中英文教程现在以「一键复制：提示词 + 参考图」为主操作，复刻提示词默认显示约 12 行，可滚动或展开。生图提示词可单独复制。英文版沿用游戏里的场景与光照名称，并要求用英文总结。中英文共用带英文标签的 2048 × 1174 拼图，构建时生成 PNG 和 1400px WebP 预览。
+
+`pnpm build` 通过。在 5289 的 Vite 生产预览运行 `pnpm shots:site --remake`，Playwright 只向该源授予剪贴板权限。1440×900 和 390×844 两个视口、两种语言全部通过以下检查。
+
+- 一个 ClipboardItem 同时含有 text/plain、image/png 和 text/html。纯文本与对应 oneshot 原稿逐字一致，HTML 正文一致，独立 PNG 与 HTML 内嵌 PNG 均逐像素匹配静态拼图。
+- 两个小按钮各自只写入指定格式，生图按钮复制对应的 image-prompt 全文。验证了提示词展开与收起、语言切换、分享卡片，以及剪贴板不可用时的提示。
+- 按两份 oneshot 的地址模板展开全部 16 个帧名，与 dist 文件清单一致。预览返回的每张 JPEG 都与原帧逐字节相同。public 和 dist 中均已清理旧对比图、缩略图、封面与 ZIP。
+- 教程初次加载约 284 KB（Resource Timing 的 decodedBodySize 合计），页面使用 WebP，复制或查看原图时才读取完整 PNG。
+
+整页截图：[中文桌面](shots/site/remake-zh-desktop.jpg) · [中文手机](shots/site/remake-zh-mobile.jpg) · [英文桌面](shots/site/remake-en-desktop.jpg) · [英文手机](shots/site/remake-en-mobile.jpg)

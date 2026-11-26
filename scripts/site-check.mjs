@@ -1,100 +1,91 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises'
+import { mkdir, readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { setTimeout as pause } from 'node:timers/promises'
 import { chromium } from 'playwright-core'
 
 const origin = 'http://127.0.0.1:5289'
 const output = 'shots/site'
-const files = ['01-brief.md','02-round2.md','03-round3.md','04-no-video-template.md']
-await mkdir('.codex-run',{recursive:true})
-const temp = await mkdtemp('.codex-run/site-check-')
+const remakeOnly = process.argv.includes('--remake')
 await mkdir(output, {recursive:true})
 const report = []
 const errors = []
 
-async function verifyZip(download) {
-  assert.equal(download.suggestedFilename(), 'vibeville-kit.zip')
-  const archive = join(temp, 'download.zip')
-  await download.saveAs(archive)
-  execFileSync('unzip', ['-qo', archive, '-d', temp])
-  const expected = new Map([['README.md','remake-kit/README.md'], ['BRIEF.md','remake-kit/zh/01-brief.md']])
-  for (const lang of ['zh','en']) {
-    for (const file of ['00-workflow.md', ...files]) {
-      expected.set(lang + '/' + (file === files[0] ? 'BRIEF.md' : file), 'remake-kit/' + lang + '/' + file)
+async function verifyReferences(page, prompt) {
+  const template = prompt.match(/https:\/\/vibeville\.ynot\.games\/remake\/refs\/<[^>]+>\.jpg/)?.[0]
+  assert(template, 'Expected the frame URL template in the prompt')
+  const names = prompt.match(/(?:saffron|tern)_t\d{2}/g)
+  const files = names.map(name => name + '.jpg').sort()
+  assert.equal(new Set(files).size, 16)
+  assert.deepEqual(files, (await readdir('dist/remake/refs')).sort())
+  for (const name of names) {
+    const {pathname} = new URL(template.replace(/<[^>]+>/, name))
+    const response = await page.request.get(origin + pathname)
+    assert.equal(response.status(), 200)
+    assert.deepEqual(await response.body(), await readFile('public' + pathname))
+  }
+}
+
+async function verifyGuide(page, lang) {
+  const prompt = await readFile('remake-kit/oneshot.' + lang + '.md', 'utf8')
+  const concept = await readFile('remake-kit/image-prompt.' + lang + '.md', 'utf8')
+  assert.equal(await page.locator('#prompt').textContent(), prompt)
+  assert.equal(await page.locator('#concept').textContent(), concept)
+  const scrolls = () => page.locator('#prompt').evaluate(el => el.clientHeight < el.scrollHeight)
+  assert(await scrolls())
+  await page.click('#expand')
+  assert.equal(await scrolls(), false)
+  await page.click('#expand')
+  await verifyReferences(page, prompt)
+
+  async function clickAndRead(id, types) {
+    await page.click(id)
+    const status = page.locator('#toast')
+    await status.waitFor({state:'visible'})
+    assert.equal(await status.textContent(), lang === 'en' ? 'Copied to clipboard' : '已复制到剪贴板')
+    const actual = await page.evaluate(async () => (await navigator.clipboard.read()).map(item => [...item.types].sort()))
+    assert.deepEqual(actual, [types.sort()])
+  }
+
+  await clickAndRead('#copy-concept', ['text/plain'])
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), concept)
+  await clickAndRead('#all', ['text/plain', 'image/png', 'text/html'])
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), prompt)
+  const checkImage = async (mixed) => page.evaluate(async mixed => {
+    const [item] = await navigator.clipboard.read()
+    const png = await item.getType('image/png')
+    const original = await (await fetch('/remake/reference-grid.png')).blob()
+    // Chrome can re-encode the clipboard PNG. Compare the decoded pixels.
+    async function pixels(blob) {
+      const image = await createImageBitmap(blob)
+      const canvas = new OffscreenCanvas(image.width, image.height)
+      const ctx = canvas.getContext('2d')
+      ctx.drawImage(image, 0, 0)
+      image.close()
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+      const digest = await crypto.subtle.digest('SHA-256', data)
+      return [canvas.width, canvas.height, ...new Uint8Array(digest)].join()
     }
-  }
-  for (const file of (await readdir('refs')).filter(f => f.endsWith('.jpg'))) expected.set('refs/' + file, 'refs/' + file)
-  assert.equal(expected.size, 28)
-  for (const [path, source] of expected) assert.deepEqual(await readFile(join(temp,path)), await readFile(source))
-  assert.deepEqual(execFileSync('unzip',['-Z1',archive],{encoding:'utf8'}).trim().split('\n').sort(), [...expected.keys()].sort())
-}
-
-async function waitClipboard(page, predicate, expected) {
-  const end = Date.now() + 15000
-  do {
-    if (await page.evaluate(predicate, expected)) return
-    await pause(80)
-  } while (Date.now() < end)
-  throw Error('Clipboard did not update: ' + await page.locator('#toast').textContent())
-}
-
-async function verifyKit(page, lang) {
-  assert.equal(await page.locator('[data-image]').count(), 16)
-  assert.equal(await page.locator('.thumb .tag').count(), 4)
-  const tabs = page.getByRole('tab')
-  for (const [i, file] of files.entries()) {
-    await tabs.nth(i).click()
-    await page.locator('#copy-prompt').focus()
-    await page.keyboard.press('Enter')
-    const source = await readFile('remake-kit/' + lang + '/' + file, 'utf8')
-    await waitClipboard(page, async expected => await navigator.clipboard.readText() === expected, source)
-    assert.equal(await page.locator('#prompt').textContent(), source)
-  }
-  await page.click('[data-image="tern_t04"]')
-  const readImage = async () => {
-    const [item] = await navigator.clipboard.read()
-    const img = await createImageBitmap(await item.getType('image/png'))
-    return {types:item.types, width:img.width, height:img.height}
-  }
-  await waitClipboard(page, async () => (await navigator.clipboard.read())[0].types.includes('image/png'))
-  const single = await page.evaluate(readImage)
-  assert.deepEqual([single.width,single.height], [1728,988])
-  await page.click('#all')
-  await waitClipboard(page, async () => (await navigator.clipboard.read())[0].types.includes('text/html'))
-  const sheet = await page.evaluate(readImage)
-  assert.deepEqual([...sheet.types].sort(), ['image/png','text/html','text/plain'])
-  assert.deepEqual([sheet.width,sheet.height], [3456,1980])
-  const brief = await readFile('remake-kit/' + lang + '/01-brief.md', 'utf8')
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), brief)
-  assert(await page.evaluate(async () => {
-    const [item] = await navigator.clipboard.read()
+    const expected = await pixels(original)
+    if (await pixels(png) !== expected) return false
+    if (!mixed) return true
     const html = await (await item.getType('text/html')).text()
-    const body = new DOMParser().parseFromString(html,'text/html')
-    return body.querySelector('img')?.getAttribute('src')?.startsWith('data:image/png;base64,') && body.querySelector('pre')?.textContent.length > 100
-  }))
-  await page.click('#copy-cli')
-  const cmd = await page.locator('#cmd').textContent()
-  await waitClipboard(page, async expected => await navigator.clipboard.readText() === expected, cmd)
-  assert(cmd.includes('cp ' + lang + '/BRIEF.md BRIEF.md'))
-  assert.equal((cmd.match(/-i refs\//g) ?? []).length, 4)
-  execFileSync('/bin/sh',['-n'],{input:cmd})
-  const urls = cmd.match(/https:\/\/[^\s]+/g)
-  assert(urls?.length)
-  for (const url of urls) {
-    const parsed = new URL(url)
-    assert.equal(parsed.origin, 'https://vibeville.ynot.games')
-    assert((await stat('dist' + parsed.pathname)).isFile())
-    assert.equal((await page.request.head(origin + parsed.pathname)).status(), 200)
-  }
-  const [download] = await Promise.all([page.waitForEvent('download'), page.locator('.kit-actions a[download]').click()])
-  await verifyZip(download)
-  const slider = page.locator('.split input').first()
-  await slider.focus()
-  await page.keyboard.press('ArrowRight')
-  assert.equal(await slider.inputValue(), '51')
-  console.log(lang, 'four prompts, single PNG, mixed clipboard, CLI, slider and 28 ZIP entries passed')
+    const doc = new DOMParser().parseFromString(html, 'text/html')
+    const src = doc.querySelector('img')?.getAttribute('src')
+    if (!src?.startsWith('data:image/png;base64,') ||
+        doc.querySelector('pre')?.textContent !== document.querySelector('#prompt').textContent) return false
+    return await pixels(await (await fetch(src)).blob()) === expected
+  }, mixed)
+  assert(await checkImage(true), 'Rich HTML or mixed clipboard image differs from source')
+  await clickAndRead('#copy-grid', ['image/png'])
+  assert(await checkImage(false), 'Image-only copy differs from source')
+  await clickAndRead('#copy-prompt', ['text/plain'])
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), prompt)
+  console.log(lang, 'exact prompt text, mixed clipboard, standalone image and text, concept prompt and 16 frames passed')
+}
+
+for (const directory of ['public/remake', 'dist/remake']) {
+  const files = await readdir(directory)
+  for (const stale of ['compare','thumbs','harbor.webp','vibeville-kit.zip']) assert(!files.includes(stale))
 }
 
 const browser = await chromium.launch({channel:'chrome',headless:true, args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']})
@@ -102,17 +93,21 @@ try {
   for (const mobile of [false,true]) {
     const viewport = mobile ? {width:390,height:844} : {width:1440,height:900}
     const device = mobile ? 'mobile' : 'desktop'
-    const ctx = await browser.newContext({viewport,hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1,permissions:['clipboard-read','clipboard-write']})
+    const ctx = await browser.newContext({viewport,hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1})
+    await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin })
     const page = await ctx.newPage()
     const network = await ctx.newCDPSession(page)
     await network.send('Network.enable')
     await network.send('Network.setCacheDisabled',{cacheDisabled:true})
     page.on('pageerror', e => errors.push(e.message))
     page.on('response', r => {if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())})
-    for (const pageName of ['game','remake']) {
+    for (const pageName of (remakeOnly ? ['remake'] : ['game','remake'])) {
       const base = pageName === 'game' ? '/' : '/remake/'
       for (const lang of ['zh','en']) {
-        await page.goto(origin + base + '?lang=' + lang,{waitUntil:'networkidle'})
+        const path = base + (lang === 'en' ? 'en/' : '')
+        // Exercise each static entry as a first-time visitor.
+        if (page.url().startsWith(origin)) await page.evaluate(() => localStorage.clear())
+        await page.goto(origin + path,{waitUntil:'networkidle'})
         assert.equal(await page.locator('html').getAttribute('lang'), lang)
         if (pageName === 'game') {
           await page.waitForFunction(() => window.__VIBEVILLE__?.health().renderedFrames >= 6)
@@ -124,11 +119,15 @@ try {
           const bytes = await page.evaluate(() => [...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')].reduce((n,e) => n+e.decodedBodySize,0))
           assert(bytes > 0 && bytes < 3_000_000, 'First viewport ' + bytes)
           report.push({device,lang,firstViewportBytes:bytes})
-          await page.locator('.hero img').evaluate(img => img.decode())
+          await page.locator('figure img').evaluate(img => img.decode())
+          assert.equal(await page.evaluate(() => performance.getEntriesByName(location.origin + '/remake/reference-grid.png').length), 0)
+          const html = await (await page.request.get(origin + path)).text()
+          assert(html.includes('property="og:image" content="https://vibeville.ynot.games/remake/share-' + lang + '.jpg"'))
+          assert(html.includes('name="twitter:card" content="summary_large_image"'))
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-        await page.screenshot({path:join(output,pageName+'-'+lang+'-'+device+'.jpg'),type:'jpeg',quality:91})
-        if (pageName === 'remake' && !mobile) await verifyKit(page,lang)
+        await page.screenshot({path:join(output,pageName+'-'+lang+'-'+device+'.jpg'),type:'jpeg',quality:91,fullPage:pageName === 'remake'})
+        if (pageName === 'remake') await verifyGuide(page,lang)
       }
     }
     await page.click('[data-lang="zh"]')
@@ -140,9 +139,10 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'),'zh')
     if (mobile) {
       await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:undefined}))
-      const [fallback] = await Promise.all([page.waitForEvent('download'),page.click('[data-image="saffron_t03"]')])
-      assert.equal(fallback.suggestedFilename(),'saffron_t03.jpg')
-      assert.match(await page.locator('#toast').textContent(),/下载/)
+      await page.click('#all')
+      await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('复制失败'))
+    }
+    if (mobile && !remakeOnly) {
       // Pace this isolated page at ~30 fps while leaving the render pipeline intact.
       await page.addInitScript(() => {
         const raf = window.requestAnimationFrame.bind(window)
@@ -163,5 +163,4 @@ try {
   console.log(report)
 } finally {
   await browser.close()
-  await rm(temp,{recursive:true,force:true})
 }

@@ -1,4 +1,4 @@
-import { original, setupLanguage, type Language } from '../site/locale'
+import { original, repository, setupLanguage, type Language } from '../site/locale'
 import oneshotZh from '../../remake-kit/oneshot.zh.md?raw'
 import oneshotEn from '../../remake-kit/oneshot.en.md?raw'
 import conceptZh from '../../remake-kit/image-prompt.zh.md?raw'
@@ -56,7 +56,7 @@ function render(lang: Language) {
         <p class="hint">${t('生成 4 张图后，把它们连同上面的提示词一起交给 Codex，并把提示词开头对附图的说明改成你自己的图。', 'Once you have four images, give them to Codex with the full prompt above. Update its opening description to match your images.')}</p>
       </section>
     </div>`
-  document.querySelector('footer')!.innerHTML = `<span>${t('原作', 'Original by')} <a href="${original}">Danny Postma</a> · ${t('非官方复刻 · 参考帧截自原视频，版权归原作者', 'Unofficial remake · Reference frames from the original footage. All rights belong to the original creator.')}</span><span>${t('由 Codex gpt-6.2-astra 制作', 'Built by Codex gpt-6.2-astra')}</span>`
+  document.querySelector('footer')!.innerHTML = `<span>${t('原作', 'Original by')} <a href="${original}">Danny Postma</a> · ${t('非官方复刻 · 参考帧截自原视频，版权归原作者', 'Unofficial remake · Reference frames from the original footage. All rights belong to the original creator.')}</span><span>${t('由 Codex gpt-6.2-astra 制作', 'Built by Codex gpt-6.2-astra')} · <a href="${repository}">${t('GitHub 源码', 'Source on GitHub')}</a></span>`
   byId('prompt').textContent = prompt
   byId('concept').textContent = concept
   const expand = byId('expand')

@@ -1,6 +1,7 @@
 import { shareInfo, type Page, type Language } from './share'
 export type { Language } from './share'
 export const original = 'https://x.com/dannypostma/status/2125521082711244920'
+export const repository = 'https://github.com/makerjackie/vibeville-remake'
 const storageKey = 'vibeville.language'
 export function setupLanguage(page: Page, render: (lang: Language) => void) {
   const url = new URL(location.href)

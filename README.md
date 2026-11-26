@@ -1,4 +1,45 @@
-# VIBEVILLE
+# VIBEVILLE 复刻版 · VIBEVILLE Remake
+
+> **非官方复刻。** 原作是 **Danny Postma** 的 VIBEVILLE，见他的推文：<https://x.com/dannypostma/status/2125521082711244920>。本项目只参考他公开发布的视频，从零复刻出接近的效果，与原作者没有关联。
+>
+> **Unofficial remake.** The original VIBEVILLE is by **Danny Postma**, shown in this post: <https://x.com/dannypostma/status/2125521082711244920>. This project was rebuilt from scratch, using only his published footage as reference. It is not affiliated with the original author.
+
+- 在线体验 / Live：<https://vibeville.ynot.games>（English: <https://vibeville.ynot.games/en/>）
+- 一键复制复刻提示词和参考图 / One-click remake prompt：<https://vibeville.ynot.games/remake/>
+
+![VIBEVILLE 复刻版](public/remake/share-zh.jpg)
+
+## 这是怎么做出来的 / How it was made
+
+全部代码由 OpenAI Codex CLI（`gpt-6.2-astra`）编写，在一台 Mac mini M2 Pro 上完成。Claude 负责三件事：从原视频里抽出参考帧，写需求，然后每轮看对比图、用真 GPU 复测帧率，再写下一轮的反馈。前后三轮，机器时间约 2 小时 45 分钟。最终是约 3800 行 TypeScript，只依赖 Three.js。几何体、植被、角色和笔触贴图都由代码生成，没有用外部模型或贴图。在 M2 Pro 上，16 个参考机位均约 60 fps。
+
+All code was written by OpenAI Codex CLI (`gpt-6.2-astra`) on a Mac mini M2 Pro. Claude handled three things: extracting reference frames from the original footage, writing the brief, and reviewing each round. A review meant reading the comparison shots, re-measuring frame rates on a real GPU, and writing feedback for the next round. Machine time across three rounds was about 2 h 45 min. The result is about 3,800 lines of TypeScript, with Three.js as the only dependency. Geometry, foliage, characters and brushstroke textures are all generated in code, with no external models or textures. All 16 reference views run at about 60 fps on the M2 Pro.
+
+想自己复刻一遍，打开 [/remake/](https://vibeville.ynot.games/remake/)，点「一键复制」，把内容交给 Codex 或其他编程 agent。提示词原文在 [`remake-kit/oneshot.zh.md`](remake-kit/oneshot.zh.md) 和 [`oneshot.en.md`](remake-kit/oneshot.en.md)。手上没有参考图的话，可以先用 [`image-prompt.zh.md`](remake-kit/image-prompt.zh.md) 生成概念图。
+
+To try it yourself, open [/remake/](https://vibeville.ynot.games/remake/), click **Copy prompt + reference image**, and paste into Codex or any coding agent. The prompts live in [`remake-kit/`](remake-kit/).
+
+## 版权与署名 / Credits & license
+
+- VIBEVILLE 的创意、场景设计和原视频归 Danny Postma 所有（[原推文](https://x.com/dannypostma/status/2125521082711244920)）。
+- 仓库不包含原视频。以下内容截自原作者的推文视频，只用于参考和对比，**不适用**本仓库的开源许可：
+  - `refs/` 和 `public/remake/refs/` 下的参考帧
+  - `public/remake/reference-grid.*`
+  - `shots/` 中对比图的原片部分
+- 其余代码和文字以 [MIT](LICENSE) 许可发布。
+- 仓库历史改写过一次，用来移除原视频。PROGRESS.md 里提到的提交哈希是改写前的值。
+
+VIBEVILLE's concept, scene design and original footage belong to Danny Postma. The original video is not included. The items below are stills from his footage. They are kept for reference and comparison only and are **not** covered by this repository's license:
+
+- reference frames in `refs/` and `public/remake/refs/`
+- `public/remake/reference-grid.*`
+- the original-footage halves of the comparison shots in `shots/`
+
+Everything else is MIT licensed.
+
+---
+
+## 开发文档（由 Codex 编写）
 
 一个可以步行和环看的海岸小镇。Saffron Reach 的溪沟从风车脚下经过石桥，在染坊码头入海。Tern Inlet 的四只鹅会沿旅行者走过的路线跟到岸边。建筑、人物、动物、植被、织物和笔触材质由代码生成。远海积云使用原创密度场离线生成的散射图集。参考帧用于画面对比。
 
@@ -7,11 +48,11 @@
 使用 Node.js 22.12 或更高版本、pnpm 和支持 WebGL2 的浏览器。在仓库根目录运行以下命令。
 
 ```sh
-pnpm install --frozen-lockfile --store-dir .codex-run/pnpm-store
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开 [本机小镇](http://localhost:5288/)。同一局域网中的设备可访问 Vite 打印的 Network 地址；本次验证使用 [192.168.1.110:5288](http://192.168.1.110:5288/)。开发服务监听 `0.0.0.0:5288`，端口被占用时会退出。`pnpm build` 构建生产文件，`pnpm preview` 在 5289 预览，可与开发服务同时运行。
+打开 [本机小镇](http://localhost:5288/)。同一局域网中的设备可访问 Vite 打印的 Network 地址。开发服务监听 `0.0.0.0:5288`，端口被占用时会退出。`pnpm build` 构建生产文件，`pnpm preview` 在 5289 预览，可与开发服务同时运行。
 
 ## 操作
 

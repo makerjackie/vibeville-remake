@@ -3,3 +3,5 @@ dist/
 .codex-run/
 *.log
 shots/capture.json
+# 原作者的推文视频不随仓库公开，只在本地参考
+refs/video/

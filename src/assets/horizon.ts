@@ -132,7 +132,7 @@ export function horizon(id:'tern'|'saffron'):T.Group {
   mat.onBeforeCompile=shader=>{
     shader.vertexShader=shader.vertexShader.replace('#include <fog_vertex>',`#include <fog_vertex>
       #ifdef USE_FOG
-        vFogDepth *= mix(1.02,0.82,smoothstep(0.0,16.0,position.y));
+        vFogDepth *= mix(1.15,0.97,smoothstep(0.0,16.0,position.y));
       #endif`)
   }
   group.add(new T.Mesh(geometry,mat));return group

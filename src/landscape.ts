@@ -178,8 +178,8 @@ export function atmosphere(){
    banks.visible=t!=='night'
    banks.material.color.set(t==='day'?'#fffefb':t==='dusk'?'#d89e8e':'#46556b')
    const u=dome.material.uniforms
-   u.top.value.set(t==='day'?'#83c3d2':t==='night'?'#2c3a59':'#e78e75')
-   u.horizon.value.set(t==='day'?'#c4e3d2':t==='night'?'#576a82':'#f3c89c')
+   u.top.value.set(t==='day'?'#7abfce':t==='night'?'#2c3a59':'#e78e75')
+   u.horizon.value.set(t==='day'?'#c0dfd7':t==='night'?'#576a82':'#f3c89c')
    u.cloud.value.set(t==='day'?'#fff3ce':t==='night'?'#708098':'#f9cea4')
    u.moon.value=t==='night'?1:0
  },update(t:number){dome.material.uniforms.uTime.value=t}}

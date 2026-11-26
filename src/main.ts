@@ -45,9 +45,9 @@ sun.shadow.bias=-.00025
 sun.shadow.normalBias=.025
 scene.add(ambient,sun)
 const environment = {
-  day:{sky:0xb8dcd5,haze:0xc9dcd0,upper:0xe4f1ef,lower:0xd8bc8e,hemi:1.36,sun:0xffedc8,power:2.34},
-  dusk:{sky:0xefa987,haze:0xe5b5a1,upper:0xe9b4af,lower:0xbc8261,hemi:.89,sun:0xffa661,power:1.5},
-  night:{sky:0x43556e,haze:0x637188,upper:0xa0b4dc,lower:0x8494a3,hemi:.50,sun:0xacc4e6,power:.42}
+  day:{sky:0xb8dcd5,haze:0xb7cdc7,density:.00435,upper:0xe3efef,lower:0xc4c3af,hemi:1.20,sun:0xffefd8,power:2.65},
+  dusk:{sky:0xefa987,haze:0xe2b09c,density:.0058,upper:0xefbcb5,lower:0xc28b70,hemi:.93,sun:0xffaa69,power:1.65},
+  night:{sky:0x43556e,haze:0x637188,density:.0064,upper:0xa0b4dc,lower:0x8494a3,hemi:.50,sun:0xacc4e6,power:.42}
 }
 const names={saffron:'Saffron Reach',tern:'Tern Inlet'}
 const worlds=new Map<Village,ReturnType<typeof createWorld>>()
@@ -59,6 +59,7 @@ function setTime(next:Lighting) {
   const e=environment[next]
   background.setHex(e.sky)
   fog.color.setHex(e.haze)
+  fog.density=e.density
   ambient.color.setHex(e.upper); ambient.groundColor.setHex(e.lower); ambient.intensity=e.hemi
   sun.color.setHex(e.sun); sun.intensity=e.power
   if(next==='night')sun.position.set(-14,24,-30)
@@ -130,7 +131,7 @@ function health(){
 function drawWorld(){
   renderer.info.reset()
   world.reflect(renderer,scene,camera)
-  const sceneCalls=paint.render(scene,camera,time!=='day')
+  const sceneCalls=paint.render(scene,camera,time)
   if(sceneCalls===0 && !gl.isContextLost())zeroDrawFrames++
   return sceneCalls
 }

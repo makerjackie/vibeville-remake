@@ -126,7 +126,7 @@ const waterFragment = /* glsl */`
 
     float coast=1.-smoothstep(.022,.095,abs(land+.060+.035*slope.x));
     color=mix(color,lace,coast*mix(.83,.38,darkness));
-    color=mix(color,horizon,.70*smoothstep(41.,151.,dist));
+    color=mix(color,horizon,mix(.53,.70,darkness)*smoothstep(41.,151.,dist));
     float alpha=1.-.25*shallow*(1.-coast*.85);
     gl_FragColor=vec4(color,alpha);
     #include <tonemapping_fragment>
@@ -135,7 +135,7 @@ const waterFragment = /* glsl */`
 `
 
 const palettes={
-  day: ['#46a4ae','#95dfcf','#e8f4d7','#b6d4ca'],
+  day: ['#32aab4','#83dfd3','#e8f4d7','#b1d5cd'],
   dusk: ['#497e86','#99b6a4','#f1dfb3','#caa79c'],
   night: ['#224b62','#457482','#9caab3','#5c6e85'],
 } as const

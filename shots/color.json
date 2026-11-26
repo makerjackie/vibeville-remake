@@ -1,0 +1,875 @@
+{
+  "method": "Per-pixel HSV saturation and value, Rec.709 luma Y' and P90–P10 luma contrast, all on a 0–100 scale. Middle covers x=5–95%, y=25–68%. Means weight each native-resolution frame equally.",
+  "average": {
+    "day": {
+      "reference": {
+        "full": {
+          "saturation": 38.51,
+          "value": 59.54,
+          "luma": 53.35,
+          "contrast": 54.41
+        },
+        "middle": {
+          "saturation": 42.11,
+          "value": 52.48,
+          "luma": 45.85,
+          "contrast": 50.42
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 37.93,
+          "value": 60.49,
+          "luma": 54.39,
+          "contrast": 48.95
+        },
+        "middle": {
+          "saturation": 41.92,
+          "value": 53.62,
+          "luma": 47.01,
+          "contrast": 42.88
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 38.89,
+          "value": 59.75,
+          "luma": 53.6,
+          "contrast": 57.32
+        },
+        "middle": {
+          "saturation": 42.99,
+          "value": 51.85,
+          "luma": 45.39,
+          "contrast": 51.14
+        }
+      }
+    },
+    "dusk": {
+      "reference": {
+        "full": {
+          "saturation": 48.99,
+          "value": 56.28,
+          "luma": 42.33,
+          "contrast": 40.78
+        },
+        "middle": {
+          "saturation": 54.97,
+          "value": 50.28,
+          "luma": 35.7,
+          "contrast": 30.2
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 47.33,
+          "value": 53.13,
+          "luma": 41.53,
+          "contrast": 35.69
+        },
+        "middle": {
+          "saturation": 56.25,
+          "value": 47.22,
+          "luma": 34.23,
+          "contrast": 28.24
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 47.35,
+          "value": 54.01,
+          "luma": 42.47,
+          "contrast": 40
+        },
+        "middle": {
+          "saturation": 56.79,
+          "value": 47.12,
+          "luma": 34.39,
+          "contrast": 32.55
+        }
+      }
+    },
+    "night": {
+      "reference": {
+        "full": {
+          "saturation": 38.12,
+          "value": 35.82,
+          "luma": 28.9,
+          "contrast": 21.7
+        },
+        "middle": {
+          "saturation": 35.9,
+          "value": 33.1,
+          "luma": 26.95,
+          "contrast": 23.92
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 37.05,
+          "value": 35.84,
+          "luma": 29.09,
+          "contrast": 28.37
+        },
+        "middle": {
+          "saturation": 39.79,
+          "value": 34.97,
+          "luma": 27.81,
+          "contrast": 35.56
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 37.01,
+          "value": 36.24,
+          "luma": 29.36,
+          "contrast": 28.37
+        },
+        "middle": {
+          "saturation": 39.1,
+          "value": 35.09,
+          "luma": 27.99,
+          "contrast": 35.16
+        }
+      }
+    }
+  },
+  "frames": [
+    {
+      "key": "saffron_t00",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 35.53,
+          "value": 62.64,
+          "luma": 56.47,
+          "contrast": 57.65
+        },
+        "middle": {
+          "saturation": 41.13,
+          "value": 50.78,
+          "luma": 44.02,
+          "contrast": 43.14
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 32.74,
+          "value": 62.09,
+          "luma": 56.42,
+          "contrast": 43.53
+        },
+        "middle": {
+          "saturation": 35.78,
+          "value": 51.68,
+          "luma": 45.57,
+          "contrast": 30.59
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 35.31,
+          "value": 60.47,
+          "luma": 54.4,
+          "contrast": 55.29
+        },
+        "middle": {
+          "saturation": 39.78,
+          "value": 48.12,
+          "luma": 41.71,
+          "contrast": 39.61
+        }
+      }
+    },
+    {
+      "key": "saffron_t03",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 41.65,
+          "value": 51,
+          "luma": 43.33,
+          "contrast": 50.2
+        },
+        "middle": {
+          "saturation": 43.35,
+          "value": 48.92,
+          "luma": 39.69,
+          "contrast": 45.49
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 46.92,
+          "value": 51.51,
+          "luma": 43.14,
+          "contrast": 43.92
+        },
+        "middle": {
+          "saturation": 48.25,
+          "value": 51.15,
+          "luma": 40.8,
+          "contrast": 38.04
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 45.54,
+          "value": 50.2,
+          "luma": 42.35,
+          "contrast": 50.59
+        },
+        "middle": {
+          "saturation": 46.1,
+          "value": 49.47,
+          "luma": 39.85,
+          "contrast": 43.53
+        }
+      }
+    },
+    {
+      "key": "saffron_t06",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 40.8,
+          "value": 57.27,
+          "luma": 49.87,
+          "contrast": 49.02
+        },
+        "middle": {
+          "saturation": 38.44,
+          "value": 57.63,
+          "luma": 51.03,
+          "contrast": 53.73
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 43.25,
+          "value": 59.43,
+          "luma": 52.23,
+          "contrast": 42.35
+        },
+        "middle": {
+          "saturation": 43.02,
+          "value": 58.69,
+          "luma": 52.24,
+          "contrast": 45.88
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 43.26,
+          "value": 59.61,
+          "luma": 52.35,
+          "contrast": 49.8
+        },
+        "middle": {
+          "saturation": 41.02,
+          "value": 58.57,
+          "luma": 52.5,
+          "contrast": 54.9
+        }
+      }
+    },
+    {
+      "key": "saffron_t09",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 39.52,
+          "value": 61.69,
+          "luma": 55.11,
+          "contrast": 45.1
+        },
+        "middle": {
+          "saturation": 40.97,
+          "value": 55.86,
+          "luma": 49.05,
+          "contrast": 46.27
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 34.88,
+          "value": 61.8,
+          "luma": 56.11,
+          "contrast": 40.39
+        },
+        "middle": {
+          "saturation": 36.27,
+          "value": 54.65,
+          "luma": 48.64,
+          "contrast": 36.86
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 37.37,
+          "value": 60.82,
+          "luma": 54.69,
+          "contrast": 48.63
+        },
+        "middle": {
+          "saturation": 38.74,
+          "value": 52.53,
+          "luma": 46.27,
+          "contrast": 46.27
+        }
+      }
+    },
+    {
+      "key": "saffron_t12",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 39.1,
+          "value": 58.39,
+          "luma": 51.39,
+          "contrast": 49.41
+        },
+        "middle": {
+          "saturation": 42.16,
+          "value": 50.97,
+          "luma": 43.43,
+          "contrast": 47.06
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 35.71,
+          "value": 58.48,
+          "luma": 52.36,
+          "contrast": 44.71
+        },
+        "middle": {
+          "saturation": 39.2,
+          "value": 49.5,
+          "luma": 42.79,
+          "contrast": 30.98
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 37.38,
+          "value": 56.85,
+          "luma": 50.54,
+          "contrast": 55.29
+        },
+        "middle": {
+          "saturation": 41.83,
+          "value": 46.37,
+          "luma": 39.65,
+          "contrast": 38.82
+        }
+      }
+    },
+    {
+      "key": "saffron_t15",
+      "time": "dusk",
+      "reference": {
+        "full": {
+          "saturation": 48.99,
+          "value": 56.28,
+          "luma": 42.33,
+          "contrast": 40.78
+        },
+        "middle": {
+          "saturation": 54.97,
+          "value": 50.28,
+          "luma": 35.7,
+          "contrast": 30.2
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 47.33,
+          "value": 53.13,
+          "luma": 41.53,
+          "contrast": 35.69
+        },
+        "middle": {
+          "saturation": 56.25,
+          "value": 47.22,
+          "luma": 34.23,
+          "contrast": 28.24
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 47.35,
+          "value": 54.01,
+          "luma": 42.47,
+          "contrast": 40
+        },
+        "middle": {
+          "saturation": 56.79,
+          "value": 47.12,
+          "luma": 34.39,
+          "contrast": 32.55
+        }
+      }
+    },
+    {
+      "key": "saffron_t18",
+      "time": "night",
+      "reference": {
+        "full": {
+          "saturation": 38.69,
+          "value": 34.7,
+          "luma": 27.89,
+          "contrast": 22.35
+        },
+        "middle": {
+          "saturation": 34.99,
+          "value": 30.78,
+          "luma": 25.5,
+          "contrast": 21.18
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 38.66,
+          "value": 34.1,
+          "luma": 27.55,
+          "contrast": 29.8
+        },
+        "middle": {
+          "saturation": 41.41,
+          "value": 36.29,
+          "luma": 28.61,
+          "contrast": 38.04
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 38.45,
+          "value": 34.43,
+          "luma": 27.81,
+          "contrast": 29.41
+        },
+        "middle": {
+          "saturation": 40.68,
+          "value": 36.35,
+          "luma": 28.75,
+          "contrast": 37.65
+        }
+      }
+    },
+    {
+      "key": "saffron_t21",
+      "time": "night",
+      "reference": {
+        "full": {
+          "saturation": 39.04,
+          "value": 36.83,
+          "luma": 29.5,
+          "contrast": 21.57
+        },
+        "middle": {
+          "saturation": 36.93,
+          "value": 34.45,
+          "luma": 27.69,
+          "contrast": 25.1
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 35.8,
+          "value": 37.32,
+          "luma": 30.33,
+          "contrast": 27.06
+        },
+        "middle": {
+          "saturation": 37.73,
+          "value": 33.61,
+          "luma": 26.83,
+          "contrast": 34.12
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 35.87,
+          "value": 37.73,
+          "luma": 30.61,
+          "contrast": 27.45
+        },
+        "middle": {
+          "saturation": 37.08,
+          "value": 33.77,
+          "luma": 27.04,
+          "contrast": 33.33
+        }
+      }
+    },
+    {
+      "key": "saffron_t24",
+      "time": "night",
+      "reference": {
+        "full": {
+          "saturation": 36.62,
+          "value": 35.93,
+          "luma": 29.3,
+          "contrast": 21.18
+        },
+        "middle": {
+          "saturation": 35.77,
+          "value": 34.08,
+          "luma": 27.67,
+          "contrast": 25.49
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 36.7,
+          "value": 36.11,
+          "luma": 29.37,
+          "contrast": 28.24
+        },
+        "middle": {
+          "saturation": 40.23,
+          "value": 35.01,
+          "luma": 27.99,
+          "contrast": 34.51
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 36.71,
+          "value": 36.57,
+          "luma": 29.68,
+          "contrast": 28.24
+        },
+        "middle": {
+          "saturation": 39.55,
+          "value": 35.14,
+          "luma": 28.19,
+          "contrast": 34.51
+        }
+      }
+    },
+    {
+      "key": "tern_t00",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 39.06,
+          "value": 60.91,
+          "luma": 54.55,
+          "contrast": 54.9
+        },
+        "middle": {
+          "saturation": 46.27,
+          "value": 50.55,
+          "luma": 43.32,
+          "contrast": 49.41
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 38.51,
+          "value": 59.82,
+          "luma": 53.9,
+          "contrast": 45.1
+        },
+        "middle": {
+          "saturation": 46.06,
+          "value": 51.74,
+          "luma": 44.97,
+          "contrast": 35.69
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 39.92,
+          "value": 59.03,
+          "luma": 52.93,
+          "contrast": 53.33
+        },
+        "middle": {
+          "saturation": 47.37,
+          "value": 50.12,
+          "luma": 43.44,
+          "contrast": 43.92
+        }
+      }
+    },
+    {
+      "key": "tern_t02",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 37.39,
+          "value": 60.04,
+          "luma": 54.46,
+          "contrast": 56.86
+        },
+        "middle": {
+          "saturation": 44.35,
+          "value": 48.89,
+          "luma": 42.51,
+          "contrast": 47.06
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 37.58,
+          "value": 60.98,
+          "luma": 55.1,
+          "contrast": 57.25
+        },
+        "middle": {
+          "saturation": 44.58,
+          "value": 49.51,
+          "luma": 43.12,
+          "contrast": 42.75
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 38.26,
+          "value": 60.34,
+          "luma": 54.52,
+          "contrast": 64.71
+        },
+        "middle": {
+          "saturation": 46.01,
+          "value": 47.39,
+          "luma": 41.19,
+          "contrast": 49.8
+        }
+      }
+    },
+    {
+      "key": "tern_t04",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 37.17,
+          "value": 58.05,
+          "luma": 53.14,
+          "contrast": 65.88
+        },
+        "middle": {
+          "saturation": 38.52,
+          "value": 53.57,
+          "luma": 48.16,
+          "contrast": 69.02
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 38.23,
+          "value": 62.76,
+          "luma": 57.3,
+          "contrast": 61.57
+        },
+        "middle": {
+          "saturation": 40.9,
+          "value": 57.55,
+          "luma": 51.36,
+          "contrast": 64.31
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 37.78,
+          "value": 62.94,
+          "luma": 57.75,
+          "contrast": 68.24
+        },
+        "middle": {
+          "saturation": 41.19,
+          "value": 56.6,
+          "luma": 50.8,
+          "contrast": 71.37
+        }
+      }
+    },
+    {
+      "key": "tern_t06",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 35.76,
+          "value": 63.61,
+          "luma": 58.1,
+          "contrast": 61.96
+        },
+        "middle": {
+          "saturation": 32.97,
+          "value": 60.24,
+          "luma": 55.4,
+          "contrast": 69.8
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 35.23,
+          "value": 67.07,
+          "luma": 61.58,
+          "contrast": 58.43
+        },
+        "middle": {
+          "saturation": 36.89,
+          "value": 60.41,
+          "luma": 54.77,
+          "contrast": 62.75
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 35.11,
+          "value": 67.52,
+          "luma": 62.26,
+          "contrast": 65.88
+        },
+        "middle": {
+          "saturation": 37.88,
+          "value": 59.41,
+          "luma": 54.13,
+          "contrast": 70.59
+        }
+      }
+    },
+    {
+      "key": "tern_t08",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 39.78,
+          "value": 57.97,
+          "luma": 52.22,
+          "contrast": 57.65
+        },
+        "middle": {
+          "saturation": 47.38,
+          "value": 47.19,
+          "luma": 40.92,
+          "contrast": 42.35
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 39.79,
+          "value": 58.83,
+          "luma": 52.68,
+          "contrast": 57.25
+        },
+        "middle": {
+          "saturation": 47.6,
+          "value": 49.99,
+          "luma": 43.39,
+          "contrast": 39.61
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 40.46,
+          "value": 58.19,
+          "luma": 52.13,
+          "contrast": 65.49
+        },
+        "middle": {
+          "saturation": 47.65,
+          "value": 48.28,
+          "luma": 42.03,
+          "contrast": 46.67
+        }
+      }
+    },
+    {
+      "key": "tern_t10",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 38.06,
+          "value": 61.3,
+          "luma": 55.67,
+          "contrast": 51.76
+        },
+        "middle": {
+          "saturation": 44.32,
+          "value": 52.95,
+          "luma": 46.76,
+          "contrast": 46.67
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 35.02,
+          "value": 62.12,
+          "luma": 56.69,
+          "contrast": 51.37
+        },
+        "middle": {
+          "saturation": 40.02,
+          "value": 54.24,
+          "luma": 48.42,
+          "contrast": 42.75
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 36.74,
+          "value": 60.94,
+          "luma": 55.32,
+          "contrast": 60.39
+        },
+        "middle": {
+          "saturation": 42.57,
+          "value": 52.3,
+          "luma": 46.37,
+          "contrast": 53.73
+        }
+      }
+    },
+    {
+      "key": "tern_t12",
+      "time": "day",
+      "reference": {
+        "full": {
+          "saturation": 38.3,
+          "value": 61.59,
+          "luma": 55.88,
+          "contrast": 52.55
+        },
+        "middle": {
+          "saturation": 45.5,
+          "value": 52.21,
+          "luma": 45.96,
+          "contrast": 45.1
+        }
+      },
+      "run2": {
+        "full": {
+          "saturation": 37.31,
+          "value": 60.96,
+          "luma": 55.12,
+          "contrast": 41.57
+        },
+        "middle": {
+          "saturation": 44.47,
+          "value": 54.32,
+          "luma": 48,
+          "contrast": 44.31
+        }
+      },
+      "run3": {
+        "full": {
+          "saturation": 39.51,
+          "value": 60.07,
+          "luma": 53.93,
+          "contrast": 50.2
+        },
+        "middle": {
+          "saturation": 45.69,
+          "value": 53.03,
+          "luma": 46.74,
+          "contrast": 54.51
+        }
+      }
+    }
+  ]
+}

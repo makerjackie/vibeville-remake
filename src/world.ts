@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { Village, Lighting } from './presets'
+import {paintObjects} from './assets/pigment'
 import {horizon} from './assets/horizon'
 import {atmosphere,ground,height,stones} from './landscape'
 import {reflectingWater as water} from './assets/reflecting-water'
@@ -45,7 +46,11 @@ export function createWorld(id: Village) {
     return groundHeight(x,z)
   }
   const actors=createActors(actorFloor,data.sheepSpots)
-  root.add(s.mesh,sea.mesh,ground(id,groundContacts(data.zones,stand)),horizon(id),stones(id),cobbles(id),stand,fixed,puffs.obj,lit.group,birds.root,actors.root)
+  const terrain=ground(id,groundContacts(data.zones,stand)),peaks=horizon(id),rocks=stones(id),paving=cobbles(id)
+  paintObjects(terrain,'meadow');paintObjects(stand,'canopy');paintObjects(peaks,'mountain')
+  paintObjects(rocks,'stone');paintObjects(paving,'stone')
+  paintObjects(fixed,'woodwork');paintObjects(skiff,'woodwork');paintObjects(actors.root,'figure')
+  root.add(s.mesh,sea.mesh,terrain,peaks,rocks,paving,stand,fixed,puffs.obj,lit.group,birds.root,actors.root)
   return {root,position:actors.position,flock:actors.flock,setTime(t:Lighting){
     for(const w of windows){w.emissive.set(t==='day'?'#000000':'#ffc45a');w.emissiveIntensity=t==='night'?1.9:.78}
     lit.setTime(t);s.setTime(t);sea.setTime(t);puffs.setTime(t)

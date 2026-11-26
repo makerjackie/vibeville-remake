@@ -10,7 +10,9 @@ const canvas=byId<HTMLCanvasElement>('world'), hud=byId('hud')
 const villageSelect=byId<HTMLSelectElement>('village'), timeSelect=byId<HTMLSelectElement>('day')
 const mark=document.querySelector('#sunmark')!
 mark.innerHTML=Array.from({length:19},(_,i)=>`<path d="M17.2 2.1 19.2 1.2 18.3 15.5 17.6 16.2Z" transform="rotate(${i*360/19} 18 18)"/>`).join('')
-const renderer = new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})
+const stillReview=import.meta.env.DEV && location.search==='?still-review'
+let needsStill=true
+const renderer = new T.WebGLRenderer({canvas,preserveDrawingBuffer:stillReview,antialias:true,alpha:false,powerPreference:'high-performance'})
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
 renderer.shadowMap.enabled=true
 renderer.shadowMap.autoUpdate=false
@@ -46,6 +48,7 @@ const worlds=new Map<Village,ReturnType<typeof createWorld>>()
 let world:ReturnType<typeof createWorld>, village:Village, time:Lighting='day', elapsed=0, frozen=false
 function setTime(next:Lighting) {
   if(!(next in environment)) throw Error('Unknown lighting')
+  needsStill=true
   time=next
   const e=environment[next]
   scene.background=new T.Color(e.sky)
@@ -94,6 +97,8 @@ let last=0,lastShadow=-Infinity
 const draws:number[]=[],faces:number[]=[]
 const forward=new T.Vector3(),right=new T.Vector3()
 function render(ts:number){
+  if(stillReview && frozen && !needsStill)return
+  needsStill=false
   const ms=last?ts-last:16.67; last=ts
   frameTimes.push(ms); if(frameTimes.length>180)frameTimes.shift()
   const dt=frozen?0:Math.min(ms/1000,.05)
@@ -116,6 +121,12 @@ function stats(){
   return {renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',scene:village,time,frameMs:avg,p50Ms:sorted[Math.floor(sorted.length*.5)],p95Ms:sorted[Math.floor(sorted.length*.95)],p99Ms:sorted[Math.floor(sorted.length*.99)],callsRange:[Math.min(...draws),Math.max(...draws)],triangleRange:[Math.min(...faces),Math.max(...faces)],fps:1000/avg,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,resolution:[canvas.width,canvas.height]}
 }
 setPreset('saffron_t00')
-const api={setScene,setTime,setPreset,presets:Object.keys(presets),stats,freeze(value=true,t=2.4){frozen=value;if(value)elapsed=t},player:()=>world.position(),flock:()=>world.flock(),camera:()=>({eye:camera.position.toArray(),target:orbit.target.toArray()})}
+const api={setScene,setTime,setPreset,presets:Object.keys(presets),stats,freeze(value=true,t=2.4){frozen=value;needsStill=true;if(value)elapsed=t},player:()=>world.position(),flock:()=>world.flock(),camera:()=>({eye:camera.position.toArray(),target:orbit.target.toArray()})}
+if(import.meta.env.DEV && window.parent!==window && location.search==='?capture'){
+  Object.assign(api,{
+    nativeResolution(){renderer.setPixelRatio(1);resize()},
+    framebuffer(){paint.render(scene,camera,time!=='day');return canvas}
+  })
+}
 Object.assign(window,{__VIBEVILLE__:api})
 renderer.setAnimationLoop(render)

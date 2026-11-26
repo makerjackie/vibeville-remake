@@ -118,6 +118,32 @@ function tuft(p: Painter, center: V, rx: number, ry: number, rz: number, lower: 
       p.tri(band[j-1][i],band[j][i],band[j-1][n]); p.tri(band[j-1][n],band[j][i],band[j][n])
     }
   }
+  // Fans sit on the flank of each canopy mass; the two sides of a leaf catch
+  // different light. The base geometry carries the dark interior through gaps.
+  if(rx>.26 && ry>.16) {
+    const low=palette(lower),high=palette(upper)
+    for(let i=0;i<sides;i++){
+      const a=phase+i*tau/sides,h=(i%3)*.17-.24
+      const normal=point(Math.cos(a),0,Math.sin(a)),side=point(-normal.z,0,normal.x)
+      const base=center.clone().add(point(normal.x*rx*.89,h*ry,normal.z*rz*.89))
+      const shine=.33+.41*(.5+.5*Math.cos(a+1.18))+.15*(i%2)
+      for(let k=-1;k<=1;k++){
+        const w=rx*(.115+.022*(k===0?1:0))
+        const dir=side.clone().multiplyScalar(k*rx*.29-rx*.10)
+          .addScaledVector(normal,rx*(.12+.035*(i%3)))
+        dir.y=ry*(k===0?.73:.53)
+        const at=base.clone().addScaledVector(side,k*w*.42)
+        const mid=at.clone().addScaledVector(dir,.53),tip=at.clone().add(dir)
+        const color=low.clone().lerp(high,shine).multiplyScalar(1.02+.18*(k===1?1:0))
+        const tail=p.vertex(at,low.clone().lerp(color,.42),0,0,wind)
+        const left=p.vertex(mid.clone().addScaledVector(side,-w),color.clone().multiplyScalar(.88),0,.57,wind)
+        const ridge=p.vertex(mid.clone().addScaledVector(normal,w*.32),color.clone().multiplyScalar(1.16),.47,.66,wind)
+        const right=p.vertex(mid.clone().addScaledVector(side,w),color,.95,.55,wind)
+        const end=p.vertex(tip,color.clone().multiplyScalar(1.08),.5,1,wind)
+        p.tri(tail,left,ridge);p.tri(tail,ridge,right);p.tri(left,end,ridge);p.tri(ridge,end,right)
+      }
+    }
+  }
   const bot=band[0], top=band[band.length-1]
   for(let i=1;i<sides-1;i++) {p.tri(bot[0],bot[i],bot[i+1]);p.tri(top[0],top[i+1],top[i])}
 }

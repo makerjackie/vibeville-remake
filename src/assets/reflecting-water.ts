@@ -3,6 +3,8 @@ import { Reflector } from 'three/addons/objects/Reflector.js'
 import { elevationTexture } from '../landscape'
 import type { Lighting, Village } from '../presets'
 
+import {pigmentSheet} from './pigment'
+
 const maxLamps = 6
 let waveTexture: T.DataTexture | undefined
 
@@ -61,7 +63,7 @@ const waterVertex = /* glsl */`
   }
 `
 const waterFragment = /* glsl */`
-  uniform sampler2D tDiffuse, elevations, flow;
+  uniform sampler2D tDiffuse, elevations, flow, pigment;
   uniform vec3 deep, lagoon, lace, horizon;
   uniform float clock, darkness;
   uniform int lampCount;
@@ -83,6 +85,10 @@ const waterFragment = /* glsl */`
     float dist=distance(cameraPosition,surface);
     float shallow=smoothstep(-2.0,-.02,land);
     vec3 body=mix(deep,lagoon,.20*broad+.66*shallow);
+    vec2 sweep=p*vec2(.092,.34)+vec2(.014*swell.g,.007*swell.r)+drift*.36;
+    vec3 paint=texture2D(pigment,sweep).rgb-.5;
+    float dry=smoothstep(.12,.30,paint.r)*smoothstep(.015,.23,paint.b);
+    body*=exp2(vec3(.75,.82,.92)*paint.r+vec3(.20,.07,-.21)*paint.g);
     body*=.95+.08*broad;
 
     vec2 projectUV=mirrorCoord.xy/mirrorCoord.w;
@@ -93,7 +99,7 @@ const waterFragment = /* glsl */`
     float reflection=mix(.44,.72,darkness)+.08*(1.-facing)-.08*shallow;
     vec3 varnish=mix(vec3(.48,.78,.74),vec3(.80,.91,.96),darkness);
     vec3 color=mix(body,reflected*varnish,reflection*inside.x*inside.y);
-    color=mix(color,lace,brush*mix(.40,.22,darkness));
+    color=mix(color,lace,(brush*.80+.37*dry)*mix(.50,.25,darkness));
 
     if(darkness>.05) {
       float strength=0.;
@@ -131,7 +137,7 @@ export function reflectingWater(id:Village) {
     name:'Shore reflections',
     uniforms:{
       color:{value:new T.Color()},tDiffuse:{value:null},textureMatrix:{value:new T.Matrix4()},
-      elevations:{value:null},flow:{value:null},
+      elevations:{value:null},flow:{value:null},pigment:{value:null},
       deep:{value:new T.Color()},lagoon:{value:new T.Color()},lace:{value:new T.Color()},horizon:{value:new T.Color()},
       clock:{value:0},darkness:{value:0},lampCount:{value:0},gleams:{value:Array.from({length:maxLamps},()=>new T.Vector4())}
     },
@@ -147,7 +153,7 @@ export function reflectingWater(id:Village) {
   material.transparent=true
   const u=material.uniforms
   u.elevations.value=elevationTexture(id)
-  u.flow.value=makeWaveTexture()
+  u.flow.value=makeWaveTexture();u.pigment.value=pigmentSheet()
   const markers:T.Vector3[]=[]
   let refresh=true, lastReflection=-Infinity
   const previousEye=new T.Vector3(), previousAim=new T.Quaternion(), eye=new T.Vector3()

@@ -15,6 +15,8 @@ const profile=await mkdtemp(join(work,'chrome-'))
 const options=process.argv.slice(2).filter(x=>!x.startsWith('--'))
 const performanceRun=process.argv.includes('--perf')
 const softwareReview=process.argv.includes('--software-review')
+const workload=process.argv.includes('--workload')
+if(workload&&(performanceRun||process.argv.includes('--local-tab')))throw Error('Choose one capture mode for this run')
 if(softwareReview && (performanceRun||!process.env.VIBEVILLE_REVIEW_BROWSER))throw Error('Visual-only mode requires VIBEVILLE_REVIEW_BROWSER and cannot measure GPU performance')
 function makeComparison(key){
   const file=key+'.jpg',img=join(out,file)
@@ -36,7 +38,7 @@ try{
     await runInLocalTab({keys,performanceRun,out,compare:makeComparison})
   }else{
   browser=await chromium.launchPersistentContext(profile,{
-    ...(softwareReview?{executablePath:process.env.VIBEVILLE_REVIEW_BROWSER}:{channel:'chrome'}),headless:true,viewport:performanceRun?{width:1920,height:1080}:{width:1728,height:990},deviceScaleFactor:1,
+    ...(softwareReview?{executablePath:process.env.VIBEVILLE_REVIEW_BROWSER}:{channel:'chrome'}),headless:true,viewport:(performanceRun||workload)?{width:1920,height:1080}:{width:1728,height:990},deviceScaleFactor:1,
     args:[...(softwareReview?['--single-process','--in-process-gpu','--use-gl=angle','--use-angle=swiftshader','--disable-gpu-compositing','--disable-accelerated-2d-canvas','--disable-gpu-rasterization','--enable-unsafe-swiftshader']:['--use-angle=metal']),'--enable-gpu','--ignore-gpu-blocklist','--disable-background-timer-throttling','--disable-renderer-backgrounding','--no-first-run'],
     ignoreDefaultArgs:['--disable-gpu']
   })
@@ -57,7 +59,7 @@ try{
     await page.evaluate(k=>{const app=window.__VIBEVILLE__;app.setPreset(k);app.freeze(true,2.4)},key)
     await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done)))))
     const img=join(out,key+'.jpg')
-    if(!performanceRun){
+    if(!performanceRun&&!workload){
       await page.screenshot({path:img,type:'jpeg',quality:94,timeout:60000})
       makeComparison(key)
     }
@@ -66,7 +68,10 @@ try{
       await page.evaluate(()=>new Promise(done=>{let frames=0;function next(){if(++frames>=222)done();else requestAnimationFrame(next)}requestAnimationFrame(next)}))
     }
     const stats=await page.evaluate(()=>window.__VIBEVILLE__.stats())
-    results.push({key,...stats});console.log(key,...(softwareReview?[]:[Math.round(stats.fps)+' fps']),stats.calls+' calls',stats.triangles+' tris')
+    const {renderer,resolution,scene,time,calls,triangles}=stats
+    if(workload && (resolution[0]!==1920||resolution[1]!==1080))throw Error('Expected native 1920 × 1080')
+    results.push(softwareReview||workload?{key,renderer,resolution,scene,time,calls,triangles}:{key,...stats})
+    console.log(key,...(performanceRun?[Math.round(stats.fps)+' fps']:[]),calls+' calls',triangles+' tris')
     if(errors.length)throw Error(errors.join('\n'))
   }
   if(process.argv.includes('--interactions')){
@@ -74,7 +79,13 @@ try{
     await page.evaluate(()=>{window.__VIBEVILLE__.setPreset('tern_t10');window.__VIBEVILLE__.freeze(false)})
     await page.locator('#world').focus()
     const start=await app()
-    await page.keyboard.down('d');await page.waitForTimeout(700);await page.keyboard.up('d')
+    await page.keyboard.down('d')
+    try{
+      await page.waitForFunction(([x,z])=>{
+        const p=window.__VIBEVILLE__.player()
+        return Math.hypot(p[0]-x,p[2]-z)>.95
+      },[start.p[0],start.p[2]],{timeout:30000})
+    }finally{await page.keyboard.up('d')}
     const walked=await app()
     if(Math.hypot(walked.p[0]-start.p[0],walked.p[2]-start.p[2])<.6)throw Error('Traveler did not walk')
     if(walked.geese.length!==4||walked.geese.some((g,i)=>Math.hypot(g[0]-start.geese[i][0],g[1]-start.geese[i][1])<.1))throw Error('Goose flock did not follow')
@@ -97,7 +108,8 @@ try{
     if(errors.length)throw Error(errors.join('\n'))
     console.log('Passed keyboard, flock, camera follow, orbit, zoom, HUD, night, and scene-switch checks')
   }
-  await writeFile(join(out,performanceRun?'performance.json':'capture.json'),JSON.stringify(results,null,2)+'\n')
+  const report=workload?{measurement:'Frozen preset workload, including requested shadow and reflection refresh',frames:results}:results
+  await writeFile(join(out,performanceRun?'performance.json':workload?'workload.json':'capture.json'),JSON.stringify(report,null,2)+'\n')
   }
 }finally{
   if(browser)await browser.close()

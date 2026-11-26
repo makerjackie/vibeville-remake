@@ -1,9 +1,8 @@
-import hudStyles from '../src/style.css?raw'
+import {photograph} from './capture-photo.js'
 
 const bridge='http://127.0.0.1:5299'
 const frame=document.querySelector('iframe'),status=document.querySelector('[role=status]')
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
-const encodeJpeg=canvas=>new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94))
 const nextFrame=win=>new Promise(resolve=>win.requestAnimationFrame(resolve))
 let previousJob=''
 function fit(){
@@ -11,26 +10,6 @@ function fit(){
   frame.style.transform='scale('+scale+')'
 }
 addEventListener('resize',fit)
-async function photograph(doc,api){
-  const view=api.framebuffer()
-  const photo=document.createElement('canvas')
-  photo.width=view.width;photo.height=view.height
-  const ctx=photo.getContext('2d')
-  ctx.drawImage(view,0,0)
-  // Rasterize the live HTML overlay with its own CSS and actual selected values.
-  const body=doc.createElement('body')
-  body.dataset.time=doc.body.dataset.time
-  body.innerHTML='<style></style>'+doc.querySelector('#hud').outerHTML
-  body.querySelector('style').textContent=hudStyles+'body{background:transparent}#hud{position:absolute}'
-  for(const select of body.querySelectorAll('select')){
-    for(const option of select.options)option.toggleAttribute('selected',option.value===doc.getElementById(select.id).value)
-  }
-  const markup=new XMLSerializer().serializeToString(body)
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+photo.width+'" height="'+photo.height+'"><foreignObject width="100%" height="100%">'+markup+'</foreignObject></svg>'
-  const hud=new Image();hud.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
-  await hud.decode();ctx.drawImage(hud,0,0)
-  return encodeJpeg(photo)
-}
 async function run(job){
   previousJob=job.token
   const post=async(action,key,data)=>{

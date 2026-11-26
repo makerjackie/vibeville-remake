@@ -7,6 +7,8 @@ import { join } from 'node:path'
 export async function runInLocalTab({keys,performanceRun,out,compare}){
   const origin='http://127.0.0.1:5288',token=randomUUID(),results=[]
   const settled=Promise.withResolvers()
+  let connected=false
+  let timer=setTimeout(()=>settled.reject(Error('No local capture window connected in 60 seconds')),60000)
   const frames=performanceRun?keys:[...keys,...(keys.includes('tern_t10')?['tern_night']:[])]
   const server=createServer(async(req,res)=>{
     if(req.headers.origin!==origin||req.headers.host!=='127.0.0.1:5299'){res.writeHead(403).end();return}
@@ -15,10 +17,19 @@ export async function runInLocalTab({keys,performanceRun,out,compare}){
     const respond=(code,value='')=>{res.writeHead(code).end(value)}
     try{
       if(req.method==='GET'&&req.url==='/job'){
+        if(!connected){
+          connected=true;clearTimeout(timer)
+          timer=setTimeout(()=>settled.reject(Error('Capture window did not finish rendering')),performanceRun?480000:180000)
+        }
         respond(200,JSON.stringify({token,frames,performanceRun}));return
       }
       const parts=req.url.split('/')
       const [,action,id,key]=parts
+      if(req.method==='OPTIONS' && id===token && action==='image' && frames.includes(key)){
+        res.setHeader('Access-Control-Allow-Methods','POST')
+        res.setHeader('Access-Control-Allow-Headers','Content-Type')
+        respond(204);return
+      }
       if(req.method!=='POST'||id!==token){respond(404);return}
       const chunks=[]
       let size=0
@@ -46,6 +57,5 @@ export async function runInLocalTab({keys,performanceRun,out,compare}){
   })
   server.on('error',settled.reject)
   server.listen(5299,'127.0.0.1',()=>console.log('Capture window: '+origin+'/scripts/capture.html'))
-  const timer=setTimeout(()=>settled.reject(Error('Timed out waiting for the local capture window')),performanceRun?480000:180000)
   try{await settled.promise}finally{clearTimeout(timer);server.close()}
 }

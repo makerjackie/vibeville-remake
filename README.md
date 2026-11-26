@@ -1,6 +1,6 @@
 # VIBEVILLE
 
-一个可以步行和环看的海岸小镇。Saffron Reach 的溪沟从风车脚下经过石桥，在染坊码头入海。Tern Inlet 的四只鹅会沿旅行者走过的路线跟到岸边。建筑、人物、动物、植被、织物和材质均在浏览器中以代码生成，参考帧只用于画面对比。
+一个可以步行和环看的海岸小镇。Saffron Reach 的溪沟从风车脚下经过石桥，在染坊码头入海。Tern Inlet 的四只鹅会沿旅行者走过的路线跟到岸边。建筑、人物、动物、植被、织物和笔触材质由代码生成。远海积云使用原创密度场离线生成的散射图集。参考帧用于画面对比。
 
 ## 运行
 
@@ -36,11 +36,18 @@ pnpm shots --perf
 
 每个预设生成一张 1728×990 实拍和一张左右并排对比图。左边是视频参考，右边是 WebGL 画面。交互检查使用实际键盘和鼠标事件，还会保存燕鸥湾的夜景。性能模式使用 1920×1080、像素比 1，每个机位连续运行动画至少 222 帧，报告最后 180 帧的 rAF 间隔、绘制次数和三角形数。范围包含需要更新反射等额外绘制的帧。
 
-- [染坊近景对比](shots/compare_saffron_t03.jpg)
-- [染布村月夜对比](shots/compare_saffron_t21.jpg)
-- [旅行者与鹅群近景对比](shots/compare_tern_t04.jpg)
-- [燕鸥湾全景对比](shots/compare_tern_t10.jpg)
-- [完整图集](shots/) 和 [1080p 实测数据](shots/performance.json)
+### 第二轮画面对照
+
+`pnpm shots:round2` 使用 ffmpeg，将每个机位的原片、第一轮和第二轮按此顺序从上到下拼接。三层均保留各自的原始分辨率。第一轮的 33 张 JPG 已完整备份。[第一轮图集](shots/run1/)
+
+- [Saffron 染坊近景](shots/round2_saffron_t03.jpg)
+- [Saffron 月夜与石拱](shots/round2_saffron_t21.jpg)
+- [Tern 河湾近景](shots/round2_tern_t04.jpg)
+- [Tern 远山与柏树林](shots/round2_tern_t10.jpg)
+
+默认的 `pnpm shots --perf` 使用硬件 Chrome。若启动独立 Chrome 受限，可在本机 Chrome 打开独立采样页，保持该页在前台，再执行 `pnpm shots --local-tab --perf`。本机接收器只监听 127.0.0.1:5299。它从该标签页接收显卡标识和 16 个机位的原生 1920×1080 帧间隔，完成后写入 `shots/performance.json`。同一入口也支持用 `pnpm shots --local-tab` 拍图。[本地采样页](http://127.0.0.1:5288/scripts/capture.html)
+
+视觉复核可显式选择 Chromium Headless Shell，设置 `VIBEVILLE_REVIEW_BROWSER` 为可执行文件路径后运行 `pnpm shots --software-review`。该模式使用 SwiftShader。附加 `--workload` 会在 1080p 记录逐镜绘制次数和三角形数，帧率须用硬件采样。第一轮的 Metal 帧时间和第二轮的固定机位负载分别归档。[第一轮性能基线](shots/run1/performance.json) · [第二轮 1080p 绘制负载](shots/workload.json)
 
 ## 调试接口
 

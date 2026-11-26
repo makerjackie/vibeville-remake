@@ -67,7 +67,7 @@ export function horizon(id:'tern'|'saffron'):T.Group {
   const ridges:Massif[]=[
     {profile:farSkyline,distance:111,depth:27,turn:rearTurn,green:false},
     {profile:escarpment,distance:82,depth:25,turn:id==='tern'?rearTurn:.38,green:true,treeLine:true},
-    {profile:islets.map(([x,y])=>[x*.68,y*.94]),distance:86,depth:13,turn:id==='tern'?-1.01:1.43,green:true},
+    {profile:islets.map(([x,y])=>[x*.68,y*.94]),distance:86,depth:13,turn:id==='tern'?-1.15:1.43,green:true},
     {profile:islets,distance:117,depth:15,turn:2.70,green:false},
     {profile:islets.map(([x,y])=>[x*.59,y*.69]),distance:105,depth:15,turn:-2.29,green:true}
   ]

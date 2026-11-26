@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import {foliagePigment} from './sprays'
 
 export type TreeKind = 'cypress' | 'autumn' | 'pine' | 'olive' | 'shrub'
 export type GrassKind = 'grass' | 'lavender' | 'poppy' | 'wildflower' | 'agave'
@@ -96,7 +97,7 @@ function branch(p: Painter, start: V, end: V, base: number, tip: number, bark: n
 }
 
 // Layered rings with a tight base and an uneven rim keep each crown readable at a distance.
-function tuft(p: Painter, center: V, rx: number, ry: number, rz: number, lower: number, upper: number, sides = 8, serration = .13, wind = .75) {
+function tuft(p: Painter, center: V, rx: number, ry: number, rz: number, lower: number, upper: number, sides = 8, serration = .13, wind = .75, leafRim = true) {
   const rows = [[-.98,.19],[-.53,.82],[.08,1],[.58,.8],[.98,.23]]
   const band: number[][] = []
   const phase = p.rand()*tau
@@ -120,7 +121,7 @@ function tuft(p: Painter, center: V, rx: number, ry: number, rz: number, lower: 
   }
   // Fans sit on the flank of each canopy mass; the two sides of a leaf catch
   // different light. The base geometry carries the dark interior through gaps.
-  if(rx>.26 && ry>.16) {
+  if(leafRim && rx>.26 && ry>.16) {
     const low=palette(lower),high=palette(upper)
     for(let i=0;i<sides;i++){
       const a=phase+i*tau/sides,h=(i%3)*.17-.24
@@ -163,22 +164,59 @@ function blade(p: Painter, root: V, angle: number, reach: number, height: number
   p.tri(start,l,keel);p.tri(start,keel,r);p.tri(l,t,keel);p.tri(keel,t,r)
 }
 
+// A single folded spray has a scalloped end and a central, light-catching ridge.
+function spray(p:Painter,root:V,angle:number,w:number,h:number,reach:number,shade:THREE.Color,light:THREE.Color,lean=0){
+  const dir=point(Math.cos(angle),0,Math.sin(angle)),across=point(-dir.z,0,dir.x)
+  const at=(x:number,y:number,z:number,c:THREE.Color)=>p.vertex(
+    root.clone().addScaledVector(across,x*w+lean*y*w).addScaledVector(dir,z*reach).add(point(0,y*h,0)),
+    c,.5+x*.43,y,.78)
+  const base=at(0,0,0,shade),left=at(-.94,.54,.79,shade.clone().lerp(light,.52))
+  const ridge=at(-.07,.53,1.18,light),right=at(.83,.38,.74,shade.clone().lerp(light,.60))
+  const edge=[left,at(-.87,.91,.77,light),at(-.42,.72,.90,shade.clone().lerp(light,.75)),
+    at(-.16,1.06,.70,light),at(.13,.80,.92,shade.clone().lerp(light,.70)),
+    at(.61,.91,.66,light),at(.73,.61,.79,light),right]
+  p.tri(base,left,ridge);p.tri(base,ridge,right)
+  for(let i=1;i<edge.length;i++)p.tri(edge[i-1],edge[i],ridge)
+}
+
 function cypress(p: Painter) {
-  branch(p,point(0,0,0),point(.05,3.9,-.08),.115,.02,0x716449)
-  const phases = [0,.65,1.32,1.94,2.55,3.15]
-  for(let level=0;level<phases.length;level++){
-    const y=phases[level]+.55
-    const r=[.49,.6,.57,.48,.38,.22][level]
-    for(let i=0;i<3;i++){
-      const a=tau*(i/3+level*.2)
-      const center=point(Math.cos(a)*r*.48,y+p.rand()*.18,Math.sin(a)*r*.48)
-      tuft(p,center,r*(.71+p.rand()*.17),level===5?.42:.69,r*.85,0x1b3c31,level>2?0x5c7745:0x456742,6)
-      if(level<5) {
-        const pos=center.clone().add(point(Math.cos(a)*r*.45,.02,Math.sin(a)*r*.45))
-        blade(p,pos,a,r*.38,.29,.065,0x35583a,0x62804a,.7)
+  branch(p,point(0,0,0),point(.04,1.42,-.06),.101,.052,0x716449)
+  const levels=[[.11,.17],[.33,.39],[.82,.55],[1.35,.64],[1.93,.61],[2.52,.49],[3.04,.37],[3.54,.21],[3.96,.018]]
+  const n=9,rings:number[][]=[]
+  const ink=palette(0x123f39),moss=palette(0x496f52),tip=palette(0x819a69)
+  for(let j=0;j<levels.length;j++){
+    const [y,r]=levels[j],ring:number[]=[]
+    for(let i=0;i<n;i++){
+      const a=i*Math.PI*2/n+j*.31+.10*Math.sin(i*1.63+j),rr=r*(.87+p.rand()*.23)
+      const x=Math.cos(a)*rr+.047*Math.sin(y*2.1),z=Math.sin(a)*rr
+      const c=ink.clone().lerp(moss,.12+.44*(.5+.5*Math.cos(a+1.04))+.19*y/4)
+      ring.push(p.vertex(point(x,y+(p.rand()-.5)*.09,z),c,i/n+j*.08,y*.48,.76))
+      if(j && j<levels.length-1 && (i+2*j)%7!==3){
+        const sun=.50+.50*Math.cos(a+1.20)
+        const patch=.5+.5*Math.sin(i*1.71+Math.floor(j/2)*1.45)
+        const lit=patch>.57?moss.clone().lerp(tip,.35+.49*sun):ink.clone().lerp(moss,.24+.49*sun)
+        spray(p,point(x*.97,y-.26+(p.rand()-.5)*.36,z*.97),a,rr*(.52+.23*p.rand()),(.32+.27*p.rand())*(j===7?.80:1),
+          .12+.09*p.rand(),c.clone().multiplyScalar(.88),lit,(p.rand()-.5)*.81)
       }
     }
+    if(j)for(let i=0;i<n;i++){
+      const k=(i+1)%n,last=rings[j-1]
+      p.tri(last[i],ring[i],last[k]);p.tri(last[k],ring[i],ring[k])
+    }
+    rings.push(ring)
   }
+}
+
+// The flat, split end of a copper leaf reads as a loaded brush stroke against the sky.
+function copperLeaf(p:Painter,root:V,angle:number,w:number,h:number,reach:number,bright:THREE.Color,lean:number){
+  const dir=point(Math.cos(angle),0,Math.sin(angle)),side=point(-dir.z,0,dir.x)
+  const dark=palette(0x9c421f)
+  const at=(x:number,y:number,z:number,t:number)=>p.vertex(root.clone().addScaledVector(side,w*(x+lean*y))
+    .addScaledVector(dir,z*reach).add(point(0,y*h,0)),dark.clone().lerp(bright,t),.5+x*.45,y,.81)
+  const ridge=at(-.10,.51,1.12,.82)
+  const rim=[at(0,0,0,.05),at(-.72,.42,.65,.38),at(-.84,.88,.82,.68),at(-.49,.99,.80,.99),
+    at(.05,.94,.78,.86),at(.58,1.02,.79,.97),at(.82,.84,.79,.88),at(.66,.50,.74,.58)]
+  for(let i=0;i<rim.length;i++)p.tri(rim[i],rim[(i+1)%rim.length],ridge)
 }
 
 function autumn(p: Painter) {
@@ -186,20 +224,25 @@ function autumn(p: Painter) {
   branch(p,point(0,0,0),fork,.18,.115,0x745941,7)
   branch(p,fork,point(-.1,3.81,.06),.12,.054,0x826043)
   // Spaced, upturned forks form lobes of orange leaves, with clear air between branches.
-  const limbs = [[-1.02,2.43,.13],[.78,2.72,.45],[.32,3.1,-.84],[-.72,3.45,-.23],[.49,3.71,.22],[-.1,4.2,.1]]
+  const limbs = [[-.55,1.64,.48],[-1.02,2.43,.13],[.78,2.72,.45],[.32,3.1,-.84],[-.72,3.45,-.23],[.49,3.71,.22],[-.1,4.2,.1]]
   for(let j=0;j<limbs.length;j++) {
     const [x,y,z]=limbs[j], elbow=point(x*.85,y-.8,z*.85), end=point(x,y,z)
     branch(p,point(.05,Math.max(1.01,y-1.7),0),elbow,.076,.056,0x866145)
     branch(p,elbow,end,.058,.025,0x92744d)
-    const w=j===5?.52:.59+p.rand()*.13
-    const ochre=[0xbb7429,0xc57922,0xb96d1d,0xd28a26,0xd78925,0xe19d35][j]
-    tuft(p,end,w,.4+p.rand()*.12,w*.87,0x914226,ochre,8,.2)
+    const w=j===0?.50:j===limbs.length-1?.52:.59+p.rand()*.13
+    const ochre=[0xbc6123,0xd27c29,0xe48725,0xd07522,0xda8826,0xe5902b,0xedaa40][j]
+    tuft(p,end,w,.32+p.rand()*.13,w*.90,0x912b29,ochre,7,.24,.77,false)
     for(let k=0;k<5;k++) {
       const a=tau*k/5+.28*j
       const root=end.clone().add(point(Math.cos(a)*w*.55,.1,Math.sin(a)*w*.5))
-      blade(p,root,a+.3,.18+p.rand()*.18,.31+p.rand()*.28,.112,0xad5922,ochre,.83)
+      const facing=.5+.5*Math.cos(a+1)
+      for(let leaf=0;leaf<3;leaf++){
+        const angle=a+(leaf-1)*.49
+        const bright=palette(ochre).lerp(palette(0xf4ad43),.16+.51*facing*p.rand())
+        copperLeaf(p,root,angle,.115+p.rand()*.062,.32+p.rand()*.34,.16+p.rand()*.21,bright,(leaf-1)*.64)
+      }
     }
-    tuft(p,end.clone().add(point(-.16,.29,.08)),w*.68,.29,w*.64,0xaa591e,0xe7a33c,6,.25)
+    tuft(p,end.clone().add(point(-.16,.17,.08)),w*.57,.21,w*.54,0xa44e23,0xd38b2c,6,.25,.74,false)
   }
 }
 
@@ -242,10 +285,18 @@ function meadow(p: Painter, kind: GrassKind) {
     const top=point(x,h,z), foot=point(x*.81,0,z*.82)
     branch(p,foot,top,.009,.006,0x617537,3,.86)
     if(kind==='lavender'){
-      // An angular raceme tapering toward its paler, lavender-blue tip.
-      for(let j=0;j<3;j++){
-        const radius=.050-j*.008
-        tuft(p,top.clone().add(point(j*.006,j*.045,0)),radius,.039,radius,0x513e78, j===2?0xb092d0:0x9673ac,4,.16,1)
+      // A raceme shares its pinched rings between whorls, including the pale terminal bud.
+      const whorls=[[-.036,.019],[-.013,.054],[.012,.029],[.035,.045],[.056,.023],[.077,.032],[.103,.007]]
+      let past:number[]=[]
+      for(let j=0;j<whorls.length;j++){
+        const [dy,rad]=whorls[j],ring:number[]=[]
+        for(let v=0;v<4;v++){
+          const turn=a+v*Math.PI*.5+j*.46
+          const c=palette(j>4?0xa790c8:j%2?0x8869a2:0x534474,.90+.12*Math.cos(turn))
+          ring.push(p.vertex(top.clone().add(point(j*.002+Math.cos(turn)*rad,dy,Math.sin(turn)*rad)),c,v*.25,j/6,1))
+        }
+        if(j)for(let k=0;k<4;k++){const n=(k+1)%4;p.tri(past[k],ring[k],past[n]);p.tri(past[n],ring[k],ring[n])}
+        past=ring
       }
     } else {
       const red=kind==='poppy', radius=red?.094:.046
@@ -341,10 +392,22 @@ function brushTexture() {
   return tex
 }
 
-function makeMaterial() {
+function makeMaterial(canopy:boolean) {
   const material=new THREE.MeshLambertMaterial({map:brushTexture(),vertexColors:true,side:THREE.DoubleSide})
   material.name='Leaves • bark • stalks'
+  material.customProgramCacheKey=()=>canopy?'leaf-sprays':'field-brush'
   material.onBeforeCompile = shader => {
+    if(canopy){
+      shader.uniforms.leaves={value:foliagePigment()}
+      shader.vertexShader='varying float leafy;\n'+shader.vertexShader
+      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n leafy=smoothstep(.26,.72,sway);')
+      shader.fragmentShader='varying float leafy; uniform sampler2D leaves;\n'+shader.fragmentShader
+      shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+        #include <map_fragment>
+        vec2 leavesRG=texture2D(leaves,vMapUv*vec2(1.48,.98)).rg-.49;
+        diffuseColor.rgb*=exp2(leafy*(1.93*leavesRG.r+vec3(.82,.02,-.61)*leavesRG.g));
+      `)
+    }
     shader.uniforms.windTime = clock
     shader.vertexShader = shader.vertexShader.replace('#include <common>',`
       #include <common>
@@ -429,11 +492,12 @@ export function buildBotany(options:BotanyOptions): THREE.Group {
     }
   }
   if(!batches.size)return group
-  const material=makeMaterial()
+  const fieldBrush=makeMaterial(false),crownBrush=makeMaterial(true)
   for(const batch of batches.values()){
     const kindSeed=Array.from(batch.kind).reduce((h,c)=>Math.imul(h,31)+c.charCodeAt(0),seed)
     const geo=template(batch.kind,kindSeed+7919*batch.variant)
-    const mesh=new THREE.InstancedMesh(geo,material,batch.transforms.length)
+    const crowned=['cypress','autumn','pine','olive','shrub'].includes(batch.kind)
+    const mesh=new THREE.InstancedMesh(geo,crowned?crownBrush:fieldBrush,batch.transforms.length)
     batch.transforms.forEach((m,i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,batch.colors[i])})
     mesh.name=batch.kind+' stand '+batch.variant
     mesh.castShadow=['cypress','autumn','pine','olive','shrub','rail'].includes(batch.kind)

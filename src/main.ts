@@ -13,7 +13,7 @@ mark.innerHTML=Array.from({length:19},(_,i)=>`<path d="M17.2 2.1 19.2 1.2 18.3 1
 const stillReview=import.meta.env.DEV && location.search==='?still-review'
 let needsStill=true
 const renderer = new T.WebGLRenderer({canvas,preserveDrawingBuffer:stillReview,antialias:true,alpha:false,powerPreference:'high-performance'})
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))
+let nativePixels=false
 renderer.shadowMap.enabled=true
 renderer.shadowMap.autoUpdate=false
 renderer.info.autoReset=false
@@ -92,7 +92,12 @@ window.addEventListener('keydown',e=>{
 })
 window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()))
 window.addEventListener('blur',()=>held.clear())
-function resize(){renderer.setSize(innerWidth,innerHeight,false);paint.resize(canvas.width,canvas.height);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+function resize(){
+  const fullHD=Math.sqrt(1920*1080/(innerWidth*innerHeight))
+  renderer.setPixelRatio(nativePixels?1:Math.min(devicePixelRatio,1.6,Math.max(1,fullHD)))
+  renderer.setSize(innerWidth,innerHeight,false);paint.resize(canvas.width,canvas.height)
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
+}
 window.addEventListener('resize',resize); resize()
 const frameTimes:number[]=[]
 let last=0,lastShadow=-Infinity
@@ -126,7 +131,7 @@ setPreset('saffron_t00')
 const api={setScene,setTime,setPreset,presets:Object.keys(presets),stats,freeze(value=true,t=2.4){frozen=value;needsStill=true;if(value)elapsed=t},player:()=>world.position(),flock:()=>world.flock(),camera:()=>({eye:camera.position.toArray(),target:orbit.target.toArray()})}
 if(import.meta.env.DEV && window.parent!==window && location.search==='?capture'){
   Object.assign(api,{
-    nativeResolution(){renderer.setPixelRatio(1);resize()},
+    nativeResolution(){nativePixels=true;resize()},
     framebuffer(){paint.render(scene,camera,time!=='day');return canvas}
   })
 }

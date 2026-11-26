@@ -64,7 +64,7 @@ export function pathFactor(id:Village,x:number,z:number){
     result=Math.max(result,1-smooth(w*.67,w*1.5,Math.hypot(x-ax-k*dx,z-az-k*dz)))
   }return result
 }
-const grassColors=['#477638','#5e853b','#72963e','#81a048'].map(c=>new T.Color(c))
+const grassColors=['#437538','#57843b','#69913d','#789b44'].map(c=>new T.Color(c))
 const sand=new T.Color('#e6cd9f'),wet=new T.Color('#abb5a7'),soil=new T.Color('#ad9172'),stone=new T.Color('#acae9e')
 export function ground(id:Village,contact:(x:number,z:number)=>number){
   const pos:number[]=[],cols:number[]=[],uv:number[]=[],idx:number[]=[],surfaces:number[]=[]

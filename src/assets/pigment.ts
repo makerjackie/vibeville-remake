@@ -69,6 +69,13 @@ export function paintMaterial(mat:LitMaterial,surface:Surface){
   painted.add(mat)
   const upstream=mat.onBeforeCompile,oldKey=mat.customProgramCacheKey()
   const [size,load,relief]=swatches[surface]
+  const projection:Partial<Record<Surface,string>>={
+    meadow:'strokePosition.xz',
+    mountain:'vec2(dot(strokePosition.xz,vec2(.68,.32)),strokePosition.y*3.8+.16*sin(strokePosition.x*3.4)+.21*sin(strokePosition.z*3.3))',
+    canopy:'vec2(dot(strokePosition.xz,vec2(.82,-.50)),strokePosition.y+.31*strokePosition.z)'
+  }
+  const coordinates=projection[surface]
+  const dab=coordinates?'texture2D(strokeTile,'+coordinates+').rgb':'readStrokes(strokePosition,strokePlane)'
   mat.customProgramCacheKey=()=>oldKey+'-gouache-'+surface
   mat.onBeforeCompile=function(shader,renderer){
     upstream.call(this,shader,renderer)
@@ -107,7 +114,7 @@ export function paintMaterial(mat:LitMaterial,surface:Surface){
       }
     `).replace('#include <color_fragment>',`
       #include <color_fragment>
-      vec3 brush=${surface==='meadow'?'texture2D(strokeTile,strokePosition.xz).rgb':surface==='mountain'?'texture2D(strokeTile,vec2(dot(strokePosition.xz,vec2(.68,.32)),strokePosition.y*3.8+.16*sin(strokePosition.x*3.4)+.21*sin(strokePosition.z*3.3))).rgb':'readStrokes(strokePosition,strokePlane)'}-.5;
+      vec3 brush=${dab}-.5;
       float coverage=${surface==='meadow'?'mix(.34,1.,smoothstep(.13,.82,vSurfaceMix.x))*(1.-.44*clamp(vSurfaceMix.y,0.,1.))':'1.'};
       vec2 washUV=vec2(strokePosition.x+.43*strokePosition.z,strokePosition.y+.59*strokePosition.z);
       vec3 wash=texture2D(strokeTile,washUV*.28+vec2(.29,.73)).rgb-.5;

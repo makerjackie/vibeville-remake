@@ -15,9 +15,11 @@ export function plantVillage(id:Village,zones:Footprint[]){
     trees.push({kind,x,z,y:height(id,x,z)-.035,scale,rotation:r()*6.28})
   }
   const focus:[TreeKind,number,number,number][]=id==='tern'?[
-    ['autumn',5.65,3.15,.95],['cypress',6.65,6.35,.69],['olive',-8.7,2.25,.98],
-    ['pine',-12,0,1.32],['autumn',-4.9,-3,.97],['cypress',-.6,-2.5,1.05],
-    ['autumn',11,-2.2,1.22],['pine',15.2,-5.3,1.3],['olive',-5.75,1,1.0]
+    ['autumn',5.92,4.62,1.03],['cypress',6.85,6.80,.81],['olive',-8.7,2.25,.98],
+    ['olive',-12,0,1.11],['autumn',-4.9,-3,.97],['cypress',-.6,-2.5,1.05],
+    ['autumn',11,-2.2,1.22],['pine',15.2,-5.3,1.04],['olive',-5.75,1,1.0],
+    ['cypress',7.4,-7.05,.99],['cypress',8.95,-8.70,1.16],['cypress',10.15,-7.84,.81],
+    ['cypress',-5.3,-7.1,1.15],['cypress',18.85,-3.73,1.08],['autumn',-11.3,-7.3,1.17]
   ]:[
     ['cypress',1.45,-3,1.38],['cypress',6.4,.2,1.25],['pine',8.8,-5.8,1.28],
     ['autumn',10.8,-6.4,1.6],['autumn',1.6,-12.5,1.26],['olive',-11.8,-.5,.92],
@@ -35,8 +37,13 @@ export function plantVillage(id:Village,zones:Footprint[]){
     if(id==='saffron' && z>-13 && z<.4 && Math.abs(x-(-17.7+(z+13)*.43))<3.6)continue
     if(Math.abs(x)<5&&z< -12&&r()<.7)continue
     if(trees.some(p=>Math.hypot(p.x-x,p.z-z)<2.15+r()*.75))continue
-    const pick=r(),kind:TreeKind=pick<.32?'cypress':pick<.55?'autumn':pick<.82?'pine':'olive'
-    tree(kind,x,z,(.71+r()*.73)*(id==='tern'?.88:1))
+    const pick=r()
+    const kind:TreeKind=id==='tern'?
+      (pick<.54?'cypress':pick<.78?'autumn':pick<.85?'pine':'olive'):
+      (pick<.32?'cypress':pick<.55?'autumn':pick<.82?'pine':'olive')
+    const exposed=id==='tern' && x<-16 && z>-.31*(x+18)-5.9
+    const saltPruned=exposed && (kind==='autumn'||kind==='pine'||kind==='olive')
+    tree(saltPruned?'olive':kind,x,z,(.71+r()*.73)*(id==='tern'?.88:1)*(saltPruned?.57:1))
     if(trees.length> (id==='tern'?100:99))break
   }
   if(id==='saffron')for(let i=0;i<9;i++)tree('olive',-12.3-(i%3)*1.8,1-Math.floor(i/3)*2,.64+r()*.17)

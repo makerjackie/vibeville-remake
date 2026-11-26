@@ -123,6 +123,20 @@ export function paintMaterial(mat:LitMaterial,surface:Surface){
       float sunDot=dot(sceneNormal,normalize(vec3(-.51,.72,.46)));
       float brokenEdge=(smoothstep(-.10,.30,sunDot+brush.b*.68)-smoothstep(-.10,.30,sunDot))*strokeLoad;
       outgoingLight*=exp2(vec3(.42,.33,.19)*brokenEdge);
+      if(moonWash>.01){
+        vec3 lunar=normalize(vec3(-.30,.48,-.85));
+        float edge=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.18);
+        float litRim=smoothstep(-.24,.77,dot(sceneNormal,lunar));
+        float bristles=.76+.79*brush.b+.35*wash.r;
+        outgoingLight+=vec3(.049,.079,.111)*edge*litRim*bristles*moonWash;
+        ${surface==='stone'?`outgoingLight+=moonWash*diffuseColor.rgb*vec3(.079,.103,.126)*(.73+.49*sceneNormal.y+.16*brush.r);`:''}
+        ${surface==='mountain'?`
+        vec2 bed=vec2(strokePosition.x*.42+strokePosition.z*.21,strokePosition.y*2.7+.13*sin(strokePosition.x*4.1));
+        vec3 scumble=texture2D(strokeTile,bed).rgb;
+        float shoulder=smoothstep(.24,.72,sceneNormal.y)*smoothstep(.48,.73,scumble.r);
+        outgoingLight+=vec3(.025,.036,.056)*moonWash*shoulder;
+        `:''}
+      }
       #include <opaque_fragment>
     `)
   }

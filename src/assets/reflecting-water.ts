@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { Reflector } from 'three/addons/objects/Reflector.js'
-import { elevationTexture } from '../landscape'
+import { elevationTexture,shore } from '../landscape'
 import type { Lighting, Village } from '../presets'
 
 import {pigmentSheet} from './pigment'
@@ -70,6 +70,7 @@ const waterFragment = /* glsl */`
   // xy is the intersection of the viewing ray to the mirrored lamp with the sea.
   // zw is the projected unit vector towards the eye, along its streak.
   uniform vec4 gleams[${maxLamps}];
+  uniform float lampWeight[${maxLamps}];
   varying vec3 surface;
   varying vec4 mirrorCoord;
   void main() {
@@ -95,8 +96,13 @@ const waterFragment = /* glsl */`
     vec2 warped=projectUV+slope*vec2(.17,.082)/max(8.,mirrorCoord.w);
     vec2 inside=smoothstep(vec2(0.),vec2(.025),warped)*smoothstep(vec2(0.),vec2(.025),1.-warped);
     vec3 reflected=texture2D(tDiffuse,clamp(warped,.002,.998)).rgb;
+    // A planar mirror maps a whole lit facade into the inlet. Keep its muted
+    // silhouette; the lamp cores scatter only along the actual eye/lamp rays below.
+    float warm=smoothstep(.015,.22,reflected.r-.68*reflected.b);
+    vec3 muted=min(reflected,vec3(.055,.052,.049));
+    reflected=mix(reflected,muted,darkness*warm*.96);
     float facing=abs(normalize(cameraPosition-surface).y);
-    float reflection=mix(.44,.72,darkness)+.08*(1.-facing)-.08*shallow;
+    float reflection=.44+.08*(1.-facing)-.08*shallow;
     vec3 varnish=mix(vec3(.48,.78,.74),vec3(.80,.91,.96),darkness);
     vec3 color=mix(body,reflected*varnish,reflection*inside.x*inside.y);
     color=mix(color,lace,(brush*.80+.37*dry)*mix(.50,.25,darkness));
@@ -107,13 +113,15 @@ const waterFragment = /* glsl */`
         if(i>=lampCount)break;
         vec2 rel=p-gleams[i].xy, axis=gleams[i].zw;
         float along=dot(rel,axis);
-        float across=dot(rel,vec2(-axis.y,axis.x))+.26*slope.x;
-        float width=.20+.13*broad+.08*max(0.,1.-abs(along)*.20);
-        float shape=exp2(-across*across/(width*width)-along*along*.19);
-        float breaks=smoothstep(.13,.70,abs(slope.y+.30*slope.x)+brush*.25);
-        strength+=shape*breaks;
+        float across=dot(rel,vec2(-axis.y,axis.x))+.153*slope.x+.078*sin(along*2.7+clock*.72+float(i));
+        float width=.040+.093*broad+.047*max(0.,1.-abs(along)*.24);
+        float shape=exp2(-across*across/(width*width)-along*along*.116);
+        float crests=.52+.48*sin(along*(8.8+1.4*float(i))+5.2*swell.r+3.9*rill.g-clock*.85);
+        float breaks=smoothstep(.41,.84,crests)*smoothstep(.12,.71,.31+abs(slope.y)+paint.r*.55);
+        float gaps=smoothstep(-.69,.49,sin(along*2.34+float(i)*1.91+3.7*rill.r));
+        strength+=shape*breaks*(.20+.80*gaps)*lampWeight[i];
       }
-      color+=vec3(.95,.38,.068)*min(1.4,strength)*darkness;
+      color+=vec3(.87,.41,.118)*min(1.15,strength)*darkness;
     }
 
     float coast=1.-smoothstep(.022,.095,abs(land+.060+.035*slope.x));
@@ -139,7 +147,7 @@ export function reflectingWater(id:Village) {
       color:{value:new T.Color()},tDiffuse:{value:null},textureMatrix:{value:new T.Matrix4()},
       elevations:{value:null},flow:{value:null},pigment:{value:null},
       deep:{value:new T.Color()},lagoon:{value:new T.Color()},lace:{value:new T.Color()},horizon:{value:new T.Color()},
-      clock:{value:0},darkness:{value:0},lampCount:{value:0},gleams:{value:Array.from({length:maxLamps},()=>new T.Vector4())}
+      clock:{value:0},darkness:{value:0},lampCount:{value:0},lampWeight:{value:new Float32Array(maxLamps)},gleams:{value:Array.from({length:maxLamps},()=>new T.Vector4())}
     },
     vertexShader:waterVertex, fragmentShader:waterFragment
   }
@@ -190,6 +198,7 @@ export function reflectingWater(id:Village) {
         if(markers.length===maxLamps)break
         if(!markers.some(old=>(old.x-p.x)**2+(old.z-p.z)**2<1.0))markers.push(p.clone())
       }
+      markers.forEach((p,i)=>{u.lampWeight.value[i]=.20+.80*Math.exp(-.26*Math.max(0,shore(id,p.x)-p.z))})
       u.lampCount.value=markers.length
       refresh=true
     }

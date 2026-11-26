@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {paintMaterial} from './pigment'
 
 interface Section {
   x: number
@@ -119,6 +120,8 @@ export function cragArch():T.Group {
   geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.computeVertexNormals()
   const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true,side:T.DoubleSide}))
+  group.userData.keep=true
+  paintMaterial(mesh.material,'stone')
   mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh)
   return group
 }

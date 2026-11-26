@@ -32,6 +32,7 @@ export function plantVillage(id:Village,zones:Footprint[]){
     const back=id==='tern'?z<-5.5:z<-6
     if(!side&&!back)continue
     if(id==='saffron'&&((z < -7&& ((x+4)**2/38+(z+12)**2/95<1))||(x< -14&&z>-.7)))continue
+    if(id==='saffron' && z>-13 && z<.4 && Math.abs(x-(-17.7+(z+13)*.43))<3.6)continue
     if(Math.abs(x)<5&&z< -12&&r()<.7)continue
     if(trees.some(p=>Math.hypot(p.x-x,p.z-z)<2.15+r()*.75))continue
     const pick=r(),kind:TreeKind=pick<.32?'cypress':pick<.55?'autumn':pick<.82?'pine':'olive'

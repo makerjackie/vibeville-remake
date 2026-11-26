@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type { Village, Lighting } from './presets'
-import {paintObjects} from './assets/pigment'
+import {paintObjects,moonWash} from './assets/pigment'
 import {horizon} from './assets/horizon'
 import {atmosphere,ground,height,stones} from './landscape'
 import {reflectingWater as water} from './assets/reflecting-water'
@@ -52,6 +52,7 @@ export function createWorld(id: Village) {
   paintObjects(fixed,'woodwork');paintObjects(skiff,'woodwork');paintObjects(actors.root,'figure')
   root.add(s.mesh,sea.mesh,terrain,peaks,rocks,paving,stand,fixed,puffs.obj,lit.group,birds.root,actors.root)
   return {root,position:actors.position,flock:actors.flock,setTime(t:Lighting){
+    moonWash.value=t==='night'?1:t==='dusk'?.15:0
     for(const w of windows){w.emissive.set(t==='day'?'#000000':'#ffc45a');w.emissiveIntensity=t==='night'?1.9:.78}
     lit.setTime(t);s.setTime(t);sea.setTime(t);puffs.setTime(t)
   }, update(dt:number,t:number){

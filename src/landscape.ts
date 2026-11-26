@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {cirrus} from './assets/cirrus'
 import {cloudBanks} from './assets/cloud-banks'
 import {groundMaterial} from './assets/ground-paint'
 import {clamp,hash,noise,random,smooth,triangles} from './geometry'
@@ -13,6 +14,12 @@ function rawHeight(id:Village,x:number,z:number):number {
   const slope=id==='tern'?1.02+.30*Math.sin(x*.29-z*.2)+1.24*smooth(2,14,-z)+1.1*noise(x*.11,z*.14):
     1.16+.25*Math.sin(x*.26-z*.26)+3.85*Math.exp(-((x+1.9)**2/64+(z+6.8)**2/48))+1.9*smooth(3,16,-z)+1.1*Math.exp(-((x+9)**2/39+(z+3)**2/35))
   let y=Math.min( edge*(.37+.06*Math.sin(x*.42))-.24+n*.48, slope+n)
+  if(id==='saffron'){
+    // A limestone bench carries the arch and descends continuously into the orchard.
+    const radius=Math.hypot((x+17.7)/10.2,(z+12.8)/6.9)
+    const bench=5.59+.14*Math.sin(x*.47)+.21*noise(x*.35,z*.42)
+    y=T.MathUtils.lerp(y,Math.max(bench,y),1-smooth(.52,1.23,radius))
+  }
   if(id==='tern'){
     const front=16.6+3.55*Math.exp(-((x-2)**2)/72)+.57*Math.sin(x*.45)+.095*x
     const other=Math.min((z-front)*.45+n*.3,2.5+n*.7, (31-Math.hypot((x+2)*.82,(z-30)*1.35))*.55)
@@ -118,9 +125,9 @@ export function stones(id:Village){
 }
 export function atmosphere(){
  const dome=new T.Mesh(new T.SphereGeometry(220,36,18),new T.ShaderMaterial({
- side:T.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new T.Color()},horizon:{value:new T.Color()},cloud:{value:new T.Color()},moon:{value:0},uTime:{value:0}},
+ side:T.BackSide,depthWrite:false,fog:false,uniforms:{wisps:{value:cirrus()},top:{value:new T.Color()},horizon:{value:new T.Color()},cloud:{value:new T.Color()},moon:{value:0},uTime:{value:0}},
  vertexShader:'varying vec3 dir; void main(){ dir=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
- fragmentShader:`varying vec3 dir;uniform vec3 top,horizon,cloud;uniform float moon,uTime;
+ fragmentShader:`varying vec3 dir;uniform vec3 top,horizon,cloud;uniform float moon,uTime;uniform sampler2D wisps;
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
  void main(){vec3 d=normalize(dir);float h=d.y;
@@ -129,6 +136,13 @@ export function atmosphere(){
  float v=.55*n(p)+.28*n(p*2.1)+.12*n(p*4.3)+.05*n(p*8.3);
  float shape=smoothstep(.56,.625,v)*smoothstep(.055,.18,h);
  c=mix(c,cloud*(.88+.14*smoothstep(.56,.72,v)),shape*(.07+moon*.17));
+ if(moon>.01){
+   float az=atan(d.x,-d.z)/6.283185+.5;
+   vec2 wind=texture2D(wisps,vec2(az+uTime*.00009,clamp((h+.092)*1.86,0.,1.))).rg;
+   float lift=smoothstep(-.070,.035,h)*(1.-smoothstep(.35,.53,h));
+   c*=1.-.13*n(vec2(az*47.,h*16.));
+   c+=lift*moon*(vec3(.081,.103,.147)*wind.r+vec3(.037,.037,.024)*wind.g);
+ }
  float dist=distance(d,normalize(vec3(-.27058,.15048,-.95086)));
  c=mix(c,vec3(.98,.89,.64),moon*(1.-smoothstep(.032,.034,dist)));
  gl_FragColor=vec4(c,1.);

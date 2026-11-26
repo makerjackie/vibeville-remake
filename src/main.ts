@@ -55,6 +55,8 @@ function setTime(next:Lighting) {
   scene.fog=new T.FogExp2(e.haze,.0064)
   ambient.color.setHex(e.upper); ambient.groundColor.setHex(e.lower); ambient.intensity=e.hemi
   sun.color.setHex(e.sun); sun.intensity=e.power
+  if(next==='night')sun.position.set(-14,24,-30)
+  else sun.position.set(-20,29,18)
   document.body.dataset.time=next; timeSelect.value=next
   world.setTime(next);renderer.shadowMap.needsUpdate=true
 }

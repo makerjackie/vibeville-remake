@@ -1,0 +1,21 @@
+:root {
+  --ink: #233e32;
+  --paper: #f8f5eb;
+  --line: #cbc9b8;
+  --serif: Georgia, "Times New Roman", serif;
+  font-family: "Avenir Next", system-ui, sans-serif;
+  color: var(--ink);
+}
+:lang(zh) { --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif; }
+* { box-sizing: border-box; }
+button, select, input { font: inherit; }
+button, select, a { touch-action: manipulation; }
+a { color: inherit; }
+button, select { cursor: pointer; }
+:focus-visible { outline: 3px solid #c57833; outline-offset: 3px; }
+.languages { display: inline-flex; align-items: center; gap: 2px; }
+.languages button {
+  min-width: 30px; min-height: 30px; padding: 4px; border: 0; border-radius: 3px;
+  color: var(--ink); background: transparent; font-size: 12px; font-weight: 650;
+}
+.languages button[aria-pressed=true] { color: var(--paper); background: var(--ink); }

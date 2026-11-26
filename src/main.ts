@@ -4,13 +4,12 @@ import {paintedFrame} from './finish'
 import { createWorld } from './world'
 import {fineDetailLayer} from './geometry'
 import { presets, type Lighting, type Village } from './presets'
+import { setupLanguage, type Language } from './site/locale'
 import './style.css'
 
 const byId = <E extends HTMLElement>(id:string) => document.getElementById(id) as E
 const canvas=byId<HTMLCanvasElement>('world'), hud=byId('hud')
 const villageSelect=byId<HTMLSelectElement>('village'), timeSelect=byId<HTMLSelectElement>('day')
-const mark=document.querySelector('#sunmark')!
-mark.innerHTML=Array.from({length:19},(_,i)=>`<path d="M17.2 2.1 19.2 1.2 18.3 15.5 17.6 16.2Z" transform="rotate(${i*360/19} 18 18)"/>`).join('')
 const stillReview=import.meta.env.DEV && location.search==='?still-review'
 let needsStill=true
 // The paint pass performs edge antialiasing at the native target resolution.
@@ -49,7 +48,29 @@ const environment = {
   dusk:{sky:0xefa987,haze:0xe2b09c,density:.0058,upper:0xefbcb5,lower:0xc28b70,hemi:.93,sun:0xffaa69,power:1.65},
   night:{sky:0x43556e,haze:0x637188,density:.0064,upper:0xa0b4dc,lower:0x8494a3,hemi:.50,sun:0xacc4e6,power:.42}
 }
-const names={saffron:'Saffron Reach',tern:'Tern Inlet'}
+const names = { zh: {saffron:'藏红湾', tern:'燕鸥湾'}, en: {saffron:'Saffron Reach', tern:'Tern Inlet'} }
+let language: Language = 'zh'
+const touch = matchMedia('(pointer: coarse)')
+function localize(lang: Language) {
+  language = lang
+  const zh = lang === 'zh'
+  const times = zh ? ['白天','黄昏','夜晚'] : ['Daylight','Dusk','Night']
+  for (const option of villageSelect.options) option.textContent = names[lang][option.value as Village]
+  Array.from(timeSelect.options).forEach((option, i) => option.textContent = times[i])
+  villageSelect.setAttribute('aria-label', zh ? '场景' : 'Village')
+  timeSelect.setAttribute('aria-label', zh ? '时间' : 'Time of day')
+  byId('title').textContent = names[lang][village || 'saffron']
+  byId('edition').textContent = zh ? '复刻版' : 'Remake'
+  byId('guide').textContent = zh ? '如何复刻 →' : 'How to remake it →'
+  byId<HTMLAnchorElement>('guide').href = zh ? '/remake/' : '/remake/en/'
+  byId('byline').textContent = zh ? '原作' : 'Original by'
+  byId('disclaimer').textContent = zh ? '本站为非官方复刻' : 'Unofficial remake'
+  const hints = touch.matches
+    ? zh ? '拖动旋转 · 双指缩放' : 'Drag to orbit · Pinch to zoom'
+    : zh ? '拖拽旋转 · 滚轮缩放 · WASD 行走 · H 隐藏' : 'Drag to orbit · Scroll to zoom · WASD to walk · H to hide'
+  document.querySelector('.hints')!.textContent = hints
+  canvas.setAttribute('aria-label', hints)
+}
 const worlds=new Map<Village,ReturnType<typeof createWorld>>()
 let world:ReturnType<typeof createWorld>, village:Village, time:Lighting='day', elapsed=0, frozen=false
 function setTime(next:Lighting) {
@@ -68,12 +89,12 @@ function setTime(next:Lighting) {
   world.setTime(next);renderer.shadowMap.needsUpdate=true
 }
 function attach(next:Village) {
-  if(!(next in names)) throw Error('Unknown village')
+  if(!(next in names.zh)) throw Error('Unknown village')
   if(village!==next){
     if(world) scene.remove(world.root)
     if(!worlds.has(next)) worlds.set(next,createWorld(next))
     village=next; world=worlds.get(next)!; scene.add(world.root)
-    byId('title').textContent=names[next]; villageSelect.value=next
+    byId('title').textContent=names[language][next]; villageSelect.value=next
   }
 }
 function applyPreset(id:string, lighting?:Lighting){
@@ -177,6 +198,8 @@ function stats(){
     callsRange:range(draws),triangleRange:range(faces),fps:avg && last && !state.contextLost?1000/avg:0,
     calls:state.contextLost?0:renderer.info.render.calls,triangles:state.contextLost?0:renderer.info.render.triangles,resolution:[canvas.width,canvas.height]}
 }
+setupLanguage('game', localize)
+touch.addEventListener('change', () => localize(language))
 setPreset('saffron_t00')
 const api={setScene,setTime,setPreset,presets:Object.keys(presets),stats,health,freeze(value=true,t=2.4){frozen=value;needsStill=true;if(value)elapsed=t},player:()=>world.position(),flock:()=>world.flock(),camera:()=>({eye:camera.position.toArray(),target:orbit.target.toArray()})}
 if(import.meta.env.DEV && window.parent!==window && location.search==='?capture'){

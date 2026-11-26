@@ -1,12 +1,25 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#c0dace"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%232c433a'/%3E%3Ctext x='5' y='30' font-size='29' fill='%23edcf7b'%3E☀%3C/text%3E%3C/svg%3E"><title>VIBEVILLE</title></head>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233c32">
+  <meta name="description" content="在藏红湾和燕鸥湾漫步，看风车转动，等码头的灯火亮起。Danny Postma 的 VIBEVILLE 非官方复刻。">
+  <link rel="icon" href="/sun.svg">
+  <title>VIBEVILLE · 海边小镇</title>
+</head>
 <body>
-<canvas id="world" tabindex="0" aria-label="Interactive three-dimensional village. Drag to orbit, scroll to zoom, and use WASD to walk."></canvas>
+<canvas id="world" tabindex="0" aria-label="海边小镇"></canvas>
 <div id="hud">
-  <div class="brand"><svg id="sunmark" width="23" height="23" viewBox="0 0 36 36" aria-hidden="true"></svg><span>VIBEVILLE</span></div>
-  <div class="controls"><label><select aria-label="Village" id="village"><option value="saffron">Saffron Reach</option><option value="tern">Tern Inlet</option></select></label><label><select aria-label="Time of day" id="day"><option value="day">Daylight</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label></div>
-  <h1 id="title">Saffron Reach</h1>
-  <div class="hints"><span>Drag to orbit</span><i>·</i><span>Scroll to zoom</span><i>·</i><span>WASD to walk</span><i>·</i><span>H to hide</span></div>
+  <div class="brand"><img src="/sun.svg" width="25" height="25" alt=""><strong>VIBEVILLE</strong><span id="edition">复刻版</span></div>
+  <a id="guide" href="/remake/">如何复刻 →</a>
+  <div class="controls">
+    <select aria-label="场景" id="village"><option value="saffron">藏红湾</option><option value="tern">燕鸥湾</option></select>
+    <select aria-label="时间" id="day"><option value="day">白天</option><option value="dusk">黄昏</option><option value="night">夜晚</option></select>
+    <div class="languages"><button type="button" lang="zh" data-lang="zh">中</button><button type="button" lang="en" data-lang="en">EN</button></div>
+  </div>
+  <div class="caption"><h1 id="title">藏红湾</h1><p><span id="byline">原作</span> <a href="https://x.com/dannypostma/status/2125521082711244920">Danny Postma</a> · <span id="disclaimer">本站为非官方复刻</span></p></div>
+  <div class="hints"></div>
 </div>
-<script type="module" src="/src/main.ts"></script></body></html>
+<script type="module" src="/src/main.ts"></script>
+</body></html>
